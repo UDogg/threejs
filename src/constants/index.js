@@ -54,6 +54,10 @@ export const navLinks = [
     id: "about",
     title: "Resume",
   },
+  {
+    id: "diploma",
+    title: "Diploma",
+  },
 ];
 
 const services = [

@@ -20,6 +20,7 @@ import PhraseConveyor from './components/PhraseConveyor';
 
 // Import the custom cursor image
 import cursorImage from './assets/s.jpeg';
+import ErrorBoundary from './components/ErrorBoundary';
 
 const App = () => {
   // State for the cursor trail
@@ -59,6 +60,7 @@ const App = () => {
   useEffect(() => {
     // Get the canvas and its context
     const canvas = canvasRef.current;
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     let animationFrameId;
 
@@ -137,6 +139,7 @@ const App = () => {
 
   return (
     <BrowserRouter>
+    <ErrorBoundary>
       <div
         className='relative z-0 bg-primary mx-auto'
         style={{
@@ -202,6 +205,7 @@ const App = () => {
           <Footer />
         </div>
       </div>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 };
