@@ -51,7 +51,7 @@ export const navLinks = [
     title: "Footer",
   },
   {
-    id: "about",
+    id: "resume",
     title: "Resume",
   },
   {

@@ -9,7 +9,6 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col items-center">
           <p className="text-center text-white">
-            {/* Fixed: Added missing '>' after target="_blank" */}
             Welcome to my portfolio website! My name is <a href="https://www.linkedin.com/in/utkarsh-choudhary-a46146a4/" target="_blank" rel="noopener noreferrer">Utkarsh Choudhary</a>.
             I studied Computer Science at <a href="https://www.psu.edu/" target="_blank" rel="noopener noreferrer">The Pennsylvania State University</a>.
             My contacts are listed below.
@@ -40,8 +39,8 @@ const Footer = () => {
               <a href="https://www.github.com/udogg" target="_blank" className="text-white text-center" rel="noopener noreferrer">github.com/UDogg</a>
             </div>
             <div className="flex flex-col items-center">
-              <p><h2 className="text-white">Last Updated: July 30, 2025</h2></p>
-              <p><h4 className="text-white">Contact Form intentionally broken.</h4></p>
+              <div><h2 className="text-white">Last Updated: Sept 11, 2025</h2></div>
+              <div><h4 className="text-white">Contact Form intentionally broken.</h4></div>
             </div>
             <div className="absolute bottom-0 left-0">
               <a href="https://www.youtube.com/@javascriptmastery" target="_blank" rel="noopener noreferrer"> Credit: Adrian - JavaScript Mastery</a>

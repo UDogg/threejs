@@ -25,6 +25,9 @@ import ErrorBoundary from './components/ErrorBoundary';
 const App = () => {
   // State for the cursor trail
   const [trail, setTrail] = useState([]);
+  
+  // ✅ FIX: Add a ref to generate truly unique IDs
+  const nextId = useRef(0);
 
   // Reference for the water droplet effect canvas
   const canvasRef = useRef(null);
@@ -37,7 +40,8 @@ const App = () => {
         {
           x: e.clientX,
           y: e.clientY,
-          id: Date.now(),
+          // ✅ FIX: Use the incrementing counter for the ID
+          id: nextId.current++,
         },
       ]);
     };
@@ -195,9 +199,9 @@ const App = () => {
         <PhraseConveyor />
         <Feedbacks />
         <div className='wave'>
-          <p className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-3xl'>
+          <div className='absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-3xl'>
             <TypingEffect />
-          </p>
+          </div>
         </div>
         <div className='relative z-0'>
           <Contact />
