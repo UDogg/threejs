@@ -1,13 +1,11 @@
 import React, { useRef, useState } from "react";
 
-import { contact, lastUpdated } from "../constants";
+import { contact } from "../constants";
 import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import ContactForm from "./ContactForm";
 import Grab from "./Grab";
 import Heading from "./Heading";
 import Magnetic from "./Magnetic";
-
-const updatedOn = new Date(lastUpdated).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
 export default function Contact() {
   const root = useRef();
@@ -51,16 +49,6 @@ export default function Contact() {
         {contact.note && <p className="contact-note">{contact.note}</p>}
         <ContactForm />
       </div>
-      <footer>
-        <p>{contact.location}</p>
-        <p>Updated {updatedOn}. <a href="/admin/">Edit site</a></p>
-        <p>
-          3D models: <a href="https://sketchfab.com/3d-models/gaming-desktop-pc-d1d8282c9916438091f11aeb28787b66" {...external}>Gaming Desktop PC</a> by Yolala1232
-          and <a href="https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70" {...external}>Stylized planet</a> by cmzw,
-          both <a href="https://creativecommons.org/licenses/by/4.0/" {...external}>CC BY 4.0</a>, compressed.
-          First version based on a course by <a href="https://www.youtube.com/@javascriptmastery" {...external}>JavaScript Mastery</a>.
-        </p>
-      </footer>
     </section>
   );
 }

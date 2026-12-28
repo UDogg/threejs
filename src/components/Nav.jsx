@@ -13,7 +13,7 @@ export default function Nav({ ready, onOpenDocument }) {
   const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
 
-  // Underlines the section being read.
+  // Fills in the button of the section being read.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => entries.forEach((e) => setCurrent((now) => (e.isIntersecting ? e.target.id : now === e.target.id ? "" : now))),
@@ -72,28 +72,25 @@ export default function Nav({ ready, onOpenDocument }) {
     if (DOCUMENTS[id]) onOpenDocument(DOCUMENTS[id]);
     else scrollToSection(id);
   };
-  const links = (roll) =>
-    navLinks.map((link) => (
-      <li key={link.id}>
-        <a href={DOCUMENTS[link.id]?.url ?? `#${link.id}`} onClick={follow(link.id)} aria-current={current === link.id ? "true" : undefined}>
-          {roll ? <span className="roll" data-text={link.title}>{link.title}</span> : link.title}
-        </a>
-      </li>
-    ));
+  const links = navLinks.map((link) => (
+    <li key={link.id}>
+      <a href={DOCUMENTS[link.id]?.url ?? `#${link.id}`} onClick={follow(link.id)} aria-current={current === link.id ? "true" : undefined}>{link.title}</a>
+    </li>
+  ));
 
   return (
     <div ref={root}>
       <a href="#about" className="skip" onClick={follow("about")}>Skip to content</a>
       <header className="nav-bar">
         <a href="#top" className="nav-name" onClick={follow("top")}>{hero.name}</a>
-        <nav aria-label="Main"><ul>{links(true)}</ul></nav>
+        <nav aria-label="Main"><ul>{links}</ul></nav>
         <button ref={toggle} className="nav-toggle" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>
         <i className="nav-progress" aria-hidden="true" />
       </header>
       <nav ref={menu} id="menu" className="menu" aria-label="Menu" inert={open ? undefined : ""}>
-        <ul>{links(false)}</ul>
+        <ul>{links}</ul>
       </nav>
     </div>
   );
