@@ -111,6 +111,13 @@ export const sections = [
     ],
   },
   {
+    key: "funFacts",
+    label: "Fun facts",
+    itemTitle: "text",
+    list: true,
+    fields: [text("text", "Fact"), text("icon", "Emoji", { max: 16, ...optional })],
+  },
+  {
     key: "contact",
     label: "Contact & footer",
     fields: [

@@ -24,7 +24,7 @@ const Education = () => (
             <p>{item.degree}</p>
             <p>{item.location}</p>
           </div>
-          {item.note && <p className='mt-3 text-white-100 text-[14px]'>{item.note}</p>}
+          {item.note && <p className='mt-3 whitespace-pre-line text-white-100 text-[14px]'>{item.note}</p>}
         </div>
       ))}
     </div>

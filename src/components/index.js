@@ -8,6 +8,7 @@ import Works from "./Works";
 import Education from "./Education";
 import Skills from "./Skills";
 import Research from "./Research";
+import FunFacts from "./FunFacts";
 import Feedbacks from "./Feedbacks";
 import Contact from "./Contact";
 import CanvasLoader from "./Loader";
@@ -24,6 +25,7 @@ export {
   Education,
   Skills,
   Research,
+  FunFacts,
   Feedbacks,
   Contact,
   CanvasLoader,

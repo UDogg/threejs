@@ -15,7 +15,7 @@ export const RESUME_URL = "/resume.pdf";
 
 const withImage = (key) => (item) => ({ ...item, [key]: resolveImage(item[key]) });
 
-export const { hero, about, typing, education, skills, research, contact, lastUpdated } = content;
+export const { hero, about, typing, education, skills, research, funFacts, contact, lastUpdated } = content;
 export const services = content.services.map(withImage("icon"));
 export const technologies = content.technologies.map(withImage("icon"));
 export const experiences = content.experiences.map(withImage("icon"));

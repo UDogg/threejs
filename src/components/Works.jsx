@@ -3,7 +3,7 @@ import { Tilt } from "react-tilt";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { github } from "../assets";
+import { github, web } from "../assets";
 import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
@@ -23,6 +23,7 @@ const ProjectCard = ({
   image,
   source_code_link,
 }) => {
+  const isGitHub = source_code_link.startsWith("https://github.com/");
   return (
     <motion.div
       variants={fadeIn("up", "spring", (index % 4) * 0.2, 0.75)}
@@ -60,8 +61,8 @@ const ProjectCard = ({
               className="absolute top-3 right-3 black-gradient w-10 h-10 rounded-full flex justify-center items-center"
             >
               <img
-                src={github}
-                alt={`${name} source code`}
+                src={isGitHub ? github : web}
+                alt={isGitHub ? `${name} source code` : `Open ${name}`}
                 className="w-1/2 h-1/2 object-contain"
               />
             </a>
