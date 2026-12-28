@@ -8,26 +8,10 @@ import { technologies } from "../constants";
 const RADIUS = 1;
 const balls = technologies.filter((t) => t.icon).slice(0, 24);
 
-// A white logo would vanish on a cream ball, so those balls are dark.
-function isPale({ image }) {
-  const canvas = Object.assign(document.createElement("canvas"), { width: 24, height: 24 });
-  const context = canvas.getContext("2d");
-  context.drawImage(image, 0, 0, 24, 24);
-  const { data } = context.getImageData(0, 0, 24, 24);
-  let light = 0;
-  let weight = 0;
-  for (let i = 0; i < data.length; i += 4) {
-    light += ((data[i] + data[i + 1] + data[i + 2]) / 765) * data[i + 3];
-    weight += data[i + 3];
-  }
-  return light / weight > 0.85;
-}
-
 // The technology balls: they drop in, float together and scatter from the
 // pointer. All of them share one canvas.
 function Pile({ pointer }) {
   const textures = useTexture(balls.map((b) => b.icon));
-  const colors = useMemo(() => textures.map((t) => (isPale(t) ? "#1b1436" : "#fff8eb")), [textures]);
   const refs = useRef([]);
   const { viewport } = useThree();
   const state = useMemo(
@@ -83,7 +67,7 @@ function Pile({ pointer }) {
   return balls.map((ball, i) => (
     <mesh key={ball.name} ref={(el) => (refs.current[i] = el)}>
       <icosahedronGeometry args={[1, 1]} />
-      <meshStandardMaterial color={colors[i]} flatShading roughness={0.55} />
+      <meshStandardMaterial color="#fff8eb" flatShading roughness={0.55} />
       <Decal position={[0, 0, 1]} rotation={[0, 0, 0]} scale={1.05} map={textures[i]} polygonOffsetFactor={-5} />
     </mesh>
   ));

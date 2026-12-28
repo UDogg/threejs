@@ -188,8 +188,8 @@ a:hover > .roll::after { transform: none; }
 .skills > .heading, .skill-groups { margin-inline: var(--gutter); }
 .balls { height: 72vh; min-height: 420px; margin-top: 2vh; touch-action: pan-y; }
 .belts { margin: 4vh 0 9vh; overflow: hidden; }
-.belt { background: var(--ink); color: var(--chalk); overflow: hidden; }
-.belt + .belt { background: var(--chalk); color: var(--ink); }
+.belt { background: var(--lilac); color: var(--ink); overflow: hidden; }
+.belt + .belt { background: var(--chalk); }
 .belt-run { display: flex; width: max-content; will-change: transform; }
 .belt ul { display: flex; }
 .belt li { display: flex; align-items: center; gap: 18px; padding: 24px 34px; white-space: nowrap; font-size: clamp(1.4rem, 3vw, 2.6rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.03em; }
