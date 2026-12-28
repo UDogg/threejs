@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 
 import { experiences } from "../constants";
 import { DESKTOP, gsap, MOTION, useGSAP } from "../lib/gsap";
+import Cluster from "./Cluster";
 import Heading from "./Heading";
 
 export default function Experience() {
@@ -30,7 +31,7 @@ export default function Experience() {
 
   return (
     <section ref={root} id="work" className="work" data-stop="2" data-x="-0.52">
-      <div className="work-title"><Heading>Work</Heading></div>
+      <Cluster><Heading>Work</Heading></Cluster>
       <ol className="jobs">
         <i className="wire" aria-hidden="true" />
         {experiences.map((job, i) => (

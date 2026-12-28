@@ -131,6 +131,28 @@
       "note": "Relevant coursework: Operating Systems, Compiler Design, Data Structures & Algorithms, Distributed Systems, Concurrency, Virtual Memory, Debugging, Theory of Computation, Profiling.\n\nCampus roles (Oct 2021 - Jul 2025): Teaching Assistant, UPPS Auxiliary Officer, IT Support, Intercultural Mentor."
     }
   ],
+  "places": [
+    {
+      "name": "Mumbai",
+      "coordinates": "19.06, 72.90",
+      "text": "Where I live and work.",
+      "points": [
+        "Backend Developer at Fyntune since March 2026",
+        "Global Property Consultant at Uniacco, January to March 2026",
+        "Summer 2023 internships at IIT Bombay and Indian Oil"
+      ]
+    },
+    {
+      "name": "Penn State",
+      "coordinates": "40.80, -77.86",
+      "text": "Four years, two campuses and a B.S. in Computer Science.",
+      "points": [
+        "IT Support and Intercultural Mentor at Penn State Berks, 2021 to 2022",
+        "Auxiliary Officer with the University Police, 2023 to 2025",
+        "Graduated in August 2025"
+      ]
+    }
+  ],
   "technologies": [
     {
       "name": "HTML 5",

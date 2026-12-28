@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" style="--letters: 11; --paper: #eef5ef; --tint: #d3e8d8; --accent: #0b6b45">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MemAnalyzer: how it works and what broke | Utkarsh Choudhary</title>
+    <meta name="description" content="A memory bug detector for C programs. Overflow a heap block in the browser and see how guard bytes catch it." />
+    <meta name="theme-color" content="#eef5ef" />
+    <link rel="canonical" href="https://threejs-black.vercel.app/projects/memanalyzer/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://threejs-black.vercel.app/projects/memanalyzer/" />
+    <meta property="og:title" content="MemAnalyzer: how it works and what broke" />
+    <meta property="og:description" content="A memory bug detector for C programs. Overflow a heap block in the browser and see how guard bytes catch it." />
+    <meta property="og:image" content="https://threejs-black.vercel.app/media/memanalyzer.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/a.svg" />
+    <link rel="stylesheet" href="/src/story/story.css" />
+    <script type="module" src="/src/story/memanalyzer.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a href="/">Utkarsh Choudhary</a>
+      <nav aria-label="Project stories">
+        <a href="/projects/distkv/">DistKV</a>
+        <a href="/projects/siegeseal/">SiegeSeal</a>
+        <a href="/projects/memanalyzer/" aria-current="page">MemAnalyzer</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>MemAnalyzer</h1>
+        <p>It watches every byte a C program borrows, and tells you which ones it broke.</p>
+        <ul class="links">
+        <li><a href="https://github.com/UDogg/MemAnalyzer">Read the code</a></li>
+        <li><a href="https://github.com/UDogg/MemAnalyzer/blob/main/docs/ENGINE_DESIGN.md">How the engine is built</a></li>
+        </ul>
+      </div>
+      <section>
+        <h2>The problem</h2>
+        <div class="text">
+          <p>C lets you write one byte too many and says nothing. The program carries on, and something unrelated fails minutes later. By then the line that did it is long gone.</p>
+          <p>MemAnalyzer steps in at the only moment every program must ask for help: when it calls <code>malloc</code>. It wraps those calls when your program is linked, so your code stays as it is.</p>
+        </div>
+      </section>
+      <section class="wide">
+        <h2>Overflow this block</h2>
+        <pre><code>char *p = malloc(8);
+strcpy(p, text);</code></pre>
+        <div class="heap" role="img"></div>
+        <p class="verdict" role="status"></p>
+        <div class="actions">
+          <button type="button" data-do="fits">Copy 7 letters</button>
+          <button type="button" data-do="long">Copy 8 letters</button>
+          <button type="button" data-do="free">free(p)</button>
+          <button type="button" data-do="stale">Write to p again</button>
+          <button type="button" data-do="exit">End the program</button>
+          <button type="button" data-do="reset">Start over</button>
+        </div>
+        <p class="note">Black bytes are guards that spell out DEADBEEFCAFEBABE, back to front as the processor stores them. Striped bytes are a red zone that soaks up longer overruns. It is 128 bytes in the real engine.</p>
+      </section>
+      <section>
+        <h2>How it works</h2>
+        <div class="text">
+          <p><strong>Guards.</strong> Each block gets 16 known bytes before it and 16 after. They are checked when the block is freed, moved, or still there at the end. A changed byte is an overflow.</p>
+          <p><strong>Quarantine.</strong> A freed block is not handed back at once. It is filled with <code>DE</code> and kept among the last 256. If a byte changes there, somebody wrote to memory they no longer owned.</p>
+          <p><strong>No help from malloc.</strong> A tool that tracks <code>malloc</code> cannot call it, or it would end up tracking itself. All records come from a fixed pool of 131,072 slots, found through a hash table.</p>
+          <p>Every event goes to a file that a React and D3 dashboard turns into a timeline, a map of the heap and a list of bugs.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What broke</h2>
+        <div class="text">
+          <p>To make room for the guards, the program gets a pointer 16 bytes into the real block. That works until somebody else frees it. <code>getline</code> grows your buffer from inside the C library, where my wrapper cannot see it. It handed the shifted pointer to the real <code>realloc</code>, and the program aborted.</p>
+          <p>A tool for finding memory bugs was crashing correct programs. The engine now brings its own <code>getline</code>, <code>getdelim</code> and <code>reallocarray</code>.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Eight bugs, seven caught</h2>
+        <div class="text">
+          <p>The demo program has eight mistakes of the kind that pass code review.</p>
+          <div class="scroll"><table>
+            <thead><tr><th>Mistake</th><th>Reported as</th></tr></thead>
+            <tbody>
+            <tr><th scope="row">Array sized for the wrong type</th><td><code>OVERFLOW</code></td></tr>
+            <tr><th scope="row">Reference count checked with &lt; instead of &lt;=</th><td><code>LEAK</code></td></tr>
+            <tr><th scope="row">Write through a pointer that realloc moved</th><td><code>USE_AFTER_FREE</code></td></tr>
+            <tr><th scope="row">strlen without room for the final zero</th><td><code>OVERFLOW</code></td></tr>
+            <tr><th scope="row">Buffer forgotten on an error path</th><td><code>LEAK</code></td></tr>
+            <tr><th scope="row">free() of a pointer into the middle of a block</th><td><code>INVALID_FREE</code></td></tr>
+            <tr><th scope="row">Object reused after going back to a custom pool</th><td>Missed</td></tr>
+            <tr><th scope="row">Result of strdup() thrown away</th><td><code>LEAK</code></td></tr>
+            </tbody>
+          </table></div>
+          <p>The one it misses never calls <code>free</code>, so there is nothing to watch. It also cannot see <em>reads</em> of freed memory, only writes.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="/projects/distkv/">Next story: DistKV</a>
+      <a href="/#contact">Write to me</a>
+    </footer>
+  </body>
+</html>

@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://threejs-black.vercel.app/</loc></url>
+  <url><loc>https://threejs-black.vercel.app/projects/distkv/</loc></url>
+  <url><loc>https://threejs-black.vercel.app/projects/siegeseal/</loc></url>
+  <url><loc>https://threejs-black.vercel.app/projects/memanalyzer/</loc></url>
 </urlset>

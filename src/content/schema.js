@@ -56,6 +56,20 @@ export const sections = [
     ],
   },
   {
+    key: "places",
+    label: "Places",
+    itemTitle: "name",
+    help: "Pins on the globe.",
+    list: true,
+    minItems: 1,
+    fields: [
+      text("name", "Name"),
+      { key: "coordinates", label: "Latitude, longitude (for example 19.06, 72.90)", type: "coordinates", required: true },
+      text("text", "One line"),
+      { key: "points", label: "Points (one per line)", type: "lines" },
+    ],
+  },
+  {
     key: "projects",
     label: "Projects",
     itemTitle: "name",
@@ -139,6 +153,11 @@ const isWebUrl = (value) => {
     return false;
   }
 };
+const isCoordinates = (value) => {
+  const parts = value.split(",");
+  const [lat, lng] = parts.map((part) => (/^\s*-?\d+(\.\d+)?\s*$/.test(part) ? Number(part) : NaN));
+  return parts.length === 2 && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+};
 const isImageRef = (value) => /^[\w-]+$/.test(value) || /^\/(uploads|media)\/[\w-]+\.(png|jpg|webp)$/.test(value);
 const isVideoRef = (value) => /^\/(uploads|media)\/[\w-]+\.mp4$/.test(value);
 
@@ -173,6 +192,7 @@ export function validateContent(input) {
     if (field.type === "url" && !isWebUrl(str)) errors.push(`${where}: must start with http:// or https://`);
     if (field.type === "image" && !isImageRef(str)) errors.push(`${where}: not a valid image`);
     if (field.type === "video" && !isVideoRef(str)) errors.push(`${where}: not a valid clip`);
+    if (field.type === "coordinates" && !isCoordinates(str)) errors.push(`${where}: write it like 19.06, 72.90`);
     if (field.type === "color" && !/^#[0-9a-f]{6}$/i.test(str)) errors.push(`${where}: must look like #1d1836`);
     return str;
   };
@@ -192,6 +212,7 @@ export function validateContent(input) {
         errors.push(`${section.label}: expected a list`);
         continue;
       }
+      if (value.length < (section.minItems ?? 0)) errors.push(`${section.label}: add at least ${section.minItems}`);
       const max = section.maxItems ?? 60;
       if (value.length > max) errors.push(`${section.label}: ${max} at most`);
       content[section.key] = value.map((item, i) =>

@@ -4,6 +4,7 @@ import { about, education, services } from "../constants";
 import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import { DOCUMENTS } from "./PdfViewer";
 import Magnetic from "./Magnetic";
+import Meme from "./Meme";
 
 export default function About({ onOpenDocument }) {
   const root = useRef();
@@ -31,6 +32,7 @@ export default function About({ onOpenDocument }) {
     <section ref={root} id="about" className="about" data-stop="1" data-x="0.72" aria-label="About">
       <h2 className="sr-only">About</h2>
       <div className="card about-text">
+        <Meme className="about-meme" aria-hidden="true" />
         {about.text.split(/\n+/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         <Magnetic as="button" onClick={() => onOpenDocument(DOCUMENTS.resume)}>Read my resume</Magnetic>
       </div>
