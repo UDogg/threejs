@@ -1,7 +1,9 @@
 import React, { useRef } from "react";
 
 import { skills, technologies } from "../constants";
-import { gsap, MOTION, ScrollTrigger, useGSAP } from "../lib/gsap";
+import { gsap, MOTION, reducedMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
+import Balls from "./Balls";
+import ErrorBoundary from "./ErrorBoundary";
 import Heading from "./Heading";
 
 const half = Math.ceil(technologies.length / 2);
@@ -40,6 +42,7 @@ export default function Skills() {
   return (
     <section ref={root} id="skills" className="skills" data-opaque>
       <Heading>Skills</Heading>
+      {!reducedMotion() && <ErrorBoundary><Balls /></ErrorBoundary>}
       <div className="belts">
         {belts.map((belt, i) => (
           <div key={i} className="belt">

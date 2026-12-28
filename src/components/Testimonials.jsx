@@ -2,11 +2,13 @@ import React, { useRef } from "react";
 
 import { funFacts, testimonials } from "../constants";
 import { Draggable, gsap, MOTION, useGSAP } from "../lib/gsap";
+import { tiltCards } from "../lib/tilt";
 import Heading from "./Heading";
 
 export default function Testimonials() {
   const root = useRef();
   const { contextSafe } = useGSAP(() => {
+    tiltCards(gsap.utils.toArray(".fact, .quote", root.current));
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
       gsap.from(".quote", {

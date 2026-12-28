@@ -13,7 +13,7 @@ import Projects from "./components/Projects";
 import Research from "./components/Research";
 import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
-import { gsap, MOTION, ScrollSmoother, ScrollTrigger, useGSAP } from "./lib/gsap";
+import { gsap, MOTION, reducedMotion, ScrollSmoother, ScrollTrigger, useGSAP } from "./lib/gsap";
 import { rig } from "./lib/rig";
 
 const Machine = lazy(() => import("./components/Machine"));
@@ -30,6 +30,15 @@ function driveMachine() {
       scrollTrigger: { trigger: el, start: "top bottom", end: "top 15%", scrub: true },
     });
   });
+  // Coloured sections rise as a rounded card and open to full width.
+  if (!reducedMotion()) {
+    gsap.utils.toArray("[data-opaque]").forEach((el) =>
+      gsap.fromTo(el, { clipPath: "inset(0px 9% 0px 9% round 90px 90px 0px 0px)" }, {
+        clipPath: "inset(0px 0% 0px 0% round 0px 0px 0px 0px)", ease: "none",
+        scrollTrigger: { trigger: el, start: "top bottom", end: "top 10%", scrub: true },
+      })
+    );
+  }
   ScrollTrigger.create({
     start: 0, end: "max",
     onUpdate: (self) => {

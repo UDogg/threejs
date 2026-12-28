@@ -1,17 +1,27 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Environment, Lightformer, useGLTF } from "@react-three/drei";
+import { Environment, Lightformer, PerformanceMonitor, useGLTF } from "@react-three/drei";
+import { Bloom, ChromaticAberration, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
+import { ToneMappingMode } from "postprocessing";
 
 import { gsap, reducedMotion, ScrollTrigger } from "../lib/gsap";
 import { rig } from "../lib/rig";
+import Field from "./Field";
 
 const GAP = 9; // distance between the parts of the machine
 const VIOLET = "#7c4dff";
 const HOT = "#ff6a3d";
 
-const metal = new THREE.MeshStandardMaterial({ color: "#4b4470", metalness: 0.9, roughness: 0.32 });
-const dark = new THREE.MeshStandardMaterial({ color: "#1d1833", metalness: 0.8, roughness: 0.45 });
+// 0 when a part is in view, 1 when it is a stop away. Parts fly together as
+// they arrive and come apart as they leave.
+const away = (stop) => {
+  const distance = Math.min(1, Math.abs(rig.stop - stop));
+  return distance * distance * (3 - 2 * distance);
+};
+
+const metal = new THREE.MeshStandardMaterial({ color: "#9a8fd0", metalness: 0.85, roughness: 0.34 });
+const dark = new THREE.MeshStandardMaterial({ color: "#5a4d96", metalness: 0.75, roughness: 0.45 });
 const violet = new THREE.MeshStandardMaterial({ color: "#5b2be0", metalness: 0.5, roughness: 0.35, emissive: "#4a1fd6", emissiveIntensity: 0.4 });
 const hot = new THREE.MeshStandardMaterial({ color: "#ff4a17", metalness: 0.3, roughness: 0.4, emissive: "#ff3d0a", emissiveIntensity: 0.55 });
 
@@ -53,6 +63,7 @@ function gearGeometry(teeth, radius, depth, hole) {
 }
 
 function Gears() {
+  const root = useRef();
   const refs = useRef([]);
   const gears = useMemo(
     () => [
@@ -65,13 +76,18 @@ function Gears() {
     []
   );
   useFrame(() => {
+    const apart = away(1);
+    root.current.visible = apart < 0.99;
     // Turning at a rate set by the teeth keeps meshing pairs in step.
     refs.current.forEach((mesh, i) => {
-      if (mesh) mesh.rotation.y = (rig.turn * 14 * (gears[i].x ? -1 : 1)) / gears[i].teeth;
+      if (!mesh) return;
+      const { teeth, x, y } = gears[i];
+      mesh.rotation.set(apart * (i - 2) * 0.9, (rig.turn * 14 * (x ? -1 : 1)) / teeth, apart * (i % 2 ? 1.2 : -1.2));
+      mesh.position.set(x * (1 + apart * 1.6), y * (1 + apart * 3), apart * (i % 2 ? 3 : -3));
     });
   });
   return (
-    <group rotation-x={0.45}>
+    <group ref={root} rotation-x={0.45}>
       {gears.map((g, i) => (
         <mesh key={i} ref={(el) => (refs.current[i] = el)} geometry={g.geometry} material={g.material} position={[g.x, g.y, 0]} />
       ))}
@@ -83,6 +99,7 @@ function Gears() {
 // followers light up.
 function Raft() {
   const pulses = useRef([]);
+  const root = useRef();
   const nodes = useMemo(
     () => Array.from({ length: 5 }, (_, i) => {
       const a = (i / 5) * Math.PI * 2 + Math.PI / 2;
@@ -96,13 +113,17 @@ function Raft() {
     return list;
   }, [nodes]);
   useFrame(({ clock }) => {
+    const apart = away(2);
+    root.current.visible = apart < 0.99;
+    root.current.scale.setScalar(1 + apart * 1.1);
+    root.current.rotation.set(apart * 1.4, -0.35, apart * 2.2);
     pulses.current.forEach((mesh, i) => {
       const t = (clock.elapsedTime * 0.7 + i * 0.05) % 1;
       mesh?.position.lerpVectors(nodes[0], nodes[i + 1], t);
     });
   });
   return (
-    <group rotation-y={-0.35}>
+    <group ref={root}>
       <mesh material={dark}><torusGeometry args={[2.1, 0.05, 12, 90]} /></mesh>
       {links.map((geometry, i) => <mesh key={i} geometry={geometry} material={metal} />)}
       {nodes.map((position, i) => (
@@ -120,7 +141,9 @@ function Raft() {
 
 // Storage platters with a ring of heap blocks around them.
 function Storage() {
+  const root = useRef();
   const blocks = useRef();
+  const platters = useRef([]);
   const count = 72;
   useEffect(() => {
     const dummy = new THREE.Object3D();
@@ -138,11 +161,21 @@ function Storage() {
     blocks.current.instanceColor.needsUpdate = true;
     blocks.current.material.needsUpdate = true; // recompile with per-block colours
   }, []);
-  useFrame(() => (blocks.current.rotation.y = -rig.turn * 0.8));
+  useFrame(() => {
+    const apart = away(3);
+    root.current.visible = apart < 0.99;
+    blocks.current.rotation.y = -rig.turn * 0.8 + apart * 3;
+    blocks.current.scale.set(1 + apart * 1.8, 1 + apart * 2.5, 1 + apart * 1.8);
+    platters.current.forEach((disk, i) => {
+      if (!disk) return;
+      disk.position.set(apart * (i % 2 ? 1.4 : -1.4), (i - 2) * (0.45 + apart * 0.9), 0);
+      disk.rotation.z = apart * (i % 2 ? 0.8 : -0.8);
+    });
+  });
   return (
-    <group rotation-x={0.5}>
-      {[-0.9, -0.45, 0, 0.45, 0.9].map((y, i) => (
-        <mesh key={y} material={i === 2 ? violet : metal} position-y={y}><cylinderGeometry args={[1.9, 1.9, 0.08, 72]} /></mesh>
+    <group ref={root} rotation-x={0.5}>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <mesh key={i} ref={(el) => (platters.current[i] = el)} material={i === 2 ? violet : metal}><cylinderGeometry args={[1.9, 1.9, 0.08, 72]} /></mesh>
       ))}
       <instancedMesh ref={blocks} args={[null, null, count]}>
         <boxGeometry />
@@ -195,7 +228,8 @@ function Rig({ onReady }) {
     // The screen stays readable: it only leaves the front once scrolling starts.
     pc.current.position.y = narrow ? -0.55 : -1.3;
     pc.current.rotation.y = -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3;
-    planet.current.rotation.y = rig.turn * 1.3;
+    planet.current.rotation.y = rig.turn * 1.3 + away(4) * 4;
+    planet.current.scale.setScalar(1 - away(4) * 0.6);
     gl.domElement.style.opacity = rig.dim;
   });
 
@@ -211,7 +245,27 @@ function Rig({ onReady }) {
   );
 }
 
+const offset = new THREE.Vector2();
+function Effects() {
+  const aberration = useRef();
+  useFrame(() => {
+    const amount = Math.min(0.006, Math.abs(rig.spin) * 0.0012) + (1 - rig.enter) * 0.004;
+    aberration.current?.offset.set(amount, amount * 0.4);
+  });
+  return (
+    <EffectComposer multisampling={4}>
+      <Bloom mipmapBlur intensity={0.75} luminanceThreshold={0.85} luminanceSmoothing={0.25} radius={0.7} />
+      <ChromaticAberration ref={aberration} offset={offset} />
+      <Vignette offset={0.25} darkness={0.55} />
+      <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+    </EffectComposer>
+  );
+}
+
 export default function Machine({ onReady }) {
+  // Phones, and computers that cannot keep up, do without the glow.
+  const [narrow] = useState(() => window.innerWidth < 900);
+  const [effects, setEffects] = useState(!narrow);
   const [covered, setCovered] = useState(false);
 
   // Stop drawing while an opaque section fills the screen.
@@ -232,18 +286,22 @@ export default function Machine({ onReady }) {
   return (
     <Canvas
       frameloop={covered ? "never" : "always"}
-      dpr={[1, 1.5]}
+      dpr={effects || narrow ? [1, 1.5] : 1}
       camera={{ position: [0, 0, 13], fov: 34 }}
       gl={{ powerPreference: "high-performance" }}
     >
-      <ambientLight intensity={0.25} />
-      <directionalLight position={[4, 6, 8]} intensity={1.1} />
-      <pointLight position={[-6, 2, 4]} intensity={1.4} color={VIOLET} />
+      <color attach="background" args={["#0d0a1c"]} />
+      <PerformanceMonitor onDecline={() => setEffects(false)} />
+      <Field count={narrow ? 900 : 2600} />
+      {effects && <Effects />}
+      <ambientLight intensity={0.8} />
+      <directionalLight position={[4, 6, 8]} intensity={3.4} />
+      <pointLight position={[-6, 2, 4]} intensity={60} color={VIOLET} />
       <Suspense fallback={null}>
         <Environment resolution={128} frames={1}>
-          <Lightformer intensity={1.1} position={[0, 4, 4]} scale={[8, 2, 1]} />
-          <Lightformer intensity={1.2} color="#8f6bff" position={[-5, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
-          <Lightformer intensity={1} color="#ff8a5c" position={[5, -1, 2]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />
+          <Lightformer intensity={7} position={[0, 4, 4]} scale={[8, 2, 1]} />
+          <Lightformer intensity={8} color="#a78bff" position={[-5, 0, 2]} rotation-y={Math.PI / 2} scale={[6, 3, 1]} />
+          <Lightformer intensity={6} color="#ff8a5c" position={[5, -1, 2]} rotation-y={-Math.PI / 2} scale={[6, 2, 1]} />
         </Environment>
         <Rig onReady={onReady} />
       </Suspense>

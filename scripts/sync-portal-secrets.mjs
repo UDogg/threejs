@@ -1,6 +1,6 @@
 // Copies the portal's secrets from GitHub Actions to this repository's Vercel
 // project and redeploys it. Run by .github/workflows/sync-portal-secrets.yml.
-const { PORTAL_PASSWORD = "", PORTAL_GITHUB_TOKEN = "", VERCEL_TOKEN = "", VERCEL_PROJECT = "", GITHUB_REPOSITORY } = process.env;
+const { PORTAL_PASSWORD = "", PORTAL_GITHUB_TOKEN = "", VERCEL_TOKEN = "", VERCEL_PROJECT = "", RESEND_API_KEY = "", GITHUB_REPOSITORY } = process.env;
 
 const fail = (message) => {
   console.error(`::error::${message}`);
@@ -42,7 +42,8 @@ if (matches.length !== 1) {
 const [{ project, teamId }] = matches;
 
 // Production only, so preview deployments cannot publish.
-for (const [key, value] of Object.entries({ PORTAL_PASSWORD, PORTAL_GITHUB_TOKEN })) {
+for (const [key, value] of Object.entries({ PORTAL_PASSWORD, PORTAL_GITHUB_TOKEN, RESEND_API_KEY })) {
+  if (!value) continue; // RESEND_API_KEY is optional.
   await vercel(`/v10/projects/${project.id}/env?upsert=true`, {
     teamId,
     method: "POST",

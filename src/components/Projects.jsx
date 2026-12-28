@@ -1,7 +1,8 @@
 import React, { useRef } from "react";
 
-import { projects } from "../constants";
+import { contact, projects } from "../constants";
 import { DESKTOP, gsap, MOTION, ScrollSmoother, useGSAP } from "../lib/gsap";
+import { tiltCards } from "../lib/tilt";
 import Clip from "./Clip";
 import Heading from "./Heading";
 
@@ -104,10 +105,30 @@ function OtherProjects() {
   );
 }
 
+// The conveyor from the first site, pushed along by scrolling.
+function Conveyor() {
+  const ref = useRef();
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION, () => {
+      gsap.fromTo(ref.current.firstChild, { xPercent: 0 }, { xPercent: -50, duration: 24, ease: "none", repeat: -1 });
+      gsap.fromTo(ref.current, { "--wdth": 62, skewX: -10 }, {
+        "--wdth": 125, skewX: 0, ease: "none", scrollTrigger: { trigger: ref.current, start: "top bottom", end: "top 35%", scrub: true },
+      });
+    });
+  });
+  const phrase = "Check out my GitHub profile for more exciting projects!";
+  return (
+    <a ref={ref} className="conveyor" href={contact.github} target="_blank" rel="noopener noreferrer" aria-label={phrase} data-cursor="Open">
+      <span aria-hidden="true">{[0, 1, 2, 3].map((i) => <b key={i}>{phrase}</b>)}</span>
+    </a>
+  );
+}
+
 export default function Projects() {
   const root = useRef();
 
   useGSAP(() => {
+    tiltCards(".panel", 5);
     const mm = gsap.matchMedia();
 
     // Desktop: the section pins and the reel runs sideways.
@@ -180,6 +201,7 @@ export default function Projects() {
         <div className="reel-bar" aria-hidden="true"><i /></div>
       </div>
       <OtherProjects />
+      <Conveyor />
     </section>
   );
 }

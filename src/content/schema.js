@@ -16,7 +16,7 @@ export const sections = [
   {
     key: "typing",
     label: "Typing line",
-    help: 'One per line. Each is shown after "I am a".',
+    help: 'One per line. Each is typed out after "I am a".',
     type: "lines",
     minItems: 1,
   },
@@ -127,7 +127,7 @@ export const sections = [
       { key: "github", label: "GitHub", type: "url" },
       { key: "linkedin", label: "LinkedIn", type: "url" },
       { key: "website", label: "Website", type: "url" },
-      text("note", "Note under the contact form (needs the EmailJS keys)", optional),
+      text("note", "Line above the contact form", optional),
     ],
   },
 ];

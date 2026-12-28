@@ -4,6 +4,7 @@ import { contact, hero, typing } from "../constants";
 import { DESKTOP, gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import { rig } from "../lib/rig";
 
+const COLORS = ["#ffd700", "#00bfff", "#5fe07a", "#ff6a3d", "#2dd4bf"];
 const words = contact.fullName.split(/\s+/);
 
 export default function Hero({ started }) {
@@ -28,12 +29,18 @@ export default function Hero({ started }) {
         .from(tagline.lines, { yPercent: 110, stagger: 0.1 }, 0.8)
         .from(".hero-role, .hero-cue", { autoAlpha: 0, y: 20 }, 1);
 
-      // The role under the tagline decodes itself into the next one.
-      const roles = gsap.timeline({ repeat: -1, delay: 2.5 });
-      typing.forEach((_, i) => {
-        roles.to(".hero-role b", {
-          duration: 1.1, scrambleText: { text: typing[(i + 1) % typing.length], chars: "lowerCase", speed: 0.5 },
-        }, "+=1.8");
+      // The typing line: written out, held, deleted, next.
+      const role = root.current.querySelector(".hero-role b");
+      const typed = { n: 0 };
+      const roles = gsap.timeline({ repeat: -1, delay: 1.6 });
+      typing.forEach((text, i) => {
+        const show = () => {
+          role.textContent = text.slice(0, Math.round(typed.n));
+          role.style.color = COLORS[i % COLORS.length];
+        };
+        roles
+          .fromTo(typed, { n: 0 }, { n: text.length, duration: text.length * 0.075, ease: "none", onUpdate: show, immediateRender: false })
+          .to(typed, { n: 0, duration: text.length * 0.035, ease: "none", onUpdate: show }, "+=1.5");
       });
 
       // Leaving: the two halves of the name pull apart.

@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "vite",
@@ -12,16 +12,17 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emailjs/browser": "^3.10.0",
     "@fontsource-variable/archivo": "^6.0.1",
     "@gsap/react": "^2.1.2",
     "@react-three/drei": "^9.56.24",
     "@react-three/fiber": "^8.11.1",
+    "@react-three/postprocessing": "^2.16.3",
     "gsap": "^3.15.1",
+    "postprocessing": "^6.36.4",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-icons": "^4.9.0",
-    "three": "^0.149.0"
+    "three": "^0.169.0"
   },
   "devDependencies": {
     "@types/react": "^18.0.27",

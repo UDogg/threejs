@@ -1,49 +1,12 @@
-import React, { useRef, useState } from "react";
-import emailjs from "@emailjs/browser";
+import React, { useRef } from "react";
 
 import { contact, lastUpdated } from "../constants";
 import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
+import ContactForm from "./ContactForm";
 import Heading from "./Heading";
 import Magnetic from "./Magnetic";
 
-const env = import.meta.env;
-const formWorks = env.VITE_APP_EMAILJS_SERVICE_ID && env.VITE_APP_EMAILJS_TEMPLATE_ID && env.VITE_APP_EMAILJS_PUBLIC_KEY;
 const updatedOn = new Date(lastUpdated).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
-
-function ContactForm() {
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
-  const submit = async (e) => {
-    e.preventDefault();
-    const form = e.currentTarget;
-    const { name, email, message } = Object.fromEntries(new FormData(form));
-    setStatus("sending");
-    try {
-      await emailjs.send(
-        env.VITE_APP_EMAILJS_SERVICE_ID,
-        env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        { from_name: name, to_name: contact.fullName, from_email: email, to_email: contact.email, message },
-        env.VITE_APP_EMAILJS_PUBLIC_KEY
-      );
-      form.reset();
-      setStatus("sent");
-    } catch (error) {
-      console.error(error);
-      setStatus("failed");
-    }
-  };
-  return (
-    <form className="contact-form" onSubmit={submit}>
-      <label>Your name<input name="name" autoComplete="name" required /></label>
-      <label>Your email<input name="email" type="email" autoComplete="email" required /></label>
-      <label>Your message<textarea name="message" rows={4} required /></label>
-      <Magnetic as="button" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</Magnetic>
-      <p role="status">
-        {status === "sent" && "Thank you. I will get back to you as soon as possible."}
-        {status === "failed" && `That did not send. Please email ${contact.email} instead.`}
-      </p>
-    </form>
-  );
-}
 
 export default function Contact() {
   const root = useRef();
@@ -56,6 +19,9 @@ export default function Contact() {
       });
       gsap.from(".contact-links > *", {
         scale: 0, stagger: 0.07, ease: "back.out(1.8)", clearProps: "scale", scrollTrigger: { trigger: ".contact-links", start: "top 92%" },
+      });
+      gsap.from(".contact-form label", {
+        x: -80, autoAlpha: 0, stagger: 0.1, scrollTrigger: { trigger: ".contact-form", start: "top 85%" },
       });
       return () => split.revert();
     });
@@ -72,7 +38,8 @@ export default function Contact() {
         {contact.website && <Magnetic href={contact.website} {...external}>Website</Magnetic>}
         {contact.phone && <Magnetic href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</Magnetic>}
       </div>
-      {formWorks && <ContactForm />}
+      {contact.note && <p className="contact-note">{contact.note}</p>}
+      <ContactForm />
       <footer>
         <p>{contact.location}</p>
         <p>Updated {updatedOn}. <a href="/admin/">Edit site</a></p>

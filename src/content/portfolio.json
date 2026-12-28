@@ -2,16 +2,16 @@
   "lastUpdated": "2026-12-28",
   "hero": {
     "name": "Utkarsh",
-    "tagline": "Backend and full stack developer building distributed systems, APIs and data-heavy web apps."
+    "tagline": "I build backends, distributed systems and the web apps that sit on top of them."
   },
   "about": {
-    "text": "I'm a backend developer at Fyntune Solutions, building and maintaining PHP/Laravel and MySQL services for a digital insurance broker platform. I hold a B.S. in Computer Science from Penn State.\n\nFrom systems programming to modern web apps to AI integration, I love exploring how different layers of computing fit together. Outside work I build systems software, including DistKV, a multi-Raft key-value store that I put through a 42-run fault-injection study.\n\nI experiment fearlessly, learn obsessively, and share openly, whether that's code, insight, or a fun tech meme."
+    "text": "I'm a backend developer at Fyntune Solutions in Mumbai, working on the PHP/Laravel and MySQL services behind a digital insurance broker platform. I have a B.S. in Computer Science from Penn State.\n\nAfter hours I build systems software, then try to break it. DistKV, my multi-Raft key-value store, has been through 42 fault-injection runs, including killing its leader under load.\n\nI like knowing how every layer works, from memory allocators to browser animation. When I learn something I share it as code, a write-up or a tech meme."
   },
   "typing": [
     "backend developer.",
     "full stack developer.",
     "systems programmer.",
-    "NLP enthusiast.",
+    "fan of natural language processing.",
     "Penn State CS graduate."
   ],
   "services": [
@@ -92,7 +92,7 @@
         "Built Next.js frontends, integrated with GitLab CI/CD pipelines.",
         "Scaled Django and Django Rest Framework backend APIs, integrated with GitLab CI/CD pipelines.",
         "Resolved CORS (Cross-Origin Resource Sharing) errors.",
-        "My first time working with a full development team and DevOps."
+        "Worked with a full development team and DevOps for the first time."
       ]
     },
     {
@@ -102,8 +102,8 @@
       "iconBg": "#E6DEDD",
       "date": "April 2022 - Dec 2022",
       "points": [
-        "Helped international students settle in by minimizing culture shock.",
-        "Tracked and curated resources for diversification and utilization of international potential.",
+        "Helped international students settle in and get past culture shock.",
+        "Found and curated resources for international students.",
         "Organized events to increase inclusivity in the Penn State community.",
         "Helped students belong in a predominantly white institution (PWI)."
       ]
@@ -116,7 +116,7 @@
       "date": "Nov 2021 - Dec 2022",
       "points": [
         "Identified technical failures by charting the issues faced by students and faculty.",
-        "Conducted a solution-oriented procedure to eliminate outlined failures.",
+        "Worked out fixes for the failures found.",
         "Helped instructors establish secure routes to the Penn State network.",
         "Wiped hard drives, and reimaged and updated AIO systems."
       ]
@@ -385,11 +385,11 @@
   "projects": [
     {
       "name": "DistKV",
-      "description": "Multi-Raft key-value store: 24 shards at RF 3 with leader leases, leadership transfer and a group-commit WAL. In a 42-run fault-injection study, 11 of 12 faults caused zero failed requests, with leader-crash recovery in 796 ms.",
+      "description": "A key-value store that keeps answering when servers die. It runs 24 Raft shards, three copies each, with leader leases, leadership transfer and a group-commit log. In a 42-run fault-injection study, 11 of 12 faults caused zero failed requests, and a crashed leader was replaced in 796 ms.",
       "tags": [
         "Go",
         "Raft",
-        "Distributed"
+        "Distributed systems"
       ],
       "source_code_link": "https://github.com/UDogg/DistKV",
       "image": "/media/distkv.jpg",
@@ -397,10 +397,10 @@
     },
     {
       "name": "Babel Bazaar",
-      "description": "A deliberately polyglot e-commerce platform that shows fault isolation and recoverable asynchronous design. It runs entirely on localhost, with a storefront, an admin panel and a Go gateway in front of every core service.",
+      "description": "An online shop written in several languages on purpose, to show that one service can fail without taking the rest down. It has a storefront, an admin panel and a Go gateway in front of every core service, and runs entirely on your own machine.",
       "tags": [
         "Go",
-        "microservices",
+        "Microservices",
         "Docker Compose"
       ],
       "source_code_link": "https://github.com/UDogg/ecom",
@@ -409,11 +409,11 @@
     },
     {
       "name": "SiegeSeal",
-      "description": "Non-repudiable messaging for parties who don't trust the channel or each other. A C++17 library, command line tool and simulation, plus a classroom web app that speaks the same protocol.",
+      "description": "Signed messaging for people who don't trust the channel, or each other. Altering a letter, forging one or denying you sent it leaves proof. It is a C++17 library, a command line tool and a simulation, plus a classroom web app that speaks the same protocol.",
       "tags": [
         "C++17",
-        "cryptography",
-        "web app"
+        "Cryptography",
+        "Web app"
       ],
       "source_code_link": "https://github.com/UDogg/SiegeSeal",
       "image": "/media/siegeseal.jpg",
@@ -421,7 +421,7 @@
     },
     {
       "name": "ForgeKey",
-      "description": "Passwords and cryptography toolkit that runs entirely in the browser. Regenerates the same strong password from memory every time, plus encryption, secret links, signatures, secret sharing and 2FA codes.",
+      "description": "A password and cryptography toolkit that never leaves your browser. It rebuilds the same strong password from memory every time, and handles encryption, secret links, signatures, secret sharing and 2FA codes.",
       "tags": [
         "JavaScript",
         "Cryptography",
@@ -434,7 +434,7 @@
     },
     {
       "name": "ThreadFS",
-      "description": "User-level threading library and scheduler: a C++ coroutine runtime with work-stealing, an MLFQ scheduler and epoll/kqueue async I/O, reaching 3-5x the throughput of pthreads.",
+      "description": "A user-level threading library and scheduler. Its C++ coroutine runtime uses work stealing, an MLFQ scheduler and epoll/kqueue async I/O to reach 3-5x the throughput of pthreads.",
       "tags": [
         "C++",
         "Coroutines",
@@ -447,11 +447,11 @@
     },
     {
       "name": "SecLint",
-      "description": "Clang/LLVM concurrency and security linter that detects races, deadlocks and overflows, with 20% higher precision than existing tools.",
+      "description": "A Clang/LLVM linter for concurrency and security bugs. It finds races, deadlocks and overflows with 20% higher precision than existing tools.",
       "tags": [
         "LLVM",
         "Clang",
-        "StaticAnalysis",
+        "Static analysis",
         "Security"
       ],
       "source_code_link": "",
@@ -460,7 +460,7 @@
     },
     {
       "name": "MonitoringStack",
-      "description": "Observability platform: an end-to-end metrics pipeline from Go agents to a TSDB to React/D3 dashboards, with alerting. Scaled to 200+ nodes with query latency under 50 ms.",
+      "description": "A complete metrics pipeline, from Go agents through a time-series database to React and D3 dashboards with alerts. Scaled to 200+ nodes with queries under 50 ms.",
       "tags": [
         "Go",
         "TSDB",
@@ -473,7 +473,7 @@
     },
     {
       "name": "MemAnalyzer",
-      "description": "Dynamic memory profiler for C projects, based on GCC. Finds use-after-free, leaks and fragmentation, with interactive React/D3 dashboards.",
+      "description": "A runtime memory bug detector for C. It hooks every heap call to catch leaks, double frees, overflows and writes after free, then shows them on an interactive React and D3 dashboard.",
       "tags": [
         "GCC",
         "C",
@@ -486,7 +486,7 @@
     },
     {
       "name": "RayTracer",
-      "description": "Hybrid renderer using Vulkan compute with a CPU fallback. Implements BVH, global illumination and motion blur, with a 10-50x GPU speedup.",
+      "description": "A hybrid renderer that runs on Vulkan compute and falls back to the CPU. It does global illumination and motion blur over a BVH, with a 10-50x speedup on the GPU.",
       "tags": [
         "Vulkan",
         "C++",
@@ -498,12 +498,12 @@
       "video": ""
     },
     {
-      "name": "JBOD Manipulation using C",
-      "description": "A C program that iterates through a 1MB JBOD split into disks and blocks and copies the data into a user-provided buffer.",
+      "name": "JBOD driver in C",
+      "description": "A storage driver in C for a simulated 1 MB array of disks. It mounts the disks, seeks across disks and blocks, and reads the data into the caller's buffer.",
       "tags": [
         "C",
         "Linux",
-        "makefile"
+        "Make"
       ],
       "source_code_link": "https://github.com/UDogg/CMPSC311",
       "image": "code-1",
@@ -511,11 +511,10 @@
     },
     {
       "name": "Whack-A-Mole",
-      "description": "A basic Whack-A-Mole game with a GUI, written in Python using pygame.",
+      "description": "The arcade classic in Python and pygame. The moles get the last laugh.",
       "tags": [
         "Python",
-        "pygame",
-        "random"
+        "pygame"
       ],
       "source_code_link": "https://github.com/UDogg/Whack-A-Mole",
       "image": "/media/whack-a-mole.jpg",
@@ -523,9 +522,9 @@
     },
     {
       "name": "Brick Break",
-      "description": "A brick breaker game written in Python using pygame.",
+      "description": "Paddle, ball, bricks, three lives. Written in Python with pygame.",
       "tags": [
-        "python",
+        "Python",
         "pygame"
       ],
       "source_code_link": "https://github.com/UDogg/brickbreak",
@@ -534,11 +533,11 @@
     },
     {
       "name": "Django CRM",
-      "description": "A customer relationship manager created using Django, with full CRUD operations and user authentication.",
+      "description": "A customer relationship manager in Django, with user accounts and full control over leads, agents and categories.",
       "tags": [
         "Python",
         "Django",
-        "html"
+        "HTML"
       ],
       "source_code_link": "https://github.com/UDogg/djanproj",
       "image": "/media/django-crm.jpg",
@@ -546,7 +545,7 @@
     },
     {
       "name": "Kubernetes Deployment",
-      "description": "This 3D website was deployed using Kubernetes.",
+      "description": "This website, packed into a container and run on Kubernetes.",
       "tags": [
         "Shell",
         "Linux",
@@ -558,19 +557,20 @@
     },
     {
       "name": "Learning Prisma",
-      "description": "Made using TypeScript and Prisma.",
+      "description": "A small full stack app built to learn data modelling with Prisma, Next.js, GraphQL and PostgreSQL.",
       "tags": [
         "TypeScript",
+        "Next.js",
         "Prisma",
-        "MySQL"
+        "PostgreSQL"
       ],
       "source_code_link": "https://github.com/UDogg/Prisma",
       "image": "prisma",
       "video": ""
     },
     {
-      "name": "qApply backend (testing) and frontend",
-      "description": "I learned Django Rest Framework and Test-Driven Development, how to resolve CORS errors, and how to call APIs dynamically using Next.js.",
+      "name": "qApply",
+      "description": "Where I learned test-driven development with Django Rest Framework, and how to call an API from Next.js without fighting CORS.",
       "tags": [
         "TypeScript",
         "Python",
@@ -582,8 +582,8 @@
       "video": ""
     },
     {
-      "name": "Fastest Zig calculator in the world aka 'Ziggy'",
-      "description": "I learned how to use Zig and built a simple calculator with it.",
+      "name": "Ziggy, the fastest Zig calculator in the world",
+      "description": "A command line calculator, and my first program in Zig.",
       "tags": [
         "Zig"
       ],
@@ -592,11 +592,13 @@
       "video": "/media/ziggy.mp4"
     },
     {
-      "name": "Spring Boot, Angular full stack application",
-      "description": "I learned Spring Boot, and how to build APIs and test them using Postman. The first-draft frontend was made using Angular.",
+      "name": "Employee manager",
+      "description": "An employee management platform: a Spring Boot API on MySQL, tested with Postman, with a first draft of an Angular frontend.",
       "tags": [
-        "TypeScript",
-        "Java"
+        "Java",
+        "Spring Boot",
+        "Angular",
+        "MySQL"
       ],
       "source_code_link": "https://github.com/UDogg/springang",
       "image": "java",
@@ -606,21 +608,21 @@
   "research": [
     {
       "title": "Raft Under Fire",
-      "description": "DistKV fault-injection study: 12 faults, 42 runs and 5.35M operations on fresh 5-node clusters. Recovery tracked election timeout (397 ms to 1.60 s). It also exposed a client gray-failure bug: a paused leader failed 10.8% of requests for 8.50 s, and a per-attempt timeout brought that to 0 failures and 1.10 s recovery.",
+      "description": "What happens to DistKV when you attack it? I injected 12 kinds of fault over 42 runs and 5.35M operations on fresh five-node clusters. Recovery tracked the election timeout, from 397 ms to 1.60 s. The study also caught a gray failure: a paused leader failed 10.8% of requests for 8.50 s. A per-attempt timeout brought that down to no failures and a 1.10 s recovery.",
       "link": "https://github.com/UDogg/DistKV",
       "image": "",
       "video": ""
     },
     {
-      "title": "Botnets Research",
-      "description": "Infection-detection guide covering Mirai, the Morris worm and port scanning.",
+      "title": "Botnets",
+      "description": "A guide to spotting an infection, covering Mirai, the Morris worm and port scanning.",
       "link": "https://udogg.github.io/b.pdf",
       "image": "",
       "video": ""
     },
     {
       "title": "Concurrency and Conservative Two-Phase Locking",
-      "description": "Illustrated technical description of concurrency control and conservative two-phase locking (C2PL), a deadlock-free approach, with interactive simulations.",
+      "description": "How databases keep transactions from colliding. An illustrated explanation of conservative two-phase locking, which cannot deadlock, with simulations you can step through.",
       "link": "https://udogg.github.io/conc.html",
       "image": "/media/locking.jpg",
       "video": "/media/locking.mp4"
@@ -651,19 +653,19 @@
   ],
   "funFacts": [
     {
-      "text": "I've played the synthesizer for over 6 years (classical & waltz lover).",
+      "text": "I've played the synthesizer for over six years, mostly classical pieces and waltzes.",
       "icon": "🎹"
     },
     {
-      "text": "Sci-fi, anime, and light novels are my creative recharge.",
+      "text": "I recharge on sci-fi, anime and light novels.",
       "icon": "📚"
     },
     {
-      "text": "My favorite part of coding? The \"aha\" moment when something finally works.",
+      "text": "My favourite part of coding is the \"aha\" moment when it finally works.",
       "icon": "💡"
     },
     {
-      "text": "I literally post tech memes on my entire Instagram. No regrets.",
+      "text": "My entire Instagram is tech memes. No regrets.",
       "icon": "🎮"
     }
   ],
@@ -675,6 +677,6 @@
     "github": "https://github.com/UDogg",
     "linkedin": "https://www.linkedin.com/in/utkarsh-choudhary-a46146a4/",
     "website": "https://udogg.github.io",
-    "note": "Contact Form intentionally broken."
+    "note": "Hiring, building something, or found a bug in this page? Write to me."
   }
 }
