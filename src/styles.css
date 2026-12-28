@@ -2,7 +2,7 @@
   --ink: #0d0a1c;
   --night: #171130;
   --lilac: #cbbdff;
-  --violet: #7c4dff;
+  --violet: #6b3cf0;
   --hot: #ff6a3d;
   --chalk: #f4f0ff;
   --quiet: #b3a9d6;
@@ -84,6 +84,10 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 }
 .preloader-count span { display: block; }
 
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 16px; top: -80px; z-index: 95; padding: 12px 20px; border-radius: 99px; background: var(--hot); color: var(--ink); font-weight: 700; }
+.skip:focus { top: 14px; }
+
 /* Navigation */
 .nav-bar {
   position: fixed; inset: 0 0 auto; z-index: 60;
@@ -105,6 +109,10 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .roll::before { content: attr(data-text) / ""; }
 a:hover > .roll::before { transform: translateY(-110%); }
 a:hover > .roll::after { transform: none; }
+.nav-bar nav a { position: relative; }
+.nav-bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--hot); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.76, 0, 0.18, 1); }
+.nav-bar nav a[aria-current]::after { transform: none; }
+.nav-progress { position: absolute; inset: auto 0 0; height: 3px; background: var(--hot); transform: scaleX(0); transform-origin: left; }
 .menu { position: fixed; inset: 0; z-index: 50; visibility: hidden; background: var(--violet); display: grid; align-items: center; padding: 90px var(--gutter) 40px; }
 .menu li { overflow: hidden; }
 .menu a { display: block; text-decoration: none; font-size: clamp(2.6rem, 14vw, 5rem); line-height: 1.12; font-weight: 850; font-stretch: 118%; letter-spacing: -0.04em; }
@@ -154,8 +162,8 @@ a:hover > .roll::after { transform: none; }
 .panel-media video, .panel-media img, .paper-clip video { width: 100%; height: 100%; object-fit: contain; }
 .panel-text { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; margin-top: 22px; }
 .panel h3 { font-size: clamp(1.7rem, 2.9vw, 3.2rem); line-height: 1; letter-spacing: -0.045em; overflow-wrap: anywhere; }
-.panel-text p { font-size: 0.92rem; line-height: 1.45; }
-.panel-text .tags { color: var(--chalk); opacity: 0.85; margin: 0.5em 0; }
+.panel-text p { font-size: clamp(0.95rem, 1.05vw, 1.3rem); line-height: 1.45; }
+.panel-text .tags { color: var(--chalk); margin: 0.5em 0; }
 .panel-text a { font-weight: 700; }
 .reel-bar { position: absolute; inset: auto 0 0; height: 8px; background: rgb(13 10 28 / 0.3); }
 .reel-bar i { display: block; height: 100%; background: var(--hot); transform-origin: left; }
@@ -184,8 +192,7 @@ a:hover > .roll::after { transform: none; }
 .work { display: grid; grid-template-columns: 42% 1fr; padding: 20vh var(--gutter); }
 .work-title { height: 100vh; display: flex; align-items: flex-end; padding-bottom: 8vh; margin-top: -20vh; }
 .jobs { position: relative; }
-.wire { position: absolute; left: 35px; top: 20px; width: 2px; height: calc(100% - 20px); overflow: visible; }
-.wire path { stroke: var(--hot); stroke-width: 2; fill: none; }
+.wire { position: absolute; left: 35px; top: 20px; width: 2px; height: calc(100% - 20px); background: var(--hot); }
 .job { position: relative; padding: 0 0 6vh 100px; }
 .job:last-child { padding-bottom: 0; }
 .job-logo { position: absolute; left: 0; top: 0; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; overflow: hidden; font-size: 1.8rem; font-weight: 900; }
@@ -300,6 +307,15 @@ a:hover > .roll::after { transform: none; }
   .wire { display: none; }
   .skill { grid-template-columns: 1fr; gap: 14px; }
   .belt li { padding: 18px 22px; }
+}
+
+/* Phones held sideways. */
+@media (max-height: 520px) {
+  .hero { min-height: 100svh; padding: 62px var(--gutter) 16px; }
+  .hero h1 { font-size: min(calc((100vw - var(--gutter) * 2) / var(--letters) * 1.32), 22vh); }
+  .hero-tagline { max-width: 34ch; font-size: 0.95rem; }
+  .hero-foot .card { padding: 12px 18px; }
+  .hero-role { margin-top: 0.2em; font-size: 0.9rem; }
 }
 
 /* Without motion the reel is an ordinary grid. */

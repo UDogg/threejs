@@ -1,4 +1,4 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 
 import { contact, lastUpdated } from "../constants";
 import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
@@ -11,6 +11,12 @@ const updatedOn = new Date(lastUpdated).toLocaleDateString("en-US", { dateStyle:
 
 export default function Contact() {
   const root = useRef();
+  const [copied, setCopied] = useState(false);
+  const copy = () =>
+    navigator.clipboard?.writeText(contact.email).then(() => {
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }, () => {});
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
       const split = SplitText.create(".email", { type: "chars" });
@@ -35,6 +41,7 @@ export default function Contact() {
       <Heading>Say hello</Heading>
       <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>
       <div className="contact-links">
+        <Magnetic as="button" onClick={copy}>{copied ? "Copied" : "Copy email"}</Magnetic>
         <Magnetic href={contact.github} {...external}>GitHub</Magnetic>
         <Magnetic href={contact.linkedin} {...external}>LinkedIn</Magnetic>
         {contact.website && <Magnetic href={contact.website} {...external}>Website</Magnetic>}

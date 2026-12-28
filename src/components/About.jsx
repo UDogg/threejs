@@ -29,6 +29,7 @@ export default function About({ onOpenDocument }) {
 
   return (
     <section ref={root} id="about" className="about" data-stop="1" data-x="0.72" aria-label="About">
+      <h2 className="sr-only">About</h2>
       <div className="card about-text">
         {about.text.split(/\n+/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         <Magnetic as="button" onClick={() => onOpenDocument(DOCUMENTS.resume)}>Read my resume</Magnetic>

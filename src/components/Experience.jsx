@@ -9,8 +9,8 @@ export default function Experience() {
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MOTION, () => {
-      gsap.from(".wire path", {
-        drawSVG: "0%", ease: "none",
+      gsap.from(".wire", {
+        scaleY: 0, transformOrigin: "50% 0%", ease: "none",
         scrollTrigger: { trigger: ".jobs", start: "top 65%", end: "bottom 65%", scrub: true },
       });
       gsap.utils.toArray(".job").forEach((job) => {
@@ -32,7 +32,7 @@ export default function Experience() {
     <section ref={root} id="work" className="work" data-stop="2" data-x="-0.52">
       <div className="work-title"><Heading>Work</Heading></div>
       <ol className="jobs">
-        <svg className="wire" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 2 100"><path d="M1 0V100" vectorEffect="non-scaling-stroke" /></svg>
+        <i className="wire" aria-hidden="true" />
         {experiences.map((job, i) => (
           <li key={i} className="job">
             <div className="job-logo" style={{ background: job.iconBg || "#383E56" }}>

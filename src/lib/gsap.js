@@ -2,7 +2,6 @@ import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
 import { CustomEase } from "gsap/CustomEase";
 import { Draggable } from "gsap/Draggable";
-import { DrawSVGPlugin } from "gsap/DrawSVGPlugin";
 import { InertiaPlugin } from "gsap/InertiaPlugin";
 import { Physics2DPlugin } from "gsap/Physics2DPlugin";
 import { ScrambleTextPlugin } from "gsap/ScrambleTextPlugin";
@@ -11,7 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(
-  useGSAP, CustomEase, Draggable, DrawSVGPlugin, InertiaPlugin, Physics2DPlugin,
+  useGSAP, CustomEase, Draggable, InertiaPlugin, Physics2DPlugin,
   ScrambleTextPlugin, ScrollSmoother, ScrollTrigger, SplitText
 );
 CustomEase.create("machine", "0.76, 0, 0.18, 1");

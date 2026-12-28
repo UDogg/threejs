@@ -16,13 +16,13 @@ import Testimonials from "./components/Testimonials";
 import { gsap, MOTION, reducedMotion, ScrollSmoother, ScrollTrigger, useGSAP } from "./lib/gsap";
 import { rig } from "./lib/rig";
 
-const Machine = lazy(() => import("./components/Machine"));
+const machineModule = import("./components/Machine"); // starts loading at once, next to the font
+const Machine = lazy(() => machineModule);
 
 // Moves the machine from part to part as the sections with data-stop arrive.
-function driveMachine() {
+function driveMachine(narrow) {
   const stops = gsap.utils.toArray("[data-stop]");
   const pose = (el) => ({ stop: Number(el.dataset.stop), x: Number(el.dataset.x) });
-  const narrow = window.innerWidth < 900;
   stops.slice(1).forEach((el, i) => {
     const dim = (index) => (narrow && index > 0 && index < stops.length - 1 ? 0.5 : 1);
     gsap.fromTo(rig, { ...pose(stops[i]), dim: dim(i) }, {
@@ -75,14 +75,16 @@ export default function App() {
 
   const mounted = fonts && smooth;
   useGSAP(() => {
-    if (mounted) driveMachine();
+    if (!mounted) return;
+    // Built again when the window crosses the phone width, e.g. on rotation.
+    gsap.matchMedia().add({ narrow: "(max-width: 899px)", wide: "(min-width: 900px)" }, ({ conditions }) => driveMachine(conditions.narrow));
   }, { dependencies: [mounted] });
 
   return (
     <>
       <Preloader ready={mounted && machine} onDone={start} />
       <Cursor />
-      <Nav onOpenDocument={setDoc} />
+      <Nav ready={mounted} onOpenDocument={setDoc} />
       <div className="machine" aria-hidden="true">
         {mounted && (
           <ErrorBoundary onError={machineReady}>
