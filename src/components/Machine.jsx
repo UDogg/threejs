@@ -227,8 +227,8 @@ function Rig({ onReady }) {
     spin.current.rotation.y = rig.turn;
     // The screen stays readable: it only leaves the front once scrolling starts.
     pc.current.position.y = narrow ? -0.55 : -1.3;
-    pc.current.rotation.y = -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3;
-    planet.current.rotation.y = rig.turn * 1.3 + away(4) * 4;
+    pc.current.rotation.set(rig.pc.pitch, -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3 + rig.pc.yaw, 0);
+    planet.current.rotation.set(rig.planet.pitch, rig.turn * 1.3 + away(4) * 4 + rig.planet.yaw, 0);
     planet.current.scale.setScalar(1 - away(4) * 0.6);
     gl.domElement.style.opacity = rig.dim;
   });

@@ -24,7 +24,7 @@ function driveMachine() {
   const pose = (el) => ({ stop: Number(el.dataset.stop), x: Number(el.dataset.x) });
   const narrow = window.innerWidth < 900;
   stops.slice(1).forEach((el, i) => {
-    const dim = (index) => (index === 0 ? 1 : narrow ? 0.28 : 1);
+    const dim = (index) => (narrow && index > 0 && index < stops.length - 1 ? 0.5 : 1);
     gsap.fromTo(rig, { ...pose(stops[i]), dim: dim(i) }, {
       ...pose(el), dim: dim(i + 1), ease: "none", immediateRender: false,
       scrollTrigger: { trigger: el, start: "top bottom", end: "top 15%", scrub: true },

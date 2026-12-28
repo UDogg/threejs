@@ -25,7 +25,7 @@ export default function Research() {
     <section ref={root} id="research" className="research" data-stop="3" data-x="0.74">
       <Heading>Research</Heading>
       {research.map((item) => (
-        <article key={item.title} className="paper">
+        <article key={item.title} className="card paper">
           <i className="paper-rule" aria-hidden="true" />
           <h3>{item.title}</h3>
           {item.video && <div className="paper-clip"><Clip {...item} /></div>}

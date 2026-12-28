@@ -63,9 +63,9 @@ export default function Field({ count }) {
     u.uTurn.value = rig.turn * 0.6 + (1 - rig.enter) * 6;
     u.uFlow.value = rig.stop * 9;
     u.uSpeed.value = rig.spin;
-    // Bright on the opening screen and while moving, quiet behind text.
-    const still = 1 - 0.68 * Math.min(1, rig.stop * 2);
-    u.uCalm.value = still + (1 - still) * Math.min(1, Math.abs(rig.spin) / 2.5);
+    // Bright on the opening screen, faint behind the sections with text.
+    const still = 1 - 0.8 * Math.min(1, rig.stop * 2);
+    u.uCalm.value = still + (1 - still) * 0.5 * Math.min(1, Math.abs(rig.spin) / 3);
     u.uSize.value = (size.height / viewport.height) * viewport.dpr * 0.95;
   });
   return (

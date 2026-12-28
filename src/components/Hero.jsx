@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import { contact, hero, typing } from "../constants";
 import { DESKTOP, gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import { rig } from "../lib/rig";
+import Grab from "./Grab";
 
 const COLORS = ["#ffd700", "#00bfff", "#5fe07a", "#ff6a3d", "#2dd4bf"];
 const words = contact.fullName.split(/\s+/);
@@ -83,13 +84,14 @@ export default function Hero({ started }) {
 
   return (
     <section ref={root} id="top" className="hero" data-stop="0" data-x="0" style={{ "--letters": longest }}>
+      <Grab part="pc" className="grab-pc" />
       <h1 aria-label={contact.fullName}>
         {words.map((word) => (
           <span key={word} className="hero-line" aria-hidden="true"><span className="hero-word">{word}</span></span>
         ))}
       </h1>
       <div className="hero-foot">
-        <div>
+        <div className="card">
           <p className="hero-tagline">{hero.tagline}</p>
           <p className="hero-role" aria-hidden="true">I am a <b>{typing[0]}</b></p>
         </div>

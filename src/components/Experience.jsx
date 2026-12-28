@@ -38,9 +38,11 @@ export default function Experience() {
             <div className="job-logo" style={{ background: job.iconBg || "#383E56" }}>
               {job.icon ? <img src={job.icon} alt="" /> : <span aria-hidden="true">{job.company_name.charAt(0)}</span>}
             </div>
+            <div className="card">
             <h3>{job.title}</h3>
             <p className="job-meta">{job.company_name}<br />{job.date}</p>
             <ul>{job.points.map((point, j) => <li key={j}>{point}</li>)}</ul>
+            </div>
           </li>
         ))}
       </ol>

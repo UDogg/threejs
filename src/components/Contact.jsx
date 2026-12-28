@@ -3,6 +3,7 @@ import React, { useRef } from "react";
 import { contact, lastUpdated } from "../constants";
 import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import ContactForm from "./ContactForm";
+import Grab from "./Grab";
 import Heading from "./Heading";
 import Magnetic from "./Magnetic";
 
@@ -30,6 +31,7 @@ export default function Contact() {
   const external = { target: "_blank", rel: "noopener noreferrer" };
   return (
     <section ref={root} id="contact" className="contact" data-stop="4" data-x="0.5">
+      <Grab part="planet" className="grab-planet" />
       <Heading>Say hello</Heading>
       <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>
       <div className="contact-links">
@@ -38,8 +40,10 @@ export default function Contact() {
         {contact.website && <Magnetic href={contact.website} {...external}>Website</Magnetic>}
         {contact.phone && <Magnetic href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</Magnetic>}
       </div>
-      {contact.note && <p className="contact-note">{contact.note}</p>}
-      <ContactForm />
+      <div className="card contact-card">
+        {contact.note && <p className="contact-note">{contact.note}</p>}
+        <ContactForm />
+      </div>
       <footer>
         <p>{contact.location}</p>
         <p>Updated {updatedOn}. <a href="/admin/">Edit site</a></p>
