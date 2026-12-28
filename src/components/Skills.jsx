@@ -1,10 +1,11 @@
-import React, { useRef } from "react";
+import React, { lazy, Suspense, useRef } from "react";
 
 import { skills, technologies } from "../constants";
 import { gsap, MOTION, reducedMotion, ScrollTrigger, useGSAP } from "../lib/gsap";
-import Balls from "./Balls";
 import ErrorBoundary from "./ErrorBoundary";
 import Heading from "./Heading";
+
+const Balls = lazy(() => import("./Balls"));
 
 const half = Math.ceil(technologies.length / 2);
 const belts = [technologies.slice(0, half), technologies.slice(half)].filter((b) => b.length);
@@ -42,7 +43,7 @@ export default function Skills() {
   return (
     <section ref={root} id="skills" className="skills" data-opaque>
       <Heading>Skills</Heading>
-      {!reducedMotion() && <ErrorBoundary><Balls /></ErrorBoundary>}
+      {!reducedMotion() && <ErrorBoundary><Suspense fallback={<div className="balls" />}><Balls /></Suspense></ErrorBoundary>}
       <div className="belts">
         {belts.map((belt, i) => (
           <div key={i} className="belt">

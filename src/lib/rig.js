@@ -8,5 +8,7 @@ export const rig = {
   spin: 0, // extra speed from fast scrolling
   px: 0, // pointer, -1 to 1
   py: 0,
+  pc: { yaw: 0, pitch: 0 }, // how far each has been dragged, see Grab.jsx
+  planet: { yaw: 0, pitch: 0 },
   enter: 0, // 0 to 1 while the machine arrives
 };

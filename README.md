@@ -42,7 +42,7 @@ This portfolio website, titled "Utkarsh | Developer” showcases the work and ac
 **About:** Provides a brief introduction to Utkarsh Choudhary, highlighting his background, skills, and professional interests.
 **Work:** Showcases a selection of Utkarsh's previous work projects, accompanied by detailed descriptions and interactive visuals.
 **Contact:** An interactive contact form allowing visitors to contact Utkarsh directly for inquiries or collaboration opportunities.
-**Footer:** Contains essential links, copyright information, and any additional information Utkarsh wants to display in the footer section.
+**Footer:** A full-height closing screen with a short introduction, every contact on its own row, the last update and the credits.
 **Resume**: Clicking on this Navlink opens Utkarsh's CV (`public/resume.pdf`)
 
 ### 5. Design and Development Process: The project followed an agile development approach with iterative cycles. The steps undertaken during the project were as follows:
@@ -60,7 +60,7 @@ The ReactJS framework was used to create the website's frontend, implementing th
 ### 7.Conclusion:
 The Portfolio website successfully achieved its goals of showcasing a visually stunning and interactive experience, highlighting the web developer's skills and previous projects. The combination of ReactJS, ThreeJS, GSAP, and NodeJS allowed for a seamless and engaging user experience, while Figma served as an essential tool for designing the website. Deployment on Vercel made the website publicly accessible, enabling Utkarsh to reach a broader audience with their work and skills.
 
-Website Link: https://threejs-black.vercel.app/ Note: This website is not optimized for Search Engines yet as they do not crawl ReactJS websites.
+Website Link: https://threejs-black.vercel.app/
 This is the GitHub link to the project: https://github.com/UDogg/threejs .
   
 

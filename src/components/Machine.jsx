@@ -10,7 +10,7 @@ import { rig } from "../lib/rig";
 import Field from "./Field";
 
 const GAP = 9; // distance between the parts of the machine
-const VIOLET = "#7c4dff";
+const VIOLET = "#6b3cf0";
 const HOT = "#ff6a3d";
 
 // 0 when a part is in view, 1 when it is a stop away. Parts fly together as
@@ -26,10 +26,14 @@ const violet = new THREE.MeshStandardMaterial({ color: "#5b2be0", metalness: 0.5
 const hot = new THREE.MeshStandardMaterial({ color: "#ff4a17", metalness: 0.3, roughness: 0.4, emissive: "#ff3d0a", emissiveIntensity: 0.55 });
 
 // Fits a model into a box of the given width, centred on the origin.
+// Each model is measured once: the loader hands back the same object after a
+// remount, by then already scaled.
+const measured = new WeakMap();
 function Model({ url, width, ...props }) {
   const { scene } = useGLTF(url, false, true);
   const { scale, offset } = useMemo(() => {
-    const box = new THREE.Box3().setFromObject(scene);
+    if (!measured.has(scene)) measured.set(scene, new THREE.Box3().setFromObject(scene));
+    const box = measured.get(scene);
     const size = box.getSize(new THREE.Vector3());
     const fit = width / Math.max(size.x, size.z);
     return { scale: fit, offset: box.getCenter(new THREE.Vector3()).multiplyScalar(-fit) };
@@ -227,8 +231,8 @@ function Rig({ onReady }) {
     spin.current.rotation.y = rig.turn;
     // The screen stays readable: it only leaves the front once scrolling starts.
     pc.current.position.y = narrow ? -0.55 : -1.3;
-    pc.current.rotation.y = -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3;
-    planet.current.rotation.y = rig.turn * 1.3 + away(4) * 4;
+    pc.current.rotation.set(rig.pc.pitch, -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3 + rig.pc.yaw, 0);
+    planet.current.rotation.set(rig.planet.pitch, rig.turn * 1.3 + away(4) * 4 + rig.planet.yaw, 0);
     planet.current.scale.setScalar(1 - away(4) * 0.6);
     gl.domElement.style.opacity = rig.dim;
   });

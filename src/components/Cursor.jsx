@@ -29,7 +29,7 @@ export default function Cursor() {
         rest.restart(true);
         x(e.clientX);
         y(e.clientY);
-        const label = e.target.closest?.("[data-cursor]")?.dataset.cursor ?? "";
+        const label = e.buttons ? "" : e.target.closest?.("[data-cursor]")?.dataset.cursor ?? "";
         const link = e.target.closest?.("a, button");
         if (el.textContent !== label) el.textContent = label;
         gsap.to(el, { scale: label ? 1 : link ? 0.6 : 0.3, duration: 0.35, overwrite: "auto" });

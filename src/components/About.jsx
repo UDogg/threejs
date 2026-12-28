@@ -11,8 +11,8 @@ export default function About({ onOpenDocument }) {
     gsap.matchMedia().add(MOTION, () => {
       const split = SplitText.create(".about-text p", { type: "words" });
       gsap.from(split.words, {
-        opacity: 0.14, stagger: 0.05, ease: "none",
-        scrollTrigger: { trigger: ".about-text", start: "top 78%", end: "bottom 55%", scrub: true },
+        opacity: 0.35, stagger: 0.05, ease: "none",
+        scrollTrigger: { trigger: ".about-text", start: "top 78%", end: "bottom 85%", scrub: true },
       });
       gsap.utils.toArray(".service").forEach((el, i) => {
         gsap.from(el, {
@@ -29,7 +29,8 @@ export default function About({ onOpenDocument }) {
 
   return (
     <section ref={root} id="about" className="about" data-stop="1" data-x="0.72" aria-label="About">
-      <div className="about-text">
+      <h2 className="sr-only">About</h2>
+      <div className="card about-text">
         {about.text.split(/\n+/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         <Magnetic as="button" onClick={() => onOpenDocument(DOCUMENTS.resume)}>Read my resume</Magnetic>
       </div>
@@ -37,7 +38,7 @@ export default function About({ onOpenDocument }) {
         {services.map((service) => <li key={service.title} className="service">{service.title}</li>)}
       </ul>
       {education.map((item) => (
-        <div key={item.school} className="school">
+        <div key={item.school} className="card school">
           <h3>{item.school}</h3>
           <p>{item.degree}</p>
           <p>{[item.date, item.location].filter(Boolean).join(", ")}</p>

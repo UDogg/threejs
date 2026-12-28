@@ -54,7 +54,7 @@ export default function Testimonials() {
           <figure key={t.name} className="quote">
             <blockquote>{t.testimonial}</blockquote>
             <figcaption>
-              {t.image && <img src={t.image} alt="" loading="lazy" draggable="false" />}
+              {t.image && <i className="quote-photo"><img src={t.image} alt="" loading="lazy" draggable="false" /></i>}
               <span><strong>{t.name}</strong>{t.designation}, {t.company}</span>
             </figcaption>
           </figure>
