@@ -1,51 +1,100 @@
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
 
-import { styles } from "../styles";
-import { ComputersCanvas } from "./canvas";
+import { contact, hero, typing } from "../constants";
+import { DESKTOP, gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
+import { rig } from "../lib/rig";
 
-const Hero = () => {
+const COLORS = ["#ffd700", "#00bfff", "#5fe07a", "#ff6a3d", "#2dd4bf"];
+const words = contact.fullName.split(/\s+/);
+
+export default function Hero({ started }) {
+  const root = useRef();
+  const longest = Math.max(...words.map((w) => w.length));
+
+  useGSAP(() => {
+    if (!started) return;
+    const mm = gsap.matchMedia();
+
+    mm.add(MOTION, () => {
+      const split = SplitText.create(".hero-word", { type: "chars", charsClass: "hero-char" });
+      const tagline = SplitText.create(".hero-tagline", { type: "lines", mask: "lines" });
+
+      // Arrival: letters shoot up condensed, then stretch to full width as the
+      // machine rises between them.
+      gsap.timeline()
+        .set(root.current, { visibility: "visible" })
+        .from(split.chars, { yPercent: 120, duration: 1.2, ease: "expo.out", stagger: { each: 0.035, from: "center" } })
+        .from(split.chars, { "--wdth": 62, duration: 1.4, ease: "elastic.out(1, 0.6)", stagger: { each: 0.035, from: "center" } }, 0.15)
+        .to(rig, { enter: 1, duration: 2, ease: "expo.out" }, 0)
+        .from(tagline.lines, { yPercent: 110, stagger: 0.1 }, 0.8)
+        .from(".hero-role, .hero-cue", { autoAlpha: 0, y: 20 }, 1);
+
+      // The typing line: written out, held, deleted, next.
+      const role = root.current.querySelector(".hero-role b");
+      const typed = { n: 0 };
+      const roles = gsap.timeline({ repeat: -1, delay: 1.6 });
+      typing.forEach((text, i) => {
+        const show = () => {
+          role.textContent = text.slice(0, Math.round(typed.n));
+          role.style.color = COLORS[i % COLORS.length];
+        };
+        roles
+          .fromTo(typed, { n: 0 }, { n: text.length, duration: text.length * 0.075, ease: "none", onUpdate: show, immediateRender: false })
+          .to(typed, { n: 0, duration: text.length * 0.035, ease: "none", onUpdate: show }, "+=1.5");
+      });
+
+      // Leaving: the two halves of the name pull apart.
+      const leave = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+      gsap.to(".hero-line:first-child", { xPercent: -45, ease: "none", scrollTrigger: leave });
+      gsap.to(".hero-line:last-of-type", { xPercent: 45, ease: "none", scrollTrigger: { ...leave } });
+      gsap.to(".hero-foot", { yPercent: -120, autoAlpha: 0, ease: "none", scrollTrigger: { ...leave, end: "50% top" } });
+
+      return () => {
+        split.revert();
+        tagline.revert();
+      };
+    });
+
+    // Letters thin out under the pointer.
+    mm.add(`${DESKTOP} and (hover: hover)`, () => {
+      const chars = gsap.utils.toArray(".hero-char", root.current);
+      const over = (e) => {
+        const index = chars.indexOf(e.target.closest(".hero-char"));
+        if (index < 0) return;
+        chars.forEach((char, i) => {
+          const near = Math.max(0, 1 - Math.abs(i - index) / 3);
+          gsap.to(char, { "--wdth": 125 - near * 60, "--wght": 900 - near * 600, duration: 0.5, overwrite: "auto" });
+        });
+      };
+      const out = () => gsap.to(chars, { "--wdth": 125, "--wght": 900, duration: 1.2, ease: "elastic.out(1, 0.5)", overwrite: "auto" });
+      const title = root.current.querySelector("h1");
+      title.addEventListener("pointerover", over);
+      title.addEventListener("pointerleave", out);
+      return () => {
+        title.removeEventListener("pointerover", over);
+        title.removeEventListener("pointerleave", out);
+      };
+    });
+
+    mm.add("(prefers-reduced-motion: reduce)", () => {
+      rig.enter = 1;
+    });
+  }, { scope: root, dependencies: [started] });
+
   return (
-    <section className={`relative w-full h-screen mx-auto`}>
-      <div
-        className={`absolute inset-0 top-[120px]  max-w-7xl mx-auto ${styles.paddingX} flex flex-row items-start gap-5`}
-      >
-        <div className='flex flex-col justify-center items-center mt-5'>
-          <div className='w-5 h-5 rounded-full bg-[#915EFF]' />
-          <div className='w-1 sm:h-80 h-40 violet-gradient' />
-        </div>
-
+    <section ref={root} id="top" className="hero" data-stop="0" data-x="0" style={{ "--letters": longest }}>
+      <h1 aria-label={contact.fullName}>
+        {words.map((word) => (
+          <span key={word} className="hero-line" aria-hidden="true"><span className="hero-word">{word}</span></span>
+        ))}
+      </h1>
+      <div className="hero-foot">
         <div>
-          <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className='text-[#915EFF]'>Utkarsh</span>
-          </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I am a Web3.0 and full stack developer <br className='sm:block hidden' />
-            interested in AI and NLP...
-          </p>
+          <p className="hero-tagline">{hero.tagline}</p>
+          <p className="hero-role" aria-hidden="true">I am a <b>{typing[0]}</b></p>
         </div>
-      </div>
-
-      <ComputersCanvas />
-
-      <div className='absolute xs:bottom-10 bottom-32 w-full flex justify-center items-center'>
-        <a href='#about'>
-          <div className='w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2'>
-            <motion.div
-              animate={{
-                y: [0, 24, 0],
-              }}
-              transition={{
-                duration: 1.5,
-                repeat: Infinity,
-                repeatType: "loop",
-              }}
-              className='w-3 h-3 rounded-full bg-secondary mb-1'
-            />
-          </div>
-        </a>
+        <span className="hero-cue" aria-hidden="true">Scroll</span>
       </div>
     </section>
   );
-};
-
-export default Hero;
+}

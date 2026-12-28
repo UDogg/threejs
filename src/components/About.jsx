@@ -1,69 +1,49 @@
-import React from "react";
-import { Tilt } from "react-tilt";
-import { motion } from "framer-motion";
+import React, { useRef } from "react";
 
-import { styles } from "../styles";
-import { services } from "../constants";
-import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
+import { about, education, services } from "../constants";
+import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
+import { DOCUMENTS } from "./PdfViewer";
+import Magnetic from "./Magnetic";
 
-const ServiceCard = ({ index, title, icon }) => (
-  <Tilt className='xs:w-[250px] w-full'>
-    <motion.div
-      variants={fadeIn("right", "spring", index * 0.5, 0.75)}
-      className='w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card'
-    >
-      <div
-        options={{
-          max: 45,
-          scale: 1,
-          speed: 450,
-        }}
-        className='bg-tertiary rounded-[20px] py-5 px-12 min-h-[280px] flex justify-evenly items-center flex-col'
-      >
-        <img
-          src={icon}
-          alt='web-development'
-          className='w-16 h-16 object-contain'
-        />
+export default function About({ onOpenDocument }) {
+  const root = useRef();
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION, () => {
+      const split = SplitText.create(".about-text p", { type: "words" });
+      gsap.from(split.words, {
+        opacity: 0.14, stagger: 0.05, ease: "none",
+        scrollTrigger: { trigger: ".about-text", start: "top 78%", end: "bottom 55%", scrub: true },
+      });
+      gsap.utils.toArray(".service").forEach((el, i) => {
+        gsap.from(el, {
+          xPercent: i % 2 ? 40 : -40, "--wdth": 62, ease: "none",
+          scrollTrigger: { trigger: el, start: "top bottom", end: "top 55%", scrub: true },
+        });
+      });
+      gsap.from(".school > *", {
+        y: 50, autoAlpha: 0, stagger: 0.08, scrollTrigger: { trigger: ".school", start: "top 80%" },
+      });
+      return () => split.revert();
+    });
+  }, { scope: root });
 
-        <h3 className='text-white text-[20px] font-bold text-center'>
-          {title}
-        </h3>
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-const About = () => {
   return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>Overview.</h2>
-      </motion.div>
-
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className='mt-4 text-secondary text-[17px] max-w-3xl leading-[30px] mx-auto'
-      >
-        I'm a skilled software developer with experience in TypeScript and
-        JavaScript, and expertise in frameworks like React, Node.js, and
-        Next.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems.
-      </motion.p>
-      <div className="font-bold text-2xl flex justify-center">
-      <a href="https://drive.google.com/file/d/1Drjepb4wOkJzn7hzAIHlWcKqf0gVeA0x/view?usp=sharing" target="_blank">Click here to check out my Résumé!</a>
+    <section ref={root} id="about" className="about" data-stop="1" data-x="0.72" aria-label="About">
+      <div className="about-text">
+        {about.text.split(/\n+/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+        <Magnetic as="button" onClick={() => onOpenDocument(DOCUMENTS.resume)}>Read my resume</Magnetic>
       </div>
-      
-      <div className='mt-20 flex flex-wrap gap-10 flex justify-center'>
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
-      </div>
-    </>
+      <ul className="services" style={{ "--letters": Math.max(...services.map((s) => s.title.length)) }} aria-label="What I do">
+        {services.map((service) => <li key={service.title} className="service">{service.title}</li>)}
+      </ul>
+      {education.map((item) => (
+        <div key={item.school} className="school">
+          <h3>{item.school}</h3>
+          <p>{item.degree}</p>
+          <p>{[item.date, item.location].filter(Boolean).join(", ")}</p>
+          {item.note && item.note.split(/\n+/).map((line, i) => <p key={i} className="quiet">{line}</p>)}
+        </div>
+      ))}
+    </section>
   );
-};
-
-export default SectionWrapper(About, "about");
+}

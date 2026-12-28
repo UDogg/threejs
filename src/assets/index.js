@@ -20,25 +20,25 @@ import redux from "./tech/redux.png";
 import tailwind from "./tech/tailwind.png";
 import typescript from "./tech/typescript.png";
 import threejs from "./tech/threejs.svg";
-import Kube from "./tech/Kube.png";
-import python from "./tech/python.png";
+import Kube from "./tech/Kube.webp";
+import python from "./tech/python.webp";
 import java from "./tech/java.png";
-import zig from "./tech/zig.jpg";
+import zig from "./tech/zig.webp";
 import ziggy from "./tech/ziggy.jpeg";
 
-import meta from "./company/meta.png";
+import meta from "./company/meta.webp";
 import shopify from "./company/shopify.png";
 import starbucks from "./company/starbucks.png";
 import tesla from "./company/tesla.png";
 import IOCL from "./company/IOCL.png";
-import PSU from "./company/PSU.png";
+import PSU from "./company/PSU.webp";
 
-import carrent from "./carrent.png";
-import jobit from "./jobit.png";
-import tripguide from "./tripguide.png";
-import kubernetes from "./kubernetes.png"
-import ts from "./ts.png"
-import apis from "./apis.png"
+import carrent from "./carrent.webp";
+import jobit from "./jobit.webp";
+import tripguide from "./tripguide.webp";
+import kubernetes from "./kubernetes.webp"
+import ts from "./ts.webp"
+import apis from "./apis.webp"
 import gg from "./gg.png"
 
 export {
