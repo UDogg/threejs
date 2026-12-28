@@ -1,137 +1,88 @@
 import React, { useRef, useState } from "react";
-import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
-import { styles } from "../styles";
-import { contact } from "../constants";
-import { EarthCanvas } from "./canvas";
-import { SectionWrapper } from "../hoc";
-import { slideIn } from "../utils/motion";
+import { contact, lastUpdated } from "../constants";
+import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
+import Heading from "./Heading";
+import Magnetic from "./Magnetic";
 
-const Contact = () => {
-  const formRef = useRef();
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
+const env = import.meta.env;
+const formWorks = env.VITE_APP_EMAILJS_SERVICE_ID && env.VITE_APP_EMAILJS_TEMPLATE_ID && env.VITE_APP_EMAILJS_PUBLIC_KEY;
+const updatedOn = new Date(lastUpdated).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    const { target } = e;
-    const { name, value } = target;
-
-    setForm({
-      ...form,
-      [name]: value,
-    });
-  };
-
-  const handleSubmit = (e) => {
+function ContactForm() {
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | failed
+  const submit = async (e) => {
     e.preventDefault();
-    setLoading(true);
-
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: contact.fullName,
-          from_email: form.email,
-          to_email: contact.email,
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setLoading(false);
-          alert("Thank you. I will get back to you as soon as possible.");
-
-          setForm({
-            name: "",
-            email: "",
-            message: "",
-          });
-        },
-        (error) => {
-          setLoading(false);
-          console.error(error);
-
-          alert("Ahh, something went wrong. Please try again.");
-        }
+    const form = e.currentTarget;
+    const { name, email, message } = Object.fromEntries(new FormData(form));
+    setStatus("sending");
+    try {
+      await emailjs.send(
+        env.VITE_APP_EMAILJS_SERVICE_ID,
+        env.VITE_APP_EMAILJS_TEMPLATE_ID,
+        { from_name: name, to_name: contact.fullName, from_email: email, to_email: contact.email, message },
+        env.VITE_APP_EMAILJS_PUBLIC_KEY
       );
+      form.reset();
+      setStatus("sent");
+    } catch (error) {
+      console.error(error);
+      setStatus("failed");
+    }
   };
-
   return (
-    <div
-      className={`xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden`}
-    >
-      <motion.div
-        variants={slideIn("left", "tween", 0.2, 1)}
-        className='flex-[0.75] bg-black-100 p-8 rounded-2xl'
-      >
-        <p className={styles.sectionSubText}>Get in touch</p>
-        <h3 className={styles.sectionHeadText}>Contact.</h3>
-
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Name</span>
-            <input
-              type='text'
-              name='name'
-              value={form.name}
-              onChange={handleChange}
-              placeholder="Please enter your name."
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your email</span>
-            <input
-              type='email'
-              name='email'
-              value={form.email}
-              onChange={handleChange}
-              placeholder="Please enter your email address."
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-          <label className='flex flex-col'>
-            <span className='text-white font-medium mb-4'>Your Message</span>
-            <textarea
-              rows={7}
-              name='message'
-              value={form.message}
-              onChange={handleChange}
-              placeholder='Please enter your message.'
-              className='bg-tertiary py-4 px-6 placeholder:text-secondary text-white rounded-lg outline-none border-none font-medium'
-            />
-          </label>
-
-          <button
-            type='submit'
-            className='bg-tertiary py-3 px-8 rounded-xl outline-none w-fit text-white font-bold shadow-md shadow-primary'
-          >
-            {loading ? "Sending..." : "Send"}
-          </button>
-        </form>
-      </motion.div>
-
-      <motion.div
-        variants={slideIn("right", "tween", 0.2, 1)}
-        className='xl:flex-1 xl:h-auto md:h-[550px] h-[350px]'
-      >
-        <EarthCanvas />
-      </motion.div>
-    </div>
+    <form className="contact-form" onSubmit={submit}>
+      <label>Your name<input name="name" autoComplete="name" required /></label>
+      <label>Your email<input name="email" type="email" autoComplete="email" required /></label>
+      <label>Your message<textarea name="message" rows={4} required /></label>
+      <Magnetic as="button" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send message"}</Magnetic>
+      <p role="status">
+        {status === "sent" && "Thank you. I will get back to you as soon as possible."}
+        {status === "failed" && `That did not send. Please email ${contact.email} instead.`}
+      </p>
+    </form>
   );
-};
+}
 
-export default SectionWrapper(Contact, "contact");
+export default function Contact() {
+  const root = useRef();
+  useGSAP(() => {
+    gsap.matchMedia().add(MOTION, () => {
+      const split = SplitText.create(".email", { type: "chars" });
+      gsap.from(split.chars, {
+        yPercent: 100, autoAlpha: 0, rotationX: -90, stagger: 0.025, ease: "back.out(1.7)",
+        scrollTrigger: { trigger: ".email", start: "top 88%" },
+      });
+      gsap.from(".contact-links > *", {
+        scale: 0, stagger: 0.07, ease: "back.out(1.8)", clearProps: "scale", scrollTrigger: { trigger: ".contact-links", start: "top 92%" },
+      });
+      return () => split.revert();
+    });
+  }, { scope: root });
+
+  const external = { target: "_blank", rel: "noopener noreferrer" };
+  return (
+    <section ref={root} id="contact" className="contact" data-stop="4" data-x="0.5">
+      <Heading>Say hello</Heading>
+      <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>
+      <div className="contact-links">
+        <Magnetic href={contact.github} {...external}>GitHub</Magnetic>
+        <Magnetic href={contact.linkedin} {...external}>LinkedIn</Magnetic>
+        {contact.website && <Magnetic href={contact.website} {...external}>Website</Magnetic>}
+        {contact.phone && <Magnetic href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}>{contact.phone}</Magnetic>}
+      </div>
+      {formWorks && <ContactForm />}
+      <footer>
+        <p>{contact.location}</p>
+        <p>Updated {updatedOn}. <a href="/admin/">Edit site</a></p>
+        <p>
+          3D models: <a href="https://sketchfab.com/3d-models/gaming-desktop-pc-d1d8282c9916438091f11aeb28787b66" {...external}>Gaming Desktop PC</a> by Yolala1232
+          and <a href="https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70" {...external}>Stylized planet</a> by cmzw,
+          both <a href="https://creativecommons.org/licenses/by/4.0/" {...external}>CC BY 4.0</a>, compressed.
+          First version based on a course by <a href="https://www.youtube.com/@javascriptmastery" {...external}>JavaScript Mastery</a>.
+        </p>
+      </footer>
+    </section>
+  );
+}

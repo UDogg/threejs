@@ -391,8 +391,33 @@
         "Raft",
         "Distributed"
       ],
-      "image": "",
-      "source_code_link": "https://github.com/UDogg/DistKV"
+      "source_code_link": "https://github.com/UDogg/DistKV",
+      "image": "/media/distkv.jpg",
+      "video": "/media/distkv.mp4"
+    },
+    {
+      "name": "Babel Bazaar",
+      "description": "A deliberately polyglot e-commerce platform that shows fault isolation and recoverable asynchronous design. It runs entirely on localhost, with a storefront, an admin panel and a Go gateway in front of every core service.",
+      "tags": [
+        "Go",
+        "microservices",
+        "Docker Compose"
+      ],
+      "source_code_link": "https://github.com/UDogg/ecom",
+      "image": "/media/babel-bazaar.jpg",
+      "video": "/media/babel-bazaar.mp4"
+    },
+    {
+      "name": "SiegeSeal",
+      "description": "Non-repudiable messaging for parties who don't trust the channel or each other. A C++17 library, command line tool and simulation, plus a classroom web app that speaks the same protocol.",
+      "tags": [
+        "C++17",
+        "cryptography",
+        "web app"
+      ],
+      "source_code_link": "https://github.com/UDogg/SiegeSeal",
+      "image": "/media/siegeseal.jpg",
+      "video": "/media/siegeseal.mp4"
     },
     {
       "name": "ForgeKey",
@@ -403,8 +428,9 @@
         "Argon2id",
         "ML-KEM"
       ],
-      "image": "",
-      "source_code_link": "https://udogg.github.io/password.html"
+      "source_code_link": "https://udogg.github.io/password.html",
+      "image": "/media/forgekey.jpg",
+      "video": "/media/forgekey.mp4"
     },
     {
       "name": "ThreadFS",
@@ -415,8 +441,9 @@
         "Scheduler",
         "MLFQ"
       ],
+      "source_code_link": "",
       "image": "",
-      "source_code_link": ""
+      "video": ""
     },
     {
       "name": "SecLint",
@@ -427,8 +454,9 @@
         "StaticAnalysis",
         "Security"
       ],
+      "source_code_link": "",
       "image": "",
-      "source_code_link": ""
+      "video": ""
     },
     {
       "name": "MonitoringStack",
@@ -439,8 +467,9 @@
         "React",
         "D3"
       ],
+      "source_code_link": "",
       "image": "",
-      "source_code_link": ""
+      "video": ""
     },
     {
       "name": "MemAnalyzer",
@@ -451,8 +480,9 @@
         "React",
         "D3"
       ],
-      "image": "",
-      "source_code_link": ""
+      "source_code_link": "https://github.com/UDogg/MemAnalyzer",
+      "image": "/media/memanalyzer.jpg",
+      "video": "/media/memanalyzer.mp4"
     },
     {
       "name": "RayTracer",
@@ -463,8 +493,9 @@
         "GPU",
         "BVH"
       ],
+      "source_code_link": "",
       "image": "",
-      "source_code_link": ""
+      "video": ""
     },
     {
       "name": "JBOD Manipulation using C",
@@ -474,8 +505,9 @@
         "Linux",
         "makefile"
       ],
+      "source_code_link": "https://github.com/UDogg/CMPSC311",
       "image": "code-1",
-      "source_code_link": "https://github.com/UDogg/CMPSC311"
+      "video": ""
     },
     {
       "name": "Whack-A-Mole",
@@ -485,8 +517,20 @@
         "pygame",
         "random"
       ],
-      "image": "code-2",
-      "source_code_link": "https://github.com/UDogg/Whack-A-Mole"
+      "source_code_link": "https://github.com/UDogg/Whack-A-Mole",
+      "image": "/media/whack-a-mole.jpg",
+      "video": "/media/whack-a-mole.mp4"
+    },
+    {
+      "name": "Brick Break",
+      "description": "A brick breaker game written in Python using pygame.",
+      "tags": [
+        "python",
+        "pygame"
+      ],
+      "source_code_link": "https://github.com/UDogg/brickbreak",
+      "image": "/media/brickbreak.jpg",
+      "video": "/media/brickbreak.mp4"
     },
     {
       "name": "Django CRM",
@@ -496,8 +540,9 @@
         "Django",
         "html"
       ],
-      "image": "code-3",
-      "source_code_link": "https://github.com/UDogg/djanproj"
+      "source_code_link": "https://github.com/UDogg/djanproj",
+      "image": "/media/django-crm.jpg",
+      "video": "/media/django-crm.mp4"
     },
     {
       "name": "Kubernetes Deployment",
@@ -507,8 +552,9 @@
         "Linux",
         "Kubernetes"
       ],
+      "source_code_link": "https://github.com/UDogg/threejs",
       "image": "kubernetes",
-      "source_code_link": "https://github.com/UDogg/threejs"
+      "video": ""
     },
     {
       "name": "Learning Prisma",
@@ -518,8 +564,9 @@
         "Prisma",
         "MySQL"
       ],
+      "source_code_link": "https://github.com/UDogg/Prisma",
       "image": "prisma",
-      "source_code_link": "https://github.com/UDogg/Prisma"
+      "video": ""
     },
     {
       "name": "qApply backend (testing) and frontend",
@@ -530,8 +577,9 @@
         "Django",
         "Next.js"
       ],
+      "source_code_link": "https://github.com/UDogg/qapply-frontend",
       "image": "code-4",
-      "source_code_link": "https://github.com/UDogg/qapply-frontend"
+      "video": ""
     },
     {
       "name": "Fastest Zig calculator in the world aka 'Ziggy'",
@@ -539,8 +587,9 @@
       "tags": [
         "Zig"
       ],
-      "image": "zig",
-      "source_code_link": "https://github.com/UDogg/ziggy"
+      "source_code_link": "https://github.com/UDogg/ziggy",
+      "image": "/media/ziggy.jpg",
+      "video": "/media/ziggy.mp4"
     },
     {
       "name": "Spring Boot, Angular full stack application",
@@ -549,25 +598,32 @@
         "TypeScript",
         "Java"
       ],
+      "source_code_link": "https://github.com/UDogg/springang",
       "image": "java",
-      "source_code_link": "https://github.com/UDogg/springang"
+      "video": ""
     }
   ],
   "research": [
     {
       "title": "Raft Under Fire",
       "description": "DistKV fault-injection study: 12 faults, 42 runs and 5.35M operations on fresh 5-node clusters. Recovery tracked election timeout (397 ms to 1.60 s). It also exposed a client gray-failure bug: a paused leader failed 10.8% of requests for 8.50 s, and a per-attempt timeout brought that to 0 failures and 1.10 s recovery.",
-      "link": "https://github.com/UDogg/DistKV"
+      "link": "https://github.com/UDogg/DistKV",
+      "image": "",
+      "video": ""
     },
     {
       "title": "Botnets Research",
       "description": "Infection-detection guide covering Mirai, the Morris worm and port scanning.",
-      "link": "https://udogg.github.io/b.pdf"
+      "link": "https://udogg.github.io/b.pdf",
+      "image": "",
+      "video": ""
     },
     {
       "title": "Concurrency and Conservative Two-Phase Locking",
       "description": "Illustrated technical description of concurrency control and conservative two-phase locking (C2PL), a deadlock-free approach, with interactive simulations.",
-      "link": "https://udogg.github.io/conc.html"
+      "link": "https://udogg.github.io/conc.html",
+      "image": "/media/locking.jpg",
+      "video": "/media/locking.mp4"
     }
   ],
   "testimonials": [

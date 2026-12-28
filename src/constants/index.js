@@ -15,9 +15,10 @@ export const RESUME_URL = "/resume.pdf";
 
 const withImage = (key) => (item) => ({ ...item, [key]: resolveImage(item[key]) });
 
-export const { hero, about, typing, education, skills, research, funFacts, contact, lastUpdated } = content;
+export const { hero, about, typing, education, skills, funFacts, contact, lastUpdated } = content;
 export const services = content.services.map(withImage("icon"));
 export const technologies = content.technologies.map(withImage("icon"));
 export const experiences = content.experiences.map(withImage("icon"));
 export const testimonials = content.testimonials.map(withImage("image"));
 export const projects = content.projects.map(withImage("image"));
+export const research = content.research.map(withImage("image"));

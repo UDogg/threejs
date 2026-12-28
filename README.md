@@ -54,3 +54,10 @@ Website Link: https://threejs-black.vercel.app/ Note: This website is not optimi
 This is the GitHub link to the project: https://github.com/UDogg/threejs .
   
 
+
+## Motion and clips
+
+- All animation is GSAP (`src/lib/gsap.js` registers the plugins). The 3D machine in `src/components/Machine.jsx` reads its pose from `src/lib/rig.js`, which the scroll timelines in `src/App.jsx` write.
+- Animations are set up inside `gsap.matchMedia`, so visitors who ask for reduced motion get a still page.
+- A project with a **Clip** appears in the big sideways reel; one without it goes in the list below. Clips are silent MP4s (3 MB at most) and can be uploaded in the portal. Those in `public/media` are recordings of the projects running.
+- The 3D models are compressed copies; their licences are in `public/models/LICENSES.txt`.

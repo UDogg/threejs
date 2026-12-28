@@ -67,9 +67,10 @@ function ListText({ field, value, onChange }) {
   );
 }
 
-function ImagePicker({ value, onChange, onError }) {
+function MediaPicker({ kind, value, onChange, onError }) {
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState("");
+  const video = kind === "video";
   const src = preview || resolveImage(value);
 
   const pick = async (e) => {
@@ -78,7 +79,7 @@ function ImagePicker({ value, onChange, onError }) {
     if (!file) return;
     setBusy(true);
     try {
-      const { path } = await upload(file, "image");
+      const { path } = await upload(file, kind);
       setPreview(URL.createObjectURL(file)); // The real one is live after the next deploy.
       onChange(path);
     } catch (error) {
@@ -90,7 +91,7 @@ function ImagePicker({ value, onChange, onError }) {
 
   return (
     <div className="image-picker">
-      {src ? <img src={src} alt="" /> : <span className="no-image">None</span>}
+      {src && video ? <video src={src} muted loop autoPlay playsInline /> : src ? <img src={src} alt="" /> : <span className="no-image">None</span>}
       <select
         value={value}
         onChange={(e) => {
@@ -99,14 +100,12 @@ function ImagePicker({ value, onChange, onError }) {
         }}
       >
         <option value="">None</option>
-        {value.startsWith("/") && <option value={value}>Uploaded image</option>}
-        {Object.keys(images).map((key) => (
-          <option key={key}>{key}</option>
-        ))}
+        {value.startsWith("/") && <option value={value}>{value.split("/").pop()}</option>}
+        {!video && Object.keys(images).map((key) => <option key={key}>{key}</option>)}
       </select>
       <label className="button">
         {busy ? "Uploading…" : "Upload"}
-        <input type="file" accept="image/png,image/jpeg,image/webp" onChange={pick} disabled={busy} hidden />
+        <input type="file" accept={video ? "video/mp4" : "image/png,image/jpeg,image/webp"} onChange={pick} disabled={busy} hidden />
       </label>
     </div>
   );
@@ -120,7 +119,8 @@ function Input({ field, value, onChange, onError }) {
     case "textarea":
       return <textarea rows={4} value={value} onChange={(e) => onChange(e.target.value)} />;
     case "image":
-      return <ImagePicker value={value} onChange={onChange} onError={onError} />;
+    case "video":
+      return <MediaPicker kind={field.type} value={value} onChange={onChange} onError={onError} />;
     case "color":
       return <input type="color" value={value || "#383E56"} onChange={(e) => onChange(e.target.value)} />;
     default:
@@ -132,8 +132,8 @@ function Input({ field, value, onChange, onError }) {
 
 function Fields({ fields, value, onChange, onError }) {
   return fields.map((field) => {
-    // The image picker holds a second label, so its row cannot be one itself.
-    const Row = field.type === "image" ? "div" : "label";
+    // The media picker holds a second label, so its row cannot be one itself.
+    const Row = ["image", "video"].includes(field.type) ? "div" : "label";
     return (
       <Row className="field" key={field.key}>
         <span>{field.label}</span>

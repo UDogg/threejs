@@ -9,6 +9,7 @@ const detect = (bytes) => {
   if (bytes.subarray(0, 8).equals(Buffer.from("89504e470d0a1a0a", "hex"))) return "png";
   if (bytes.subarray(0, 3).equals(Buffer.from("ffd8ff", "hex"))) return "jpg";
   if (bytes.subarray(0, 4).toString("latin1") === "RIFF" && bytes.subarray(8, 12).toString("latin1") === "WEBP") return "webp";
+  if (bytes.subarray(4, 8).toString("latin1") === "ftyp") return "mp4";
   return null;
 };
 
@@ -26,9 +27,10 @@ export default handle({
       const { commitUrl } = await writeFile("public/resume.pdf", bytes.toString("base64"), "Update resume from the portal", current?.sha);
       return { path: "/resume.pdf", commitUrl };
     }
-    if (!type || type === "pdf") throw new HttpError(400, "Images must be PNG, JPG or WebP.");
+    if (body.kind === "video" && type !== "mp4") throw new HttpError(400, "Clips must be MP4.");
+    if (body.kind !== "video" && !["png", "jpg", "webp"].includes(type)) throw new HttpError(400, "Images must be PNG, JPG or WebP.");
     const path = `/uploads/${randomBytes(6).toString("hex")}.${type}`;
-    const { commitUrl } = await writeFile(`public${path}`, bytes.toString("base64"), "Upload image from the portal");
+    const { commitUrl } = await writeFile(`public${path}`, bytes.toString("base64"), `Upload ${body.kind === "video" ? "clip" : "image"} from the portal`);
     return { path, commitUrl };
   },
 });

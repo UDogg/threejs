@@ -66,6 +66,7 @@ export const sections = [
       { key: "tags", label: "Tags (comma separated)", type: "csv" },
       { key: "source_code_link", label: "Link", type: "url" },
       { key: "image", label: "Image (a coloured cover is shown if empty)", type: "image" },
+      { key: "video", label: "Clip (puts the project in the big reel)", type: "video" },
     ],
   },
   {
@@ -77,6 +78,8 @@ export const sections = [
       text("title", "Title"),
       long("description", "Description"),
       { key: "link", label: "Link", type: "url" },
+      { key: "image", label: "Picture shown before the clip plays", type: "image" },
+      { key: "video", label: "Clip", type: "video" },
     ],
   },
   {
@@ -88,13 +91,9 @@ export const sections = [
   },
   {
     key: "technologies",
-    label: "3D tech balls",
+    label: "Tech belts",
     itemTitle: "name",
     list: true,
-    // Each ball is its own WebGL canvas and browsers allow about 16 per page;
-    // the computer, earth and stars use the other three.
-    maxItems: 13,
-    help: "13 at most: browsers stop drawing 3D canvases beyond that.",
     fields: [text("name", "Name"), { key: "icon", label: "Icon", type: "image", required: true }],
   },
   {
@@ -128,7 +127,7 @@ export const sections = [
       { key: "github", label: "GitHub", type: "url" },
       { key: "linkedin", label: "LinkedIn", type: "url" },
       { key: "website", label: "Website", type: "url" },
-      text("note", "Footer note", optional),
+      text("note", "Note under the contact form (needs the EmailJS keys)", optional),
     ],
   },
 ];
@@ -140,7 +139,8 @@ const isWebUrl = (value) => {
     return false;
   }
 };
-const isImageRef = (value) => /^[\w-]+$/.test(value) || /^\/uploads\/[\w-]+\.(png|jpg|webp)$/.test(value);
+const isImageRef = (value) => /^[\w-]+$/.test(value) || /^\/(uploads|media)\/[\w-]+\.(png|jpg|webp)$/.test(value);
+const isVideoRef = (value) => /^\/(uploads|media)\/[\w-]+\.mp4$/.test(value);
 
 /**
  * Checks content against the schema and drops unknown keys.
@@ -172,6 +172,7 @@ export function validateContent(input) {
     if (str.length > (field.max ?? 1000)) errors.push(`${where}: too long`);
     if (field.type === "url" && !isWebUrl(str)) errors.push(`${where}: must start with http:// or https://`);
     if (field.type === "image" && !isImageRef(str)) errors.push(`${where}: not a valid image`);
+    if (field.type === "video" && !isVideoRef(str)) errors.push(`${where}: not a valid clip`);
     if (field.type === "color" && !/^#[0-9a-f]{6}$/i.test(str)) errors.push(`${where}: must look like #1d1836`);
     return str;
   };
