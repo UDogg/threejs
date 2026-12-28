@@ -10,7 +10,9 @@ const StarWrapper = (Component, idName) =>
         variants={staggerContainer()}
         initial='hidden'
         whileInView='show'
-        viewport={{ once: true, amount: 0.25 }}
+        // A fraction here would never be reached by sections much taller than the
+        // screen, which would leave them invisible on phones.
+        viewport={{ once: true, amount: "some", margin: "0px 0px -100px 0px" }}
         className={`${styles.padding} max-w-7xl mx-auto relative z-0`}
       >
         <span className='hash-span' id={idName}>

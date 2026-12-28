@@ -1,0 +1,575 @@
+{
+  "lastUpdated": "2026-12-28",
+  "hero": {
+    "name": "Utkarsh",
+    "tagline": "Backend and full stack developer building distributed systems, APIs and data-heavy web apps."
+  },
+  "about": {
+    "text": "I'm a backend developer at Fyntune Solutions, building and maintaining PHP/Laravel and MySQL services for a digital insurance broker platform. I hold a B.S. in Computer Science from Penn State, and I work across Python, Go, TypeScript and C++. Outside work I build systems software, including DistKV, a multi-Raft key-value store that I put through a 42-run fault-injection study."
+  },
+  "typing": [
+    "backend developer.",
+    "full stack developer.",
+    "distributed systems builder.",
+    "Computer Science graduate."
+  ],
+  "services": [
+    {
+      "title": "Backend Developer",
+      "icon": "backend"
+    },
+    {
+      "title": "Full-Stack Developer",
+      "icon": "web"
+    },
+    {
+      "title": "Distributed Systems",
+      "icon": "creator"
+    }
+  ],
+  "experiences": [
+    {
+      "title": "Backend Developer",
+      "company_name": "Fyntune Solutions Pvt. Ltd.",
+      "icon": "",
+      "iconBg": "#915EFF",
+      "date": "March 2026 - Present",
+      "points": [
+        "Build and maintain RESTful APIs, queued jobs and scheduled commands in PHP/Laravel + MySQL for a digital insurance broker platform; keep ACID guarantees on endorsement, claims and policy-lifecycle workflows.",
+        "Integrate TPA (third-party administrator) APIs for claims, endorsements and e-cards, including queue-based dispatch and pulling endorsement documents into member records and enrollment reports.",
+        "Built endorsement data-push log APIs with rehit/resubmit eligibility logic and fast employer/queue search; extended policy-expiry mail jobs to notify policy contacts by role.",
+        "Extended Redis caching across RM dashboard controllers and found write-key and key-collision bugs in the existing implementation; fixed a family-cover premium carry-over bug."
+      ]
+    },
+    {
+      "title": "Global Property Consultant",
+      "company_name": "Adventum Student Living Pvt. Ltd. (Uniacco)",
+      "icon": "",
+      "iconBg": "#11998e",
+      "date": "Jan 2026 - March 2026",
+      "points": [
+        "Qualified leads via high-volume calls, maintained CRM records and met weekly targets.",
+        "Handed qualified leads to the sales team."
+      ]
+    },
+    {
+      "title": "Auxiliary Officer UPPS",
+      "company_name": "Penn State University Police",
+      "icon": "psu",
+      "iconBg": "#E6DEDD",
+      "date": "July 2023 - July 2025",
+      "points": [
+        "Guided and assisted students, faculty, and staff with parking and traffic concerns.",
+        "Maintained a safe and secure environment for students, faculty, and staff.",
+        "Assisted with traffic control and crowd control at special events.",
+        "Helped the UPPS with patrolling and security of one of the largest campuses in the US."
+      ]
+    },
+    {
+      "title": "Frontend Developer",
+      "company_name": "Indian Oil Corporation Limited",
+      "icon": "iocl",
+      "iconBg": "#E6DEDD",
+      "date": "June 2023 - July 2023",
+      "points": [
+        "Developed React.js dashboards on Vercel CI/CD.",
+        "Built an internal contact email workflow using EmailJS, Figma, and React.",
+        "Resolved CORS (Cross-Origin Resource Sharing) errors.",
+        "Solo research display of Information Services Team of a Fortune 500 company."
+      ]
+    },
+    {
+      "title": "Full Stack Developer",
+      "company_name": "IIT Bombay",
+      "icon": "iitb",
+      "iconBg": "#E6DEDD",
+      "date": "May 2023 - June 2023",
+      "points": [
+        "Built Next.js frontends, integrated with GitLab CI/CD pipelines.",
+        "Scaled Django and Django Rest Framework backend APIs, integrated with GitLab CI/CD pipelines.",
+        "Resolved CORS (Cross-Origin Resource Sharing) errors.",
+        "My first time working with a full development team and DevOps."
+      ]
+    },
+    {
+      "title": "Intercultural Mentor",
+      "company_name": "Penn State Berks",
+      "icon": "psu-berks",
+      "iconBg": "#E6DEDD",
+      "date": "April 2022 - Dec 2022",
+      "points": [
+        "Helped international students settle in by minimizing culture shock.",
+        "Tracked and curated resources for diversification and utilization of international potential.",
+        "Organized events to increase inclusivity in the Penn State community.",
+        "Helped students belong in a predominantly white institution (PWI)."
+      ]
+    },
+    {
+      "title": "IT Support Specialist",
+      "company_name": "Penn State Berks",
+      "icon": "psu-berks",
+      "iconBg": "#383E56",
+      "date": "Nov 2021 - Dec 2022",
+      "points": [
+        "Identified technical failures by charting the issues faced by students and faculty.",
+        "Conducted a solution-oriented procedure to eliminate outlined failures.",
+        "Helped instructors establish secure routes to the Penn State network.",
+        "Wiped hard drives, and reimaged and updated AIO systems."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "The Pennsylvania State University",
+      "degree": "B.S. Computer Science",
+      "location": "University Park, PA",
+      "date": "Aug 2021 - Aug 2025",
+      "note": "Campus roles (Oct 2021 - Jul 2025): Teaching Assistant, UPPS Auxiliary Officer, IT Support, Intercultural Mentor."
+    }
+  ],
+  "technologies": [
+    {
+      "name": "HTML 5",
+      "icon": "html"
+    },
+    {
+      "name": "CSS 3",
+      "icon": "css"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "React JS",
+      "icon": "reactjs"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwind"
+    },
+    {
+      "name": "Java",
+      "icon": "java"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "Three JS",
+      "icon": "threejs"
+    },
+    {
+      "name": "git",
+      "icon": "git"
+    },
+    {
+      "name": "docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "kube"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Languages",
+      "items": [
+        "PHP",
+        "Python",
+        "JS/TS",
+        "Go",
+        "SQL",
+        "C",
+        "C++",
+        "Rust",
+        "Java",
+        "R",
+        "LaTeX",
+        "Bash",
+        "HTML/CSS",
+        "Q#",
+        "Kotlin",
+        "PL/SQL",
+        "x86 asm"
+      ]
+    },
+    {
+      "name": "Backend",
+      "items": [
+        "Laravel",
+        "Eloquent",
+        "Django",
+        "DRF",
+        "FastAPI",
+        "Spring Boot",
+        "Gin",
+        "Hibernate/JPA",
+        "SQLAlchemy",
+        "REST",
+        "GraphQL",
+        "OpenAPI",
+        "JWT",
+        "OAuth2",
+        "Celery",
+        "RabbitMQ",
+        "Kafka",
+        "queues/jobs",
+        "microservices",
+        "polyglot architecture",
+        "caching",
+        "PHPUnit",
+        "Pytest",
+        "JUnit"
+      ]
+    },
+    {
+      "name": "Databases",
+      "items": [
+        "MySQL",
+        "Postgres",
+        "Redis",
+        "MongoDB",
+        "SQLite",
+        "Elasticsearch",
+        "RocksDB",
+        "LevelDB",
+        "TSDBs",
+        "query optimization",
+        "indexing",
+        "schema design",
+        "transactions/isolation",
+        "LSM/B-trees",
+        "migrations"
+      ]
+    },
+    {
+      "name": "Distributed",
+      "items": [
+        "Raft",
+        "sharding",
+        "replication",
+        "fault injection",
+        "tail latency",
+        "caching",
+        "fault tolerance",
+        "consistent hashing",
+        "leader election",
+        "message queues",
+        "load balancing",
+        "rate limiting",
+        "eventual consistency",
+        "CAP/PACELC",
+        "idempotency",
+        "tracing"
+      ]
+    },
+    {
+      "name": "Systems & Tools",
+      "items": [
+        "Linux",
+        "Git",
+        "GitHub Actions",
+        "gdb",
+        "Valgrind",
+        "LLVM",
+        "Docker",
+        "Compose",
+        "Kubernetes",
+        "gRPC",
+        "Protobuf",
+        "TCP/IP",
+        "AWS (EC2/S3/EB/CloudWatch/IAM)",
+        "Nginx",
+        "Apache",
+        "CMake",
+        "Make",
+        "Maven",
+        "Composer",
+        "npm",
+        "perf",
+        "strace",
+        "Wireshark",
+        "Postman",
+        "Vim"
+      ]
+    },
+    {
+      "name": "Web & Data",
+      "items": [
+        "React",
+        "Next.js",
+        "Angular",
+        "Svelte",
+        "D3",
+        "WebGL/Three.js",
+        "Node",
+        "WebSockets",
+        "Tailwind",
+        "Vite",
+        "Canvas",
+        "responsive design",
+        "EmailJS",
+        "PWA",
+        "creative coding",
+        "Excel reports",
+        "PhpSpreadsheet",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "pipelines",
+        "ETL",
+        "CSV/JSON/XML"
+      ]
+    },
+    {
+      "name": "Algorithms & Science",
+      "items": [
+        "competitive programming",
+        "data structures",
+        "graphs",
+        "dynamic programming",
+        "interactive problems",
+        "complexity",
+        "scheduling/optimization",
+        "Q#",
+        "quantum circuits/cellular automata",
+        "numerical simulation",
+        "physics visualization"
+      ]
+    },
+    {
+      "name": "Security & Other",
+      "items": [
+        "crypto basics",
+        "key derivation (PBKDF2/Argon2/scrypt)",
+        "hashing",
+        "sessions",
+        "OWASP Top 10",
+        "input validation",
+        "offline-first",
+        "profiling",
+        "instrumentation",
+        "static analysis",
+        "memory management",
+        "OS internals",
+        "concurrency",
+        "benchmarking",
+        "code review",
+        "CI/CD",
+        "technical writing",
+        "insurtech"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "DistKV",
+      "description": "Multi-Raft key-value store: 24 shards at RF 3 with leader leases, leadership transfer and a group-commit WAL. In a 42-run fault-injection study, 11 of 12 faults caused zero failed requests, with leader-crash recovery in 796 ms.",
+      "tags": [
+        "Go",
+        "Raft",
+        "Distributed"
+      ],
+      "image": "",
+      "source_code_link": "https://github.com/UDogg/DistKV"
+    },
+    {
+      "name": "ThreadFS",
+      "description": "User-level threading: a coroutine runtime with work-stealing and epoll/kqueue, reaching 3-5x the throughput of pthreads.",
+      "tags": [
+        "C++",
+        "Concurrency",
+        "Linux"
+      ],
+      "image": "",
+      "source_code_link": ""
+    },
+    {
+      "name": "SecLint",
+      "description": "Static bug detector for races, deadlocks and overflows, with 20% higher precision than existing tools.",
+      "tags": [
+        "Clang",
+        "LLVM",
+        "StaticAnalysis"
+      ],
+      "image": "",
+      "source_code_link": ""
+    },
+    {
+      "name": "MonitoringStack",
+      "description": "Observability platform: an end-to-end metrics pipeline with alerting and dashboards, scaled to 200+ nodes with query latency under 50 ms.",
+      "tags": [
+        "Go",
+        "TSDB",
+        "React",
+        "D3"
+      ],
+      "image": "",
+      "source_code_link": ""
+    },
+    {
+      "name": "MemAnalyzer",
+      "description": "GCC memory profiler that finds use-after-free, leaks and fragmentation, with React/D3 dashboards.",
+      "tags": [
+        "GCC",
+        "React",
+        "D3"
+      ],
+      "image": "",
+      "source_code_link": ""
+    },
+    {
+      "name": "RayTracer",
+      "description": "Vulkan CPU/GPU renderer with BVH and global illumination, and a 10-50x GPU speedup.",
+      "tags": [
+        "Vulkan",
+        "GPU",
+        "Graphics"
+      ],
+      "image": "",
+      "source_code_link": ""
+    },
+    {
+      "name": "JBOD Manipulation using C",
+      "description": "A C program that iterates through a 1MB JBOD split into disks and blocks and copies the data into a user-provided buffer.",
+      "tags": [
+        "C",
+        "Linux",
+        "makefile"
+      ],
+      "image": "code-1",
+      "source_code_link": "https://github.com/UDogg/CMPSC311"
+    },
+    {
+      "name": "Whack-A-Mole",
+      "description": "A basic Whack-A-Mole game with a GUI, written in Python using pygame.",
+      "tags": [
+        "Python",
+        "pygame",
+        "random"
+      ],
+      "image": "code-2",
+      "source_code_link": "https://github.com/UDogg/Whack-A-Mole"
+    },
+    {
+      "name": "Django CRM",
+      "description": "A high-level customer relationship manager created using Django.",
+      "tags": [
+        "Python",
+        "Django",
+        "html"
+      ],
+      "image": "code-3",
+      "source_code_link": "https://github.com/UDogg/djanproj"
+    },
+    {
+      "name": "Kubernetes Deployment",
+      "description": "This 3D website was deployed using Kubernetes.",
+      "tags": [
+        "Shell",
+        "Linux",
+        "Kubernetes"
+      ],
+      "image": "kubernetes",
+      "source_code_link": "https://github.com/UDogg/threejs"
+    },
+    {
+      "name": "Learning Prisma",
+      "description": "Made using TypeScript and Prisma.",
+      "tags": [
+        "TypeScript",
+        "Prisma",
+        "MySQL"
+      ],
+      "image": "prisma",
+      "source_code_link": "https://github.com/UDogg/Prisma"
+    },
+    {
+      "name": "qApply backend (testing) and frontend",
+      "description": "I learned Django Rest Framework and Test-Driven Development, how to resolve CORS errors, and how to call APIs dynamically using Next.js.",
+      "tags": [
+        "TypeScript",
+        "Python",
+        "Django",
+        "Next.js"
+      ],
+      "image": "code-4",
+      "source_code_link": "https://github.com/UDogg/qapply-frontend"
+    },
+    {
+      "name": "Fastest Zig calculator in the world aka 'Ziggy'",
+      "description": "I learned how to use Zig and built a simple calculator with it.",
+      "tags": [
+        "Zig"
+      ],
+      "image": "zig",
+      "source_code_link": "https://github.com/UDogg/ziggy"
+    },
+    {
+      "name": "Spring Boot, Angular full stack application",
+      "description": "I learned Spring Boot, and how to build APIs and test them using Postman. The first-draft frontend was made using Angular.",
+      "tags": [
+        "TypeScript",
+        "Java"
+      ],
+      "image": "java",
+      "source_code_link": "https://github.com/UDogg/springang"
+    }
+  ],
+  "research": [
+    {
+      "title": "Raft Under Fire",
+      "description": "DistKV fault-injection study: 12 faults, 42 runs and 5.35M operations on fresh 5-node clusters. Recovery tracked election timeout (397 ms to 1.60 s). It also exposed a client gray-failure bug: a paused leader failed 10.8% of requests for 8.50 s, and a per-attempt timeout brought that to 0 failures and 1.10 s recovery.",
+      "link": "https://github.com/UDogg/DistKV"
+    },
+    {
+      "title": "Botnets Research",
+      "description": "Infection-detection guide covering Mirai, the Morris worm and port scanning.",
+      "link": "https://udogg.github.io/b.pdf"
+    }
+  ],
+  "testimonials": [
+    {
+      "testimonial": "Utkarsh was a reliable and conscientious student worker with the ability to learn and interact with our clients on a professional level. He was a strong contributor as an IT consultant, showcasing expertise in IT, academic, professional, and soft skills.",
+      "name": "Gene Bollman",
+      "designation": "IT Support Specialist 3",
+      "company": "Penn State Berks",
+      "image": "gene"
+    },
+    {
+      "testimonial": "Demonstrated responsibility and professionalism excellence in being the intercultural mentor for new international students at Penn State Berks. Organized tech workshops for students and was able to manage time and resources effectively.",
+      "name": "Sharon Pitterson-Ogaldez",
+      "designation": "Ex Coordinator of Diversity and International Programs",
+      "company": "Penn State Berks",
+      "image": "sharon"
+    },
+    {
+      "testimonial": "Demonstrated outstanding skills in Django, Django Rest Framework, React, Next.js, GitLab CI/CD, Tailwind CSS, and Docker for completing a full-stack monolith to microservices transition project at IIT Bombay.",
+      "name": "Prof. Premakumar Sunthar",
+      "designation": "Head, Application Software Center",
+      "company": "Indian Institute of Technology, Bombay",
+      "image": "sunthar"
+    }
+  ],
+  "contact": {
+    "fullName": "Utkarsh Choudhary",
+    "email": "choudharyu2003@gmail.com",
+    "phone": "+91 8433771419",
+    "location": "Chembur East, Mumbai, Maharashtra 400074, India",
+    "github": "https://github.com/UDogg",
+    "linkedin": "https://www.linkedin.com/in/utkarsh-choudhary-a46146a4/",
+    "website": "https://udogg.github.io",
+    "note": "Contact Form intentionally broken."
+  }
+}

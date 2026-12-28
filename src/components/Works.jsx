@@ -8,6 +8,13 @@ import { SectionWrapper } from "../hoc";
 import { projects } from "../constants";
 import { fadeIn, textVariant } from "../utils/motion";
 
+const tagColors = [
+  "blue-text-gradient",
+  "green-text-gradient",
+  "pink-text-gradient",
+  "orange-text-gradient",
+];
+
 const ProjectCard = ({
   index,
   name,
@@ -18,7 +25,7 @@ const ProjectCard = ({
 }) => {
   return (
     <motion.div
-      variants={fadeIn("up", "spring", index * 0.5, 0.75)}
+      variants={fadeIn("up", "spring", (index % 4) * 0.2, 0.75)}
       className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4 xl:w-1/4 p-2"
     >
       <Tilt
@@ -30,24 +37,35 @@ const ProjectCard = ({
         className="bg-tertiary p-5 rounded-2xl h-full"
       >
         <div className="relative w-full h-[230px]">
-          <img
-            src={image}
-            alt="project_image"
-            className="w-full h-full object-cover rounded-2xl"
-          />
-
-          <div className="absolute inset-0 w-full flex justify-end m-3 card-img_hover">
+          {image ? (
+            <img
+              src={image}
+              alt=""
+              className="w-full h-full object-cover rounded-2xl"
+            />
+          ) : (
             <div
-              onClick={() => window.open(source_code_link, "_blank")}
-              className="black-gradient w-10 h-10 rounded-full flex justify-center items-center cursor-pointer"
+              aria-hidden="true"
+              className="w-full h-full rounded-2xl violet-gradient bg-black-100 flex justify-center items-center p-4 text-center text-white font-black text-[26px] break-words"
+            >
+              {name}
+            </div>
+          )}
+
+          {source_code_link && (
+            <a
+              href={source_code_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute top-3 right-3 black-gradient w-10 h-10 rounded-full flex justify-center items-center"
             >
               <img
                 src={github}
-                alt="source code"
+                alt={`${name} source code`}
                 className="w-1/2 h-1/2 object-contain"
               />
-            </div>
-          </div>
+            </a>
+          )}
         </div>
 
         <div className="mt-5 text-center">
@@ -56,12 +74,12 @@ const ProjectCard = ({
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">
-          {tags.map((tag) => (
+          {tags.map((tag, i) => (
             <p
-              key={`${name}-${tag.name}`}
-              className={`text-[14px] ${tag.color}`}
+              key={tag}
+              className={`text-[14px] ${tagColors[i % tagColors.length]}`}
             >
-              #{tag.name}
+              #{tag}
             </p>
           ))}
         </div>
@@ -85,7 +103,7 @@ const Works = () => {
         >
           Following projects showcase my skills and experience through
           real-world examples of my work. Each project is briefly described with
-          links to code repositories in it. It reflects my ability to solve complex problems,
+          links to code repositories where available. It reflects my ability to solve complex problems,
           work with different technologies, and manage projects effectively.
         </motion.p>
       </div>
@@ -99,4 +117,4 @@ const Works = () => {
   );
 };
 
-export default SectionWrapper(Works, "");
+export default SectionWrapper(Works, "projects");

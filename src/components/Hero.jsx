@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
+import { hero } from "../constants";
 import { ComputersCanvas } from "./canvas";
 
 const Hero = () => {
@@ -16,11 +17,10 @@ const Hero = () => {
 
         <div>
           <h1 className={`${styles.heroHeadText} text-white`}>
-            Hi, I'm <span className='text-[#915EFF]'>Utkarsh</span>
+            Hi, I'm <span className='text-[#915EFF]'>{hero.name}</span>
           </h1>
-          <p className={`${styles.heroSubText} mt-2 text-white-100`}>
-            I am a Web3.0 and full stack developer <br className='sm:block hidden' />
-            interested in AI and NLP...
+          <p className={`${styles.heroSubText} mt-2 text-white-100 max-w-3xl`}>
+            {hero.tagline}
           </p>
         </div>
       </div>

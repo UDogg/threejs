@@ -1,5 +1,20 @@
 # Project Report: Portfolio Website using ReactJS, ThreeJS, Framer Motion, Figma, and NodeJS deployed on Vercel.
 ![ThreeJS](./src/assets/tjs.png)
+### Updating the site
+Open [`/admin/`](https://threejs-black.vercel.app/admin/) (or "Edit site" in the footer), sign in, edit, and press **Publish**. Each publish is a commit to `main`, which Vercel deploys in a minute or two. To undo one, revert its commit. All the text is in `src/content/portfolio.json`, so it can be edited by hand too.
+
+**One-time setup.** Add three secrets under *Settings > Secrets and variables > Actions*:
+
+| Secret | What it is |
+| --- | --- |
+| `PORTAL_PASSWORD` | The portal's password: 12+ characters, long and random |
+| `PORTAL_GITHUB_TOKEN` | A [fine-grained token](https://github.com/settings/personal-access-tokens/new) for this repository only, with *Contents: Read and write* |
+| `VERCEL_TOKEN` | A [Vercel token](https://vercel.com/account/tokens), used only to copy the other two to Vercel |
+
+Then run *Actions > Sync portal secrets > Run workflow*. It copies the first two to Vercel and redeploys. Run it again whenever a secret changes; changing the password signs everyone out. `VERCEL_TOKEN` can be deleted between runs.
+
+Without a Vercel token, add `PORTAL_PASSWORD` and `PORTAL_GITHUB_TOKEN` by hand as Production environment variables in Vercel and redeploy.
+
 ### 1. Introduction: 
 The purpose of this project was to create a visually appealing and interactive portfolio website using cutting-edge technologies such as ReactJS, ThreeJS, Framer Motion, and Figma for design, along with NodeJS for server-side functionality. The website was successfully deployed on Vercel to make it accessible to a broad audience, prospective employers- or anyone with the link.
 ### 2. Project Overview: 
@@ -18,7 +33,7 @@ Framer Motion: Framer Motion was used for smooth and eye-catching animations thr
 **Work:** Showcases a selection of Utkarsh's previous work projects, accompanied by detailed descriptions and interactive visuals.
 **Contact:** An interactive contact form allowing visitors to contact Utkarsh directly for inquiries or collaboration opportunities.
 **Footer:** Contains essential links, copyright information, and any additional information Utkarsh wants to display in the footer section.
-**Resume**: Clicking on this Navlink directly navigates visitors to a Google Drive document containing Utkarsh's CV
+**Resume**: Clicking on this Navlink opens Utkarsh's CV (`public/resume.pdf`)
 
 ### 5. Design and Development Process: The project followed an agile development approach with iterative cycles. The steps undertaken during the project were as follows:
 **Planning and Design:** The project's scope and design were outlined, and wireframes and mockups were created using Figma to visualize the website's structure and appearance.
@@ -35,7 +50,7 @@ The ReactJS framework was used to create the website's frontend, implementing th
 ### 7.Conclusion:
 The Portfolio website successfully achieved its goals of showcasing a visually stunning and interactive experience, highlighting the web developer's skills and previous projects. The combination of ReactJS, ThreeJS, Framer Motion, and NodeJS allowed for a seamless and engaging user experience, while Figma served as an essential tool for designing the website. Deployment on Vercel made the website publicly accessible, enabling Utkarsh to reach a broader audience with their work and skills.
 
-Website Link: https://threejs-udogg.vercel.app/ Note: This website is not optimized for Search Engines yet as they do not crawl ReactJS websites.
+Website Link: https://threejs-black.vercel.app/ Note: This website is not optimized for Search Engines yet as they do not crawl ReactJS websites.
 This is the GitHub link to the project: https://github.com/UDogg/threejs .
   
 

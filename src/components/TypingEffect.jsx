@@ -2,15 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 
-const TypingEffect = () => {
-  const phrases = [
-    { text: 'student of Computer Science', color: '#FFD700' }, // Gold
-    { text: 'full stack developer.', color: '#00BFFF' }, // DeepSkyBlue
-    { text: 'Web3.0 enthusiast.', color: '#32CD32' }, // LimeGreen
-    { text: 'systems designer.', color: '#FF4500' }, // OrangeRed
-    { text: 'cloud architecture enthusiast', color: '#008080' } // Teal
-  ];
+import { typing } from '../constants';
 
+const colors = ['#FFD700', '#00BFFF', '#32CD32', '#FF4500', '#008080'];
+const phrases = typing.map((text, i) => ({ text, color: colors[i % colors.length] }));
+
+const TypingEffect = () => {
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [reverse, setReverse] = useState(false);

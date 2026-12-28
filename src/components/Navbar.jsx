@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { styles } from "../styles";
-import { navLinks } from "../constants";
+import { hero, navLinks, RESUME_URL } from "../constants";
 import { logo, menu, close } from "../assets";
 
 const DIPLOMA_DETAILS = {
@@ -10,7 +10,7 @@ const DIPLOMA_DETAILS = {
   downloadName: "utkarsh_diploma_pennstate.pdf",
 };
 const RESUME_DETAILS = {
-  url: "https://bafybeic745q6m5utxaxdl5krxn7o4uul2mpjk7f75mtd3ysgl6bfniag64.ipfs.w3s.link/Resume.pdf",
+  url: RESUME_URL,
   title: "📄 Resume",
   downloadName: "utkarsh_resume.pdf",
 };
@@ -42,7 +42,7 @@ const Navbar = () => {
     if (pdfDoc) {
       renderPage(pageNum);
     }
-  }, [rotation, isFullScreen]);
+  }, [pdfDoc, rotation, isFullScreen]);
 
   const handleNavLinkClick = (nav, event) => {
     event.preventDefault();
@@ -61,7 +61,6 @@ const Navbar = () => {
       setPdfDoc(pdf);
       setPageCount(pdf.numPages);
       setPdfLoaded(true);
-      renderPage(1);
     } catch (err) {
       console.error("Error loading PDF:", err);
     }
@@ -143,12 +142,12 @@ const Navbar = () => {
           >
             <img src={logo} alt="logo" className="w-9 h-9 object-contain" />
             <p className="text-white text-[18px] font-bold cursor-pointer flex">
-              Utkarsh &nbsp;
+              {hero.name} &nbsp;
               <span className="sm:block hidden"> | Developer</span>
             </p>
           </Link>
 
-          <ul className="list-none hidden sm:flex flex-row gap-10">
+          <ul className="list-none hidden sm:flex flex-row gap-5 lg:gap-10">
             {navLinks.map((nav) => (
               <li
                 key={nav.id}
@@ -226,15 +225,12 @@ const Navbar = () => {
             </div>
 
             {/* Canvas Area */}
-            <div className="p-6 flex-1 flex justify-center items-center bg-gray-800 overflow-auto">
+            <div className="p-6 flex-1 flex justify-center items-start bg-gray-800 overflow-auto">
               {!pdfLoaded ? (
                 <div className="text-white text-center">Loading document...</div>
               ) : (
                 <div className="relative">
                   <canvas ref={canvasRef} className="bg-white shadow-lg"></canvas>
-                  <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-gray-500 text-xs pointer-events-none italic">
-                    If document is blank, please toggle the full-screen button.
-                  </p>
                 </div>
               )}
             </div>
@@ -257,9 +253,11 @@ const Navbar = () => {
                 </div>
               </div>
             )}
-            <div className="px-6 pb-4 text-center text-gray-400 text-xs bg-gray-800">
-              Served via IPFS • Immutable • Verifiable • Decentralized
-            </div>
+            {pdfToShow === DIPLOMA_DETAILS && (
+              <div className="px-6 pb-4 text-center text-gray-400 text-xs bg-gray-800">
+                Served via IPFS • Immutable • Verifiable • Decentralized
+              </div>
+            )}
           </div>
         </div>
       )}

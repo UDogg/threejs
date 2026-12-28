@@ -11,6 +11,9 @@ import {
   Navbar,
   Tech,
   Works,
+  Education,
+  Skills,
+  Research,
   StarsCanvas,
   Footer,
 } from './components';
@@ -194,8 +197,11 @@ const App = () => {
         </div>
         <About />
         <Experience />
+        <Education />
         <Tech />
+        <Skills />
         <Works />
+        <Research />
         <PhraseConveyor />
         <Feedbacks />
         <div className='wave'>

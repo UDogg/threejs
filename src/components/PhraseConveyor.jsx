@@ -1,5 +1,7 @@
 import React from 'react';
 
+import { contact } from '../constants';
+
 const phrases = [
   "Check",
   "out",
@@ -12,13 +14,11 @@ const phrases = [
   "projects!",
 ];
 
-const githubProfileUrl = "https://github.com/UDogg"; // Your GitHub profile URL
-
 const PhraseConveyor = () => {
   return (
     <div className="overflow-hidden relative w-full h-10">
       <a
-        href={githubProfileUrl}
+        href={contact.github}
         target="_blank"
         rel="noopener noreferrer"
         className="animate-conveyor whitespace-nowrap block"
