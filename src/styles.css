@@ -231,7 +231,8 @@ a:hover > .roll::after { transform: none; }
 .quote blockquote { font-size: 1.25em; line-height: 1.35; font-weight: 550; }
 .quote figcaption { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; line-height: 1.35; }
 .quote figcaption strong { display: block; }
-.quote img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.quote-photo { flex: none; width: 54px; height: 54px; border-radius: 50%; overflow: hidden; } /* keeps its place while the photo loads */
+.quote-photo img { width: 100%; height: 100%; object-fit: cover; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; padding-inline: var(--gutter); }
 .fact { position: relative; padding: 24px; border-radius: 22px; background: var(--chalk); font-weight: 600; line-height: 1.35; }
 .fact-icon { display: block; width: max-content; font-size: 2.8rem; line-height: 1.2; margin-bottom: 12px; }
