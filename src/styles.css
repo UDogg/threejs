@@ -220,7 +220,7 @@ a:hover > .roll::after { transform: none; }
 .paper p { max-width: 62ch; }
 .paper a { display: inline-block; margin-top: 1em; }
 .paper a { font-weight: 650; overflow-wrap: anywhere; }
-.paper-clip { position: relative; border-radius: 18px; overflow: hidden; margin-bottom: 26px; }
+.paper-clip { position: relative; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; margin-bottom: 26px; }
 
 /* Testimonials and fun facts */
 .testimonials { background: var(--lilac); color: var(--ink); padding: 16vh 0; overflow: clip; }
