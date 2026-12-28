@@ -71,4 +71,8 @@ This is the GitHub link to the project: https://github.com/UDogg/threejs .
 - Kept from the first version: the technology balls, stars, droplets, cursor trail, typing line, tilting cards, the GitHub conveyor and the turning planet, all rebuilt on GSAP and one 3D scene.
 - Animations are set up inside `gsap.matchMedia`, so visitors who ask for reduced motion get a still page.
 - A project with a **Clip** appears in the big sideways reel; one without it goes in the list below. Clips are silent MP4s (3 MB at most) and can be uploaded in the portal. Those in `public/media` are recordings of the projects running.
+- The hero computer can be used: click it or press the button, and the camera flies into its screen (`Computer.jsx`). `help` lists the commands. `meme` is not on the list.
+- The ring beside *Work* is a small Raft simulation (`src/lib/raft.js`). Click a server to break or fix it.
+- *Places* (`Places.jsx`, `Globe.jsx`) is a globe with its own scene and state. Its pins are edited in the portal.
+- DistKV, SiegeSeal and MemAnalyzer have pages of their own at `/projects/<name>/`, written by hand in `projects/` with scripts and styles in `src/story/`. `src/lib/stories.js` links them from the site.
 - The 3D models are compressed copies; their licences are in `public/models/LICENSES.txt`.

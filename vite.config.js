@@ -48,8 +48,11 @@ export default defineConfig({
   build: {
     chunkSizeWarningLimit: 1000, // three.js, loaded behind the counter
     rollupOptions: {
-      // The portal is its own page, so visitors never download it.
-      input: { main: 'index.html', admin: 'admin/index.html' },
+      // The portal and the project stories are their own pages, so visitors never download it.
+      input: {
+        main: 'index.html', admin: 'admin/index.html',
+        distkv: 'projects/distkv/index.html', siegeseal: 'projects/siegeseal/index.html', memanalyzer: 'projects/memanalyzer/index.html',
+      },
     },
   },
 })

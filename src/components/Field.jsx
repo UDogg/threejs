@@ -2,7 +2,7 @@ import React, { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { useFrame, useThree } from "@react-three/fiber";
 
-import { rig } from "../lib/rig";
+import { rig, VIEW_HEIGHT } from "../lib/rig";
 
 const HEIGHT = 16;
 
@@ -66,7 +66,7 @@ export default function Field({ count }) {
     // Bright on the opening screen, faint behind the sections with text.
     const still = 1 - 0.8 * Math.min(1, rig.stop * 2);
     u.uCalm.value = still + (1 - still) * 0.5 * Math.min(1, Math.abs(rig.spin) / 3);
-    u.uSize.value = (size.height / viewport.height) * viewport.dpr * 0.95;
+    u.uSize.value = (size.height / VIEW_HEIGHT) * viewport.dpr * 0.95;
   });
   return (
     <points frustumCulled={false}>

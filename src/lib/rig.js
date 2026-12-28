@@ -10,5 +10,11 @@ export const rig = {
   py: 0,
   pc: { yaw: 0, pitch: 0 }, // how far each has been dragged, see Grab.jsx
   planet: { yaw: 0, pitch: 0 },
+  zoom: 0, // 0 to 1 as the camera flies into the computer's screen
   enter: 0, // 0 to 1 while the machine arrives
 };
+
+// How much of the scene the camera sees from its usual place, 13 back with a
+// 34 degree lens. three-fiber's own viewport is measured from wherever the
+// camera is, which changes during the flight into the computer.
+export const VIEW_HEIGHT = 2 * 13 * Math.tan((17 * Math.PI) / 180);

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" style="--letters: 6; --paper: #f4f1fb; --tint: #e4dcfa; --accent: #5b2be0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DistKV: how it works and what broke | Utkarsh Choudhary</title>
+    <meta name="description" content="A key-value store in Go with its own Raft. Turn its servers off in the browser, and read what 42 fault-injection runs found." />
+    <meta name="theme-color" content="#f4f1fb" />
+    <link rel="canonical" href="https://threejs-black.vercel.app/projects/distkv/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://threejs-black.vercel.app/projects/distkv/" />
+    <meta property="og:title" content="DistKV: how it works and what broke" />
+    <meta property="og:description" content="A key-value store in Go with its own Raft. Turn its servers off in the browser, and read what 42 fault-injection runs found." />
+    <meta property="og:image" content="https://threejs-black.vercel.app/media/distkv.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/a.svg" />
+    <link rel="stylesheet" href="/src/story/story.css" />
+    <script type="module" src="/src/story/distkv.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a href="/">Utkarsh Choudhary</a>
+      <nav aria-label="Project stories">
+        <a href="/projects/distkv/" aria-current="page">DistKV</a>
+        <a href="/projects/siegeseal/">SiegeSeal</a>
+        <a href="/projects/memanalyzer/">MemAnalyzer</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>DistKV</h1>
+        <p>A key-value store that keeps answering while its servers die.</p>
+        <ul class="links">
+        <li><a href="https://github.com/UDogg/DistKV">Read the code</a></li>
+        <li><a href="https://udogg.github.io/DistKV/raft-under-fire.pdf">Read the 22-page report</a></li>
+        <li><a href="https://udogg.github.io/DistKV/">Open the live demo</a></li>
+        </ul>
+      </div>
+      <section>
+        <h2>The problem</h2>
+        <div class="text">
+          <p>One server holding your data is simple, until it crashes. So you copy the data to several servers, and now there is a harder question: when they disagree, which one is right?</p>
+          <p>Raft answers it with elections. One server leads and the others follow. A write counts only once a majority has it on disk. If the leader goes quiet, the rest elect another. I wrote it from scratch in Go: consensus, storage engine, wire protocol and clients, with no runtime dependencies.</p>
+        </div>
+      </section>
+      <section class="wide">
+        <h2>Turn some servers off</h2>
+        <p class="text">The keys are split into 24 shards. Each shard has three copies on different servers, and each holds its own elections. A shard works as long as two of its three copies are up.</p>
+        <div class="shards"></div>
+        <p class="key"><span><i class="lead"></i>leads this shard</span><span><i></i>holds a copy</span><span><i class="lost"></i>no majority left</span></p>
+        <p class="verdict" role="status"></p>
+        <p class="note">A sketch with a made-up placement. The real one spreads shards by rendezvous hashing, and in the study losing the two busiest servers stopped 9 of the 24.</p>
+      </section>
+      <section>
+        <h2>What broke</h2>
+        <div class="text">
+          <p>I ran 12 kinds of fault, three times each, on a fresh cluster of five real processes under 3,000 requests a second. Killing the leader was fine. <strong>Freezing it was not.</strong></p>
+          <p>A frozen server is worse than a dead one. Its operating system still accepts connections, so my client kept sending requests into a process that would never answer, and waited until each one ran out of time. The cluster had elected a new leader long before. The client never asked it.</p>
+          <p>The fix was small: give each attempt its own one-second limit, then try another server.</p>
+          <div class="scroll"><table>
+            <thead><tr><th>Frozen leader</th><th class="number">Before</th><th class="number">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Requests failed</th><td class="number">10.8%</td><td class="number">0%</td></tr>
+              <tr><th scope="row">Back to normal after</th><td class="number">8.50 s</td><td class="number">1.10 s</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </section>
+      <section>
+        <h2>Recovery follows the election timeout</h2>
+        <div class="text">
+          <p>How long until service is back to normal after the leader is killed? About 1.6 times the timeout you choose. A shorter one recovers faster, but it can also start needless elections when a server merely pauses.</p>
+          <dl class="bars">
+            <dt>250 ms</dt><dd title="250 ms timeout: normal again after 0.40 s"><i style="width: 20%"></i>0.40 s</dd>
+            <dt>500 ms, the default</dt><dd title="500 ms timeout: normal again after 0.80 s"><i style="width: 40%"></i>0.80 s</dd>
+            <dt>1 s</dt><dd title="1 s timeout: normal again after 1.60 s"><i style="width: 80%"></i>1.60 s</dd>
+          </dl>
+          <p class="note">Election timeout, and time from the crash until service was back to normal. Median of three runs.</p>
+        </div>
+      </section>
+      <section class="wide">
+        <h2>All twelve faults</h2>
+        <p class="text">Eleven of them did not fail a single request. The twelfth took away the majority of nine shards, and those refused to answer. That is the right thing to do: the alternative is a wrong answer.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Fault</th><th class="number">Requests failed</th><th class="number">Availability</th><th>Back to normal after</th></tr></thead>
+          <tbody>
+              <tr><th scope="row">Kill the leader</th><td class="number">0</td><td class="number">100%</td><td>0.80 s</td></tr>
+              <tr><th scope="row">Kill it, 250 ms election timeout</th><td class="number">0</td><td class="number">100%</td><td>0.40 s</td></tr>
+              <tr><th scope="row">Kill it, 1 s election timeout</th><td class="number">0</td><td class="number">100%</td><td>1.60 s</td></tr>
+              <tr><th scope="row">Stop the leader politely</th><td class="number">0</td><td class="number">100%</td><td>none needed</td></tr>
+              <tr><th scope="row">Freeze the leader</th><td class="number">0</td><td class="number">100%</td><td>1.10 s</td></tr>
+              <tr><th scope="row">Cut the leader off</th><td class="number">0</td><td class="number">100%</td><td>0.90 s</td></tr>
+              <tr><th scope="row">Cut off the two busiest leaders</th><td class="number">5,548</td><td class="number">81.5%</td><td>10.50 s, after the network healed</td></tr>
+              <tr><th scope="row">Cut off and reconnect, five times</th><td class="number">0</td><td class="number">100%</td><td>0.90 s</td></tr>
+              <tr><th scope="row">Slow link, 50 ms</th><td class="number">0</td><td class="number">100%</td><td>10.00 s, while the link was slow</td></tr>
+              <tr><th scope="row">Slow link, 200 ms</th><td class="number">0</td><td class="number">100%</td><td>10.10 s, while the link was slow</td></tr>
+              <tr><th scope="row">Lose 30% of messages</th><td class="number">0</td><td class="number">100%</td><td>none needed</td></tr>
+              <tr><th scope="row">Restart every server in turn</th><td class="number">0</td><td class="number">100%</td><td>none needed</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Medians of three runs, 5 servers, 24 shards, 3,000 requests a second. Everything shared one machine, so compare the rows with each other, not with a production system. <a href="https://github.com/UDogg/DistKV/tree/main/study">Data and method</a></p>
+      </section>
+    </main>
+    <footer>
+      <a href="/projects/siegeseal/">Next story: SiegeSeal</a>
+      <a href="/#contact">Write to me</a>
+    </footer>
+  </body>
+</html>

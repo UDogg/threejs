@@ -6,7 +6,8 @@ import { Bloom, ChromaticAberration, EffectComposer, ToneMapping, Vignette } fro
 import { ToneMappingMode } from "postprocessing";
 
 import { gsap, reducedMotion, ScrollTrigger } from "../lib/gsap";
-import { rig } from "../lib/rig";
+import { cluster } from "../lib/raft";
+import { rig, VIEW_HEIGHT } from "../lib/rig";
 import Field from "./Field";
 
 const GAP = 9; // distance between the parts of the machine
@@ -24,12 +25,14 @@ const metal = new THREE.MeshStandardMaterial({ color: "#9a8fd0", metalness: 0.85
 const dark = new THREE.MeshStandardMaterial({ color: "#5a4d96", metalness: 0.75, roughness: 0.45 });
 const violet = new THREE.MeshStandardMaterial({ color: "#5b2be0", metalness: 0.5, roughness: 0.35, emissive: "#4a1fd6", emissiveIntensity: 0.4 });
 const hot = new THREE.MeshStandardMaterial({ color: "#ff4a17", metalness: 0.3, roughness: 0.4, emissive: "#ff3d0a", emissiveIntensity: 0.55 });
+const asking = new THREE.MeshStandardMaterial({ color: "#f4f0ff", metalness: 0.2, roughness: 0.4, emissive: "#cbbdff", emissiveIntensity: 0.5 });
+const off = new THREE.MeshStandardMaterial({ color: "#2a2344", metalness: 0.4, roughness: 0.8 });
 
 // Fits a model into a box of the given width, centred on the origin.
 // Each model is measured once: the loader hands back the same object after a
 // remount, by then already scaled.
 const measured = new WeakMap();
-function Model({ url, width, ...props }) {
+function Model({ url, width, children, ...props }) {
   const { scene } = useGLTF(url, false, true);
   const { scale, offset } = useMemo(() => {
     if (!measured.has(scene)) measured.set(scene, new THREE.Box3().setFromObject(scene));
@@ -41,6 +44,7 @@ function Model({ url, width, ...props }) {
   return (
     <group {...props}>
       <primitive object={scene} scale={scale} position={offset} />
+      {children}
     </group>
   );
 }
@@ -99,10 +103,14 @@ function Gears() {
   );
 }
 
-// Five servers agreeing with each other, as in DistKV: the leader sends, the
-// followers light up.
+// The five servers of lib/raft.js, which visitors can break: the leader sends
+// to the others, a candidate asks them for votes, a broken one goes dark.
+const at = new THREE.Vector3();
+const edge = new THREE.Vector3();
+const paints = { leader: hot, follower: violet, candidate: asking, down: off };
 function Raft() {
   const pulses = useRef([]);
+  const servers = useRef([]);
   const root = useRef();
   const nodes = useMemo(
     () => Array.from({ length: 5 }, (_, i) => {
@@ -116,14 +124,32 @@ function Raft() {
     nodes.forEach((a, i) => nodes.slice(i + 1).forEach((b) => list.push(new THREE.TubeGeometry(new THREE.LineCurve3(a, b), 1, 0.018, 6))));
     return list;
   }, [nodes]);
-  useFrame(({ clock }) => {
+  useFrame(({ clock, camera }, delta) => {
     const apart = away(2);
     root.current.visible = apart < 0.99;
-    root.current.scale.setScalar(1 + apart * 1.1);
+    root.current.scale.setScalar(Math.min(0.76, innerHeight / 1180) + apart * 1.1);
     root.current.rotation.set(apart * 1.4, -0.35, apart * 2.2);
+
+    const state = cluster.getSnapshot().nodes;
+    const source = state.findIndex((n) => n.alive && n.role !== "follower");
+    const ease = 1 - Math.exp(-delta * 9);
+    servers.current.forEach((group, i) => {
+      const { alive, role } = state[i];
+      const [core, ring] = group.children;
+      core.material = paints[alive ? role : "down"];
+      core.scale.setScalar(THREE.MathUtils.lerp(core.scale.x, alive ? (role === "leader" ? 1.4 : 1) : 0.75, ease));
+      ring.scale.setScalar(THREE.MathUtils.lerp(ring.scale.x, alive ? (role === "leader" ? 1.4 : 1) : 0.7, ease));
+      ring.rotation.y = THREE.MathUtils.lerp(ring.rotation.y, alive ? 0 : 1.2, ease);
+      if (apart > 0.2) return void (cluster.screen[i] = null);
+      group.getWorldPosition(at);
+      edge.copy(at).setY(at.y + 0.85 * group.getWorldScale(edge).y);
+      at.project(camera);
+      edge.project(camera);
+      cluster.screen[i] = { x: (at.x + 1) * innerWidth * 0.5, y: (1 - at.y) * innerHeight * 0.5, r: (edge.y - at.y) * innerHeight * 0.5 };
+    });
     pulses.current.forEach((mesh, i) => {
-      const t = (clock.elapsedTime * 0.7 + i * 0.05) % 1;
-      mesh?.position.lerpVectors(nodes[0], nodes[i + 1], t);
+      mesh.visible = source >= 0 && i !== source && state[i].alive;
+      if (mesh.visible) mesh.position.lerpVectors(nodes[source], nodes[i], (clock.elapsedTime * 0.7 + i * 0.05) % 1);
     });
   });
   return (
@@ -131,12 +157,12 @@ function Raft() {
       <mesh material={dark}><torusGeometry args={[2.1, 0.05, 12, 90]} /></mesh>
       {links.map((geometry, i) => <mesh key={i} geometry={geometry} material={metal} />)}
       {nodes.map((position, i) => (
-        <group key={i} position={position}>
-          <mesh material={i ? violet : hot}><icosahedronGeometry args={[i ? 0.36 : 0.5, 1]} /></mesh>
-          <mesh material={metal} rotation-x={Math.PI / 2}><torusGeometry args={[i ? 0.56 : 0.76, 0.03, 8, 40]} /></mesh>
+        <group key={i} position={position} ref={(el) => (servers.current[i] = el)}>
+          <mesh material={violet}><icosahedronGeometry args={[0.36, 1]} /></mesh>
+          <mesh material={metal} rotation-x={Math.PI / 2}><torusGeometry args={[0.56, 0.03, 8, 40]} /></mesh>
         </group>
       ))}
-      {nodes.slice(1).map((_, i) => (
+      {nodes.map((_, i) => (
         <mesh key={i} ref={(el) => (pulses.current[i] = el)} material={hot}><sphereGeometry args={[0.09, 12, 12]} /></mesh>
       ))}
     </group>
@@ -199,24 +225,50 @@ function Shaft() {
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 900, 0.045, 6);
   }, [length]);
   return (
-    <group position-y={-1.6}>
+    <group>
       <mesh material={metal} position-y={-length / 2 + 1.5}><cylinderGeometry args={[0.13, 0.13, length - 3, 20]} /></mesh>
       <mesh geometry={helix} material={violet} scale-y={0.92} />
     </group>
   );
 }
 
+// Found by whoever turns the computer around.
+function StickyNote(props) {
+  const map = useMemo(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 256;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffd23f";
+    ctx.fillRect(0, 0, 256, 256);
+    ctx.fillStyle = "#0d0a1c";
+    ctx.font = "900 46px 'Archivo Variable', Arial, sans-serif";
+    ctx.textAlign = "center";
+    ["WORKS", "ON MY", "MACHINE"].forEach((line, i) => ctx.fillText(line, 128, 84 + i * 56));
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    return texture;
+  }, []);
+  return <mesh {...props}><planeGeometry args={[0.62, 0.62]} /><meshStandardMaterial map={map} roughness={0.9} /></mesh>;
+}
+
+const screenAt = new THREE.Vector3();
+const camAt = new THREE.Vector3();
+// The turn that points the screen at the camera and is nearest to `yaw`.
+const facing = (yaw) => -Math.PI / 2 + Math.round((yaw + Math.PI / 2) / (Math.PI * 2)) * Math.PI * 2;
+
 function Rig({ onReady }) {
   const travel = useRef();
   const spin = useRef();
   const pc = useRef();
   const planet = useRef();
-  const { viewport, gl } = useThree();
+  const { size: canvas, gl } = useThree();
+  const aspect = canvas.width / canvas.height;
+  const viewport = { width: VIEW_HEIGHT * aspect, aspect };
   const still = useMemo(reducedMotion, []);
 
   useEffect(() => void onReady(), [onReady]);
 
-  useFrame((_, delta) => {
+  useFrame(({ camera }, delta) => {
     const step = Math.min(delta, 0.05);
     if (!still) rig.turn += step * (0.12 + rig.spin);
     const narrow = viewport.width < 6;
@@ -227,11 +279,22 @@ function Rig({ onReady }) {
       0
     );
     travel.current.scale.setScalar(size);
-    travel.current.rotation.set(rig.py * 0.08, rig.px * 0.14, 0);
+    const level = 1 - rig.zoom;
+    travel.current.rotation.set(rig.py * 0.08 * level, rig.px * 0.14 * level, 0);
     spin.current.rotation.y = rig.turn;
+    spin.current.position.y = narrow ? -1.55 : -2.3; // from under the desk
     // The screen stays readable: it only leaves the front once scrolling starts.
     pc.current.position.y = narrow ? -0.55 : -1.3;
-    pc.current.rotation.set(rig.pc.pitch, -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3 + rig.pc.yaw, 0);
+    const yaw = -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3 + rig.pc.yaw;
+    pc.current.rotation.set(rig.pc.pitch * level, THREE.MathUtils.lerp(yaw, facing(yaw), Math.min(1, rig.zoom * 1.6)), 0);
+    camera.position.set(0, 0, 13);
+    const screen = rig.zoom && pc.current.getObjectByName("MY_SCREEN_MY_SCREEN_0");
+    if (screen) {
+      screen.getWorldPosition(screenAt);
+      // Ends where the screen is a little taller and wider than the window.
+      const close = Math.min(3.2, 4.4 * viewport.aspect) * size;
+      camera.position.lerp(camAt.set(screenAt.x, screenAt.y, screenAt.z + close), rig.zoom);
+    }
     planet.current.rotation.set(rig.planet.pitch, rig.turn * 1.3 + away(4) * 4 + rig.planet.yaw, 0);
     planet.current.scale.setScalar(1 - away(4) * 0.6);
     gl.domElement.style.opacity = rig.dim;
@@ -239,10 +302,10 @@ function Rig({ onReady }) {
 
   return (
     <group ref={travel}>
-      <group ref={pc}><Model url="/models/pc.glb" width={5.6} /></group>
+      <group ref={pc}><Model url="/models/pc.glb" width={5.6}><StickyNote position={[-0.5, 0.5, 1.3]} rotation={[0, -Math.PI / 2, 0.06]} /></Model></group>
       <group ref={spin}><Shaft /></group>
       <group position-y={-GAP}><Gears /></group>
-      <group position-y={-GAP * 2}><Raft /></group>
+      <group position={[0, -GAP * 2, 0.8]}><Raft /></group>
       <group position-y={-GAP * 3}><Storage /></group>
       <group ref={planet} position-y={-GAP * 4}><Model url="/models/planet.glb" width={5.2} /></group>
     </group>
@@ -266,7 +329,7 @@ function Effects() {
   );
 }
 
-export default function Machine({ onReady }) {
+export default function Machine({ onReady, hidden }) {
   // Phones, and computers that cannot keep up, do without the glow.
   const [narrow] = useState(() => window.innerWidth < 900);
   const [effects, setEffects] = useState(!narrow);
@@ -289,7 +352,7 @@ export default function Machine({ onReady }) {
 
   return (
     <Canvas
-      frameloop={covered ? "never" : "always"}
+      frameloop={covered || hidden ? "never" : "always"}
       dpr={effects || narrow ? [1, 1.5] : 1}
       camera={{ position: [0, 0, 13], fov: 34 }}
       gl={{ powerPreference: "high-performance" }}

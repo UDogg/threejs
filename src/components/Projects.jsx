@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 
 import { contact, projects } from "../constants";
 import { DESKTOP, gsap, MOTION, ScrollSmoother, useGSAP } from "../lib/gsap";
+import { stories } from "../lib/stories";
 import { tiltCards } from "../lib/tilt";
 import Clip from "./Clip";
 import Heading from "./Heading";
@@ -20,11 +21,14 @@ function Panel({ project }) {
         <div>
           <p>{project.description}</p>
           <p className="tags">{project.tags.join(", ")}</p>
+          <p className="panel-links">
           {project.source_code_link && (
             <a href={project.source_code_link} target="_blank" rel="noopener noreferrer" aria-label={`${linkLabel(project.source_code_link)}: ${project.name}`}>
               {linkLabel(project.source_code_link)}
             </a>
           )}
+          {stories[project.name] && <a href={stories[project.name]} aria-label={`Read the story of ${project.name}`}>Read the story</a>}
+          </p>
         </div>
       </div>
     </article>

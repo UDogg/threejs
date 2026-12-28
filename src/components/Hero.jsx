@@ -8,7 +8,7 @@ import Grab from "./Grab";
 const COLORS = ["#ffd700", "#00bfff", "#5fe07a", "#ff6a3d", "#2dd4bf"];
 const words = contact.fullName.split(/\s+/);
 
-export default function Hero({ started }) {
+export default function Hero({ started, onUseComputer }) {
   const root = useRef();
   const longest = Math.max(...words.map((w) => w.length));
 
@@ -84,7 +84,7 @@ export default function Hero({ started }) {
 
   return (
     <section ref={root} id="top" className="hero" data-stop="0" data-x="0" style={{ "--letters": longest }}>
-      <Grab part="pc" className="grab-pc" />
+      <Grab part="pc" className="grab-pc" label="Click or drag" onPress={onUseComputer} />
       <h1 aria-label={contact.fullName}>
         {words.map((word) => (
           <span key={word} className="hero-line" aria-hidden="true"><span className="hero-word">{word}</span></span>
@@ -95,7 +95,10 @@ export default function Hero({ started }) {
           <p className="hero-tagline">{hero.tagline}</p>
           <p className="hero-role" aria-hidden="true">I am a <b>{typing[0]}</b></p>
         </div>
-        <span className="hero-cue" aria-hidden="true">Scroll</span>
+        <div className="hero-cue">
+          <button type="button" className="button" onClick={onUseComputer}>Use the computer</button>
+          <span aria-hidden="true">Scroll</span>
+        </div>
       </div>
     </section>
   );

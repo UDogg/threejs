@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 import About from "./components/About";
+import Computer from "./components/Computer";
 import Contact from "./components/Contact";
 import Cursor from "./components/Cursor";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -9,6 +10,7 @@ import Footer from "./components/Footer";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import PdfViewer from "./components/PdfViewer";
+import Places from "./components/Places";
 import Preloader from "./components/Preloader";
 import Projects from "./components/Projects";
 import Research from "./components/Research";
@@ -16,6 +18,7 @@ import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
 import { gsap, MOTION, reducedMotion, ScrollSmoother, ScrollTrigger, useGSAP } from "./lib/gsap";
 import { rig } from "./lib/rig";
+import { lockScroll } from "./lib/scroll";
 
 const machineModule = import("./components/Machine"); // starts loading at once, next to the font
 const Machine = lazy(() => machineModule);
@@ -25,7 +28,7 @@ function driveMachine(narrow) {
   const stops = gsap.utils.toArray("[data-stop]");
   const pose = (el) => ({ stop: Number(el.dataset.stop), x: Number(el.dataset.x) });
   stops.slice(1).forEach((el, i) => {
-    const dim = (index) => (narrow && index > 0 && index < stops.length - 1 ? 0.5 : 1);
+    const dim = (index) => (narrow && index > 0 && index < stops.length - 1 ? (stops[index].id === "work" ? 0.85 : 0.5) : 1);
     gsap.fromTo(rig, { ...pose(stops[i]), dim: dim(i) }, {
       ...pose(el), dim: dim(i + 1), ease: "none", immediateRender: false,
       scrollTrigger: { trigger: el, start: "top bottom", end: "top 15%", scrub: true },
@@ -74,6 +77,30 @@ export default function App() {
     setSmooth(true);
   });
 
+  // The camera flies into the hero computer, whose screen then takes over.
+  const [computer, setComputer] = useState(false);
+  const flight = useRef(null);
+  const { contextSafe } = useGSAP();
+  const fly = contextSafe((into, then) => {
+    if (reducedMotion() || !document.querySelector(".machine canvas")) return then();
+    flight.current = gsap.timeline({ onComplete: then })
+      .to(rig, { zoom: into ? 1 : 0, duration: into ? 1.5 : 1.1, ease: "machine" })
+      .to("#smooth-content, .nav-bar", { opacity: into ? 0 : 1, duration: 0.4 }, into ? 0 : 0.6);
+  });
+  const enter = () => {
+    if (flight.current?.isActive() || computer) return;
+    lockScroll(true);
+    fly(true, () => setComputer(true));
+  };
+  const leave = (then) => {
+    setComputer(false);
+    fly(false, () => {
+      lockScroll(false);
+      document.querySelector(".hero-cue button").focus({ preventScroll: true });
+      then?.();
+    });
+  };
+
   const mounted = fonts && smooth;
   useGSAP(() => {
     if (!mounted) return;
@@ -89,7 +116,7 @@ export default function App() {
       <div className="machine" aria-hidden="true">
         {mounted && (
           <ErrorBoundary onError={machineReady}>
-            <Suspense fallback={null}><Machine onReady={machineReady} /></Suspense>
+            <Suspense fallback={null}><Machine onReady={machineReady} hidden={computer} /></Suspense>
           </ErrorBoundary>
         )}
       </div>
@@ -97,12 +124,13 @@ export default function App() {
         <main id="smooth-content" ref={main}>
           {mounted && (
             <>
-              <Hero started={started} />
+              <Hero started={started} onUseComputer={enter} />
               <About onOpenDocument={setDoc} />
               <Projects />
               <Experience />
               <Skills />
               <Research />
+              <Places />
               <Testimonials />
               <Contact />
               <Footer />
@@ -110,6 +138,7 @@ export default function App() {
           )}
         </main>
       </div>
+      {computer && <Computer onClose={() => leave()} onOpenDocument={(file) => leave(() => setDoc(file))} />}
       {doc && <PdfViewer doc={doc} onClose={() => setDoc(null)} />}
     </>
   );

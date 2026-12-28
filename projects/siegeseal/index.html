@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" style="--letters: 9; --paper: #fbf1ea; --tint: #f4d9cb; --accent: #a8280f">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SiegeSeal: how it works and what broke | Utkarsh Choudhary</title>
+    <meta name="description" content="Signed messages for people who trust neither the channel nor each other. Tamper with a sealed letter in the browser and watch the seal break." />
+    <meta name="theme-color" content="#fbf1ea" />
+    <link rel="canonical" href="https://threejs-black.vercel.app/projects/siegeseal/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://threejs-black.vercel.app/projects/siegeseal/" />
+    <meta property="og:title" content="SiegeSeal: how it works and what broke" />
+    <meta property="og:description" content="Signed messages for people who trust neither the channel nor each other. Tamper with a sealed letter in the browser and watch the seal break." />
+    <meta property="og:image" content="https://threejs-black.vercel.app/media/siegeseal.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/a.svg" />
+    <link rel="stylesheet" href="/src/story/story.css" />
+    <script type="module" src="/src/story/siegeseal.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a href="/">Utkarsh Choudhary</a>
+      <nav aria-label="Project stories">
+        <a href="/projects/distkv/">DistKV</a>
+        <a href="/projects/siegeseal/" aria-current="page">SiegeSeal</a>
+        <a href="/projects/memanalyzer/">MemAnalyzer</a>
+      </nav>
+    </header>
+    <main>
+      <div class="intro">
+        <h1>SiegeSeal</h1>
+        <p>Messages for people who trust neither the courier nor each other.</p>
+        <ul class="links">
+        <li><a href="https://github.com/UDogg/SiegeSeal">Read the code</a></li>
+        <li><a href="https://udogg.github.io/SiegeSeal/siege.html">Play the siege</a></li>
+        <li><a href="https://udogg.github.io/SiegeSeal/">Open the classroom app</a></li>
+        </ul>
+      </div>
+      <section>
+        <h2>The problem</h2>
+        <div class="text">
+          <p>Three armies, Aurelia, Borealis and Cyrene, plan to attack the city of Vharos together. Every courier between them has to ride past its walls. The city can read a letter, change it, forge one, send it twice or make it disappear. One altered word, <em>dawn</em> to <em>dusk</em>, and an army attacks alone.</p>
+          <p>And the allies do not trust each other. Any of them may later deny an order, or tell two friends two different stories. SiegeSeal makes each of these tricks either impossible or provable to a stranger.</p>
+        </div>
+      </section>
+      <section class="wide">
+        <h2>Be the city. Break the seal.</h2>
+        <p data-unsupported hidden>This browser cannot make Ed25519 signatures. <a href="https://udogg.github.io/SiegeSeal/siege.html">The full siege</a> runs everywhere.</p>
+        <div class="siege">
+          <form class="letter">
+            <label>From<input value="Aurelia" readonly /></label>
+            <label>To<select name="to"><option>Cyrene</option><option>Borealis</option></select></label>
+            <label>Order<input name="text" autocomplete="off" maxlength="120" /></label>
+            <svg class="wax" viewBox="0 0 100 100" aria-hidden="true">
+              <path fill="#a8280f" d="M50 4c13 0 14 7 25 11s17 9 18 20 6 15 2 27-11 14-19 23-14 9-26 10-17-4-28-9S9 74 6 62s2-16 5-28 8-15 19-21 9-9 20-9z" />
+              <circle cx="50" cy="50" r="29" fill="none" stroke="#fbf1ea" stroke-width="3" />
+              <path fill="none" stroke="#fbf1ea" stroke-width="5" stroke-linecap="round" d="M39 65 50 33l11 32M43 55h14" />
+              <path class="crack" fill="none" stroke="#fffaf0" stroke-width="6" d="m58 0-12 24 14 14-20 20 14 14-10 30" />
+            </svg>
+          </form>
+          <div>
+            <p class="verdict" role="status">Sealing the letter.</p>
+            <div class="actions">
+              <button type="button" data-attack="word">Change one word</button>
+              <button type="button" data-attack="forge">Forge a letter</button>
+              <button type="button" data-attack="replay">Deliver it twice</button>
+              <button type="button" data-attack="reset">Put it back</button>
+            </div>
+            <p>You can also edit the letter yourself. The seal is a real Ed25519 signature, made and checked in your browser.</p>
+            <p class="proof" data-proof></p>
+          </div>
+        </div>
+        <p class="note">A shortened version for this page. The real protocol also signs the time and a link to the sender's previous letter.</p>
+      </section>
+      <section>
+        <h2>One answer per attack</h2>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>The city tries to</th><th>What stops it</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Change a word</th><td>The signature covers every field</td><td><code>BAD SIGNATURE</code></td></tr>
+            <tr><th scope="row">Write in an ally's name</th><td>Only the ally holds the private key</td><td><code>BAD SIGNATURE</code></td></tr>
+            <tr><th scope="row">Deliver an old order again</th><td>A one-time number and a counter</td><td><code>REPLAY</code></td></tr>
+            <tr><th scope="row">Hand it to the wrong ally</th><td>The recipient is part of what is signed</td><td><code>MISROUTED</code></td></tr>
+            <tr><th scope="row">Kill the courier</th><td>A gap in the counter and a missing receipt</td><td><code>ACCEPTED (GAP)</code></td></tr>
+            <tr><th scope="row">Hold it until it is useless</th><td>A signed time and a deadline</td><td><code>EXPIRED</code></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+      <section>
+        <h2>Catching a two-faced ally</h2>
+        <div class="text">
+          <p>Cyrene tells Aurelia "we attack at dawn" and tells Borealis "let Aurelia bleed first". Both letters are genuine, so checking signatures is not enough.</p>
+          <p>That is why every letter also carries a link to the sender's previous one, whoever it went to. To tell two stories, Cyrene has to put two letters in the same place in her own chain. Lay them side by side and she has signed the proof against herself.</p>
+        </div>
+      </section>
+      <section>
+        <h2>What broke</h2>
+        <div class="text">
+          <p>The first version was correct and far too slow. To match a receipt to its letter, it hashed every letter ever sent, each time. Signing was never the problem. My bookkeeping was.</p>
+          <div class="scroll"><table>
+            <thead><tr><th>With 20,000 messages</th><th class="number">Before</th><th class="number">After</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Match a receipt to its letter</th><td class="number">13,860 µs</td><td class="number">142 µs</td></tr>
+              <tr><th scope="row">Search an archive for two stories, per letter</th><td class="number">143 µs</td><td class="number">0.35 µs</td></tr>
+              <tr><th scope="row">Receive a letter</th><td class="number">198 µs</td><td class="number">187 µs</td></tr>
+              <tr><th scope="row">Seal a letter</th><td class="number">56 µs</td><td class="number">56 µs</td></tr>
+            </tbody>
+          </table></div>
+          <p class="note">One core of a cloud VM. What is left is the signature itself, which no shortcut may skip.</p>
+        </div>
+      </section>
+      <section>
+        <h2>Two versions that must agree</h2>
+        <div class="text">
+          <p>There is a C++ library with command-line tools, and a web app for classrooms where students send letters while one of them plays the city. They have to agree on every byte: a letter sealed in the browser must verify in C++. The tests check that on every push.</p>
+          <p>One thing it cannot do is make letters arrive. The city can still stop every courier. SiegeSeal only makes sure that the silence is noticed.</p>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="/projects/memanalyzer/">Next story: MemAnalyzer</a>
+      <a href="/#contact">Write to me</a>
+    </footer>
+  </body>
+</html>
