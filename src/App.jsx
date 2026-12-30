@@ -18,6 +18,7 @@ import Projects from "./components/Projects";
 import Research from "./components/Research";
 import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
+import Worlds from "./components/Worlds";
 import { gsap, MOTION, reducedMotion, ScrollSmoother, ScrollTrigger, useGSAP } from "./lib/gsap";
 import { rig } from "./lib/rig";
 import { lockScroll } from "./lib/scroll";
@@ -153,6 +154,7 @@ export default function App() {
               <Experience />
               <Skills />
               <Lab started={started} />
+              <Worlds />
               <Research />
               <Places />
               <Testimonials />

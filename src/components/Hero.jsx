@@ -130,6 +130,7 @@ export default function Hero({ started, onUseComputer }) {
         </div>
         <div className="hero-cue">
           <button type="button" className="button" onClick={onUseComputer}>Use the computer</button>
+          <a className="button quiet" href="/opening/">Watch the opening</a>
           <span aria-hidden="true">Scroll</span>
         </div>
       </div>

@@ -16,6 +16,8 @@ const HELP = [
   ["resume", "read it here"],
   ["contact", "how to reach me"],
   ["play", "whack-a-mole"],
+  ["opening", "the clockwork map of my work"],
+  ["threebody", "an unsolved problem you can throw"],
   ["clear", "empty the screen"],
   ["exit", "leave the computer"],
 ];
@@ -131,6 +133,8 @@ export default function Computer({ onClose, onOpenDocument }) {
       play: () => <Moles onDone={(score) => { print("", <p>You hit {score}. {score > 24 ? "The moles have asked for a truce." : "Type play to go again."}</p>); input.current?.focus(); }} />,
       fact: () => <p>{funFacts[Math.floor(Math.random() * funFacts.length)].text}</p>,
       meme: () => eggs.find("command") || <><Meme className="meme" role="img" aria-label="A developer calmly drinks coffee while a server burns. The caption reads: all tests passed, there were no tests." /><p>You found it. There is a copy behind the About text, too.</p></>,
+      opening: () => go("/opening/"),
+      threebody: () => go("/three-body/"),
       clear: () => setLines([]),
       exit: onClose,
       sudo: () => <p>Nice try. This will be reported to nobody.</p>,

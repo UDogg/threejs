@@ -61,6 +61,7 @@ export default function Footer() {
           and <a href="https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70" {...external}>Stylized planet</a> by cmzw,
           both <a href="https://creativecommons.org/licenses/by/4.0/" {...external}>CC BY 4.0</a>, compressed.
           Ship, meteors, rover, dish and astronauts from the <a href="https://kenney.nl/assets/space-kit" {...external}>Space Kit</a> by Kenney, CC0.
+          The clockwork cities were modelled for this site; their map uses <a href="https://www.naturalearthdata.com/" {...external}>Natural Earth</a>.
           First version based on a course by <a href="https://www.youtube.com/@javascriptmastery" {...external}>JavaScript Mastery</a>.
         </p>
       </div>
