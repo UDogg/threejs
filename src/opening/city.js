@@ -1,7 +1,7 @@
 import * as THREE from "three";
 
 /* A city that puts itself together. Every part knows how it arrives (see
-   art/world.py): it rises, screws itself up, drops in or folds out. All parts
+   art/world.py): it rises, screws itself up, slides out, drops in or folds out. All parts
    of one surface are drawn in one go. */
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const settle = (p) => 1 - (1 - p) ** 3; // quick, then gentle
@@ -45,7 +45,7 @@ export function createCity(gltf, { shadow = true } = {}) {
     group.add(batch);
   }
 
-  const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), turn = new THREE.Quaternion(), s = new THREE.Vector3();
+  const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), turn = new THREE.Quaternion(), s = new THREE.Vector3(), way = new THREE.Vector3();
   let built = -1;
   function build(progress, time) {
     const moved = progress !== built;
@@ -65,6 +65,8 @@ export function createCity(gltf, { shadow = true } = {}) {
       if (how.move === "screw") { p.y -= how.from * left; q.premultiply(turn.setFromAxisAngle(UP, left * how.from * 1.6)); }
       if (how.move === "drop") { p.y += how.from * (1 - land(raw)); s.multiplyScalar(Math.min(1, 0.2 + raw * 3)); }
       if (how.move === "turn") q.multiply(turn.setFromAxisAngle(AXES[how.axis], THREE.MathUtils.degToRad(how.from) * (1 - land(raw))));
+      if (how.move === "slide") p.addScaledVector(way.copy(UP).applyQuaternion(q), -how.from * left);
+      if (how.grow) s.multiplyScalar(Math.min(1, raw * 7));
       if (how.spin) q.premultiply(turn.setFromAxisAngle(UP, time * how.spin));
       part.batch.setMatrixAt(part.id, m.compose(p, q, s));
     }

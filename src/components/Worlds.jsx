@@ -5,7 +5,7 @@ import Clip from "./Clip";
 import Heading from "./Heading";
 
 const WORLDS = [
-  { href: "/opening/", name: "Opening titles", action: "Watch the opening", text: "A clockwork map of my work. Four cities build themselves out of gears, stone and brass, modelled in CAD and Blender.", video: "/media/opening.mp4", image: "/media/opening.jpg" },
+  { href: "/opening/", name: "Opening titles", action: "Watch the opening", text: "A clockwork map of my work. Eight cities build themselves out of gears, stone and brass, modelled in CAD and Blender.", video: "/media/opening.mp4", image: "/media/opening.jpg" },
   { href: "/three-body/", name: "The three-body problem", action: "Throw some suns", text: "My favourite unsolved problem. Three suns, one law and no formula, with a map of how it ends that you can zoom into.", video: "/media/three-body.mp4", image: "/media/three-body.jpg" },
 ];
 

@@ -3,15 +3,15 @@ and exports one GLB each.
 
     python art/world.py <parts folder> <output folder> <name> [samples]
 
-name is university, distkv, siegeseal, mumbai, sky, gears or chart. Every
-object that moves carries its motion as custom properties, which end up in
-userData: move ("rise", "turn", "screw" or "drop"), from (distance or
+name is university, memanalyzer, distkv, siegeseal, babel, mumbai, forgekey,
+ensuretech, sky, gears or chart. Every object that moves carries its motion as custom properties, which end up in
+userData: move ("rise", "turn", "screw", "slide" or "drop"), from (distance or
 degrees), at and over (when it starts and how long it takes, 0 to 1), axis.
 """
 import json
 import random
 import sys
-from math import cos, pi, radians, sin
+from math import cos, degrees, pi, radians, sin
 from pathlib import Path
 
 import bpy  # first: it brings the other two
@@ -39,6 +39,8 @@ SURFACES = {  # light, dark, worn edge, metalness, roughness, grain stretch
     "iron": ("#6e7278", "#2f3238", "#b9c0c8", 0.9, 0.42, (4, 4, 4)),
     "copper": ("#c8693c", "#3f7a68", "#f3a878", 0.9, 0.4, (2.5, 2.5, 2.5)),
     "wax": ("#b3231a", "#5e0d0a", "#e8594a", 0.0, 0.3, (2, 2, 2)),
+    "rock": ("#7a6555", "#3a2f2a", "#a58d76", 0.0, 0.9, (2.5, 2.5, 2.5)),
+    "cloth": ("#1f7f86", "#0f4a55", "#5fb8b4", 0.0, 0.75, (6, 6, 6)),
     "glow": ("#ffb45a", "#ffb45a", "#ffb45a", 0.0, 1.0, (1, 1, 1)),
 }
 
@@ -363,6 +365,280 @@ def mumbai():
                 x = s * 1.35 + e * k * 0.22
                 add(rod((s * 1.35, y, TOP + 3.45 - k * 0.12), (x, y - 0.26, deck + 0.07), 0.008, 5), "cable", "iron", **{"move": "rise", "from_": -3, "at_": 0.76 + k * 0.015, "over": 0.12})
                 add(rod((s * 1.35, y, TOP + 3.45 - k * 0.12), (x, y + 0.26, deck + 0.07), 0.008, 5), "cable", "iron", **{"move": "rise", "from_": -3, "at_": 0.76 + k * 0.015, "over": 0.12})
+
+
+def palm(x, y, t, h=0.6):
+    add(rod((0, 0, 0), (0.05, 0, h), 0.022, 6), "trunk", "darkwood", (x, y, TOP), (0, 0, random.uniform(0, 360)), **rise(t, 0.15, 1.4))
+    for k in range(7):
+        leaf = solid(lambda bm: (bmesh.ops.create_cone(bm, cap_ends=True, segments=4, radius1=0.05, radius2=0.004, depth=0.34, matrix=Matrix.Translation((0.17, 0, 0)) @ Matrix.Rotation(pi / 2, 4, "Y") @ Matrix.Diagonal((0.3, 1, 1, 1)))))
+        add(leaf, "leaf", "copper", (x + 0.02, y, TOP + h), (0, 28, k * 360 / 7), move="turn", axis="y", from_=60, at_=t + 0.08, over=0.12)
+
+
+def memanalyzer():
+    """An observatory in the Andes. It watches the heap, and the bug that runs round it."""
+    base()
+    for i, r in enumerate((3.0, 2.55, 2.1)):
+        add(cone(r + 0.08, r, 0.28, 18), "terrace", "rock", (0, 0.15, TOP + i * 0.28), (0, 0, i * 9), **{"move": "screw", "from_": 1.6, "at_": 0.1 + i * 0.05, "over": 0.22})
+    z = TOP + 0.84
+    for i in range(9):  # the stairs up to it
+        add(box(0.9, 0.2, 0.0934 * (i + 1), 0), "stair", "stone", (0, -3.05 + i * 0.13, TOP), **rise(0.24 + i * 0.012, 0.16, 1.4))
+    add(cone(1.24, 1.2, 0.95, 40), "drum", "stone", (0, 0.35, z), smooth=True, **rise(0.24, 0.26))
+    for i in range(14):
+        a = 2 * pi * (i + 0.5) / 14
+        window((1.21 * sin(a), 0.35 - 1.21 * cos(a), z + 0.3), degrees(a), w=0.12, h=0.34, **rise(0.24, 0.26))
+    add(cone(1.34, 1.34, 0.1, 48), "rail", "brass", (0, 0.35, z + 0.95), smooth=True, **rise(0.3, 0.24))
+    add(cad("observatory"), "observatory", "copper", (0, 0.35, z + 1.05), (0, 0, 14), smooth=True, **{"move": "screw", "from_": 2.9, "at_": 0.42, "over": 0.26})
+    # The telescope slides out of the dome, one tube from another.
+    aim = Vector((0.18, -0.78, 0.62)).normalized()
+    turn = [degrees(a) for a in Vector((0, 0, 1)).rotation_difference(aim).to_euler()]
+    start = Vector((0, 0.35, z + 1.2))
+    for i, (r, far, long) in enumerate(((0.235, 0.1, 1.25), (0.2, 0.9, 0.95), (0.165, 1.6, 0.7))):
+        add(lathe([(r, 0), (r, long - 0.08), (r + 0.035, long - 0.08), (r + 0.035, long), (r - 0.02, long)], 24), "tube", ("iron", "brass", "brass")[i], start + aim * far, turn, smooth=True, move="slide", from_=far + 0.4, at_=0.62 + i * 0.05, over=0.2)
+    add(cone(0.15, 0.15, 0.02, 24), "lens", "glow", start + aim * 2.31, turn, move="slide", from_=2.0, at_=0.72, over=0.2)
+    for s in (-1, 1):
+        add(cone(0.52, 0.5, 0.55, 28), "drum", "stone", (s * 1.62, 0.95, z - 0.28), smooth=True, **rise(0.36, 0.22))
+        add(dome(0.5, 0.95), "dome", "copper", (s * 1.62, 0.95, z + 0.27), smooth=True, **{"move": "screw", "from_": 2.2, "at_": 0.52, "over": 0.2})
+        for a in (-40, 0, 40):
+            window((s * 1.62 + 0.51 * sin(radians(a)), 0.95 - 0.51 * cos(radians(a)), z - 0.08), a, w=0.09, h=0.2, **rise(0.36, 0.22))
+    # The heap: blocks of memory stacked behind, some in use.
+    for i in range(17):
+        a = radians(18 + i * 9)
+        x, y = 2.72 * cos(a), 0.05 + 2.72 * sin(a)
+        for k in range(2 + (i * 7) % 4 + (4 if 5 < i < 11 else 1)):
+            kind = "glow" if (i * 5 + k * 3) % 11 == 0 else "iron" if (i + k) % 3 else "brass"
+            add(box(0.38, 0.3, 0.24, 0.02), "block", kind, (x, y, TOP + 0.28 + k * 0.25), (0, 0, degrees(a) + 90), **{"move": "drop", "from_": 5, "at_": 0.4 + i * 0.012 + k * 0.03, "over": 0.16})
+    # The bug, running laps of the terrace.
+    def bug(bm):
+        for at, size in (((0, 0, 0.16), (0.3, 0.2, 0.15)), ((0.3, 0, 0.13), (0.12, 0.13, 0.09))):
+            bmesh.ops.create_uvsphere(bm, u_segments=16, v_segments=8, radius=1, matrix=Matrix.Translation((0, -2.32, 0)) @ Matrix.Translation(at) @ Matrix.Diagonal((*size, 1)))
+    how = dict(spin=0.35, **{"move": "drop", "from_": 5, "at_": 0.8, "over": 0.16})
+    add(solid(bug), "bug", "brass", (0, 0.15, TOP + 0.56), smooth=True, **how)
+    for s in (-1, 1):
+        for x in (-0.16, 0.02, 0.2):
+            def leg(bm, s=s, x=x):
+                for a, b in (((x, s * 0.12, 0.16), (x + 0.02, s * 0.3, 0.22)), ((x + 0.02, s * 0.3, 0.22), (x + 0.03, s * 0.38, 0))):
+                    a, b = Vector(a) + Vector((0, -2.32, 0)), Vector(b) + Vector((0, -2.32, 0))
+                    bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.02, radius2=0.012, depth=(b - a).length, matrix=Matrix.Translation((a + b) / 2) @ Vector((0, 0, 1)).rotation_difference(b - a).to_matrix().to_4x4())
+            add(solid(leg), "leg", "iron", (0, 0.15, TOP + 0.56), **how)
+
+
+def babel():
+    """The tower of many languages: storeys that turn on their own, over a market."""
+    base()
+    z = TOP
+    radii, highs, counts = (2.15, 1.78, 1.42, 1.08, 0.76), (0.74, 0.68, 0.62, 0.56, 0.5), (24, 20, 16, 12, 9)
+    for i in range(5):
+        r, h, n = radii[i], highs[i], counts[i]
+        late = {"move": "screw", "from_": 2.6 + i * 0.5, "at_": 0.12 + i * 0.09, "over": 0.26}
+        add(cad(f"storey{i}"), "storey", "stone", (0, 0.35, z), smooth=True, **late)
+        add(cone(r - 0.34, r - 0.34, h - 0.08, 32), "inside", "darkwood", (0, 0.35, z), **late)
+        for k in range(n):
+            if k % 3 == 2:
+                continue
+            a = 2 * pi * k / n
+            add(box(0.1, 0.03, h * 0.3, 0), "window", "glow", ((r - 0.33) * sin(a), 0.35 - (r - 0.33) * cos(a), z + 0.06), (0, 0, degrees(a)), move="rise", from_=late["from_"], at_=late["at_"], over=late["over"])
+        if i < 4:
+            for k in range(n // 2):  # banners in the colours of every quarter
+                a = 2 * pi * (k + 0.5) / (n // 2)
+                add(box(0.13, 0.02, h * 0.42, 0), "banner", ("cloth", "wax", "brass", "copper")[(k + i) % 4], ((r + 0.08) * sin(a), 0.35 - (r + 0.08) * cos(a), z + h * 0.5), (0, 0, degrees(a)), **{"move": "drop", "from_": 4, "at_": 0.62 + i * 0.03 + 0.004 * k, "over": 0.14})
+        z += h
+    # The top is never finished: columns, and a crane still at work.
+    for i in range(7):
+        a = 2 * pi * i / 9
+        add(cone(0.05, 0.045, 0.24 + 0.07 * i, 10), "column", "stone", (0.5 * cos(a), 0.35 + 0.5 * sin(a), z), **{"move": "drop", "from_": 4, "at_": 0.66 + i * 0.015, "over": 0.14})
+    crane = {"spin": 0.22, "move": "drop", "from_": 5, "at_": 0.78, "over": 0.16}
+    for a, b, r in (((0, 0, 0), (0, 0, 0.95), 0.045), ((-0.35, 0, 0.78), (1.15, 0, 1.12), 0.035), ((0, 0, 0.95), (1.1, 0, 1.1), 0.012), ((1.1, 0, 1.1), (1.1, 0, 0.45), 0.01)):
+        add(rod(a, b, r), "crane", "darkwood", (0, 0.35, z), **crane)
+    add(solid(lambda bm: bmesh.ops.create_cube(bm, size=0.2, matrix=Matrix.Translation((1.1, 0, 0.36)))), "load", "stone", (0, 0.35, z), **crane)
+    # The bazaar: every stall stands by itself.
+    for i in range(15):
+        a = radians(-90 + (i - 7) * 19)
+        x, y, t, turn = 2.92 * cos(a), 0.05 + 2.92 * sin(a), 0.5 + (i * 7 % 15) * 0.018, degrees(a) + 90
+        out, side = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0))
+        add(box(0.46, 0.26, 0.17), "table", "darkwood", (x, y, TOP), (0, 0, turn), **rise(t, 0.14, 1.4))
+        for s in (-1, 1):
+            p = Vector((x, y, TOP)) + side * 0.24 * s + out * 0.1
+            add(cone(0.014, 0.014, 0.5, 6), "post", "darkwood", p, **rise(t, 0.14, 1.4))
+        add(prism(0.58, 0.46, 0.17), "awning", ("cloth", "wax", "stone")[i % 3], (x, y, TOP + 0.47), (0, 0, turn), **{"move": "drop", "from_": 4, "at_": t + 0.1, "over": 0.14})
+        for k in range(4):
+            p = Vector((x, y, TOP + 0.17)) + side * (-0.165 + k * 0.11)
+            add(dome(0.045), "goods", ("glow", "brass", "wax", "copper")[(i + k) % 4], p, **{"move": "drop", "from_": 4, "at_": t + 0.12, "over": 0.12})
+    for i in range(6):
+        a = radians(-90 + (i - 2.5) * 38)
+        palm(2.52 * cos(a), 0.12 + 2.52 * sin(a), 0.56 + i * 0.02, 0.62)
+
+
+def forgekey():
+    """A forge in a volcano. The key is pulled out of the fire."""
+    base()
+    from mathutils import noise
+    steps, around = 16, 56
+
+    def slope(u, a, lift=0.0):  # u from the foot to the rim
+        r = 2.75 - 2.02 * u ** 0.72
+        bump = noise.noise(Vector((cos(a) * 1.7, sin(a) * 1.7, u * 2.2))) * 0.3 * (1 - u * 0.7) + 0.09 * noise.noise(Vector((cos(a) * 6, sin(a) * 6, u * 7)))
+        r += bump + lift
+        return Vector((r * cos(a), r * sin(a), 2.15 * u ** 1.25))
+
+    def mountain(bm):
+        rows = [[bm.verts.new(slope(i / steps, 2 * pi * k / around)) for k in range(around)] for i in range(steps + 1)]
+        for r, z in ((0.5, 2.0), (0.46, 1.6)):
+            rows.append([bm.verts.new((r * cos(2 * pi * k / around), r * sin(2 * pi * k / around), z)) for k in range(around)])
+        for a, b in zip(rows, rows[1:]):
+            for k in range(around):
+                bm.faces.new((a[k], a[(k + 1) % around], b[(k + 1) % around], b[k]))
+    grow = {"move": "rise", "from_": 3.2, "at_": 0.1, "over": 0.34}
+    add(solid(mountain), "mountain", "rock", (0, 0.45, TOP), **grow)
+    add(cone(0.5, 0.5, 0.04, 28), "lava", "glow", (0, 0.45, TOP + 1.8), **grow)
+    for start, wide in ((-1.95, 0.085), (-0.9, 0.06), (3.5, 0.07)):
+        def stream(bm, start=start, wide=wide):
+            rows = []
+            for i in range(steps * 2 + 1):
+                u = 1 - i / (steps * 2) * 0.94
+                a = start + 0.16 * sin(u * 9) + 0.05 * sin(u * 23)
+                half = wide * (0.6 + 0.9 * (1 - u)) / max(0.7, slope(u, a).xy.length)
+                rows.append([bm.verts.new(slope(u, a + s * half, 0.035)) for s in (-1, 1)])
+            for a, b in zip(rows, rows[1:]):
+                bm.faces.new((b[0], b[1], a[1], a[0]))
+        add(solid(stream), "stream", "glow", (0, 0.45, TOP + 0.012), **grow)
+    add(cad("key"), "key", "brass", (0, 0.45, TOP + 1.86), (0, 0, -20), smooth=True, **{"move": "screw", "from_": 3.6, "at_": 0.56, "over": 0.36})
+    # The workshop at the foot, with the anvil outside.
+    add(box(1.5, 0.95, 0.1), "yard", "stone", (0, -2.55, TOP), **rise(0.3, 0.2, 1.4))
+    add(cone(0.24, 0.2, 0.26, 12), "block", "darkwood", (0, -2.62, TOP + 0.1), **rise(0.4, 0.18, 1.4))
+    add(cad("anvil"), "anvil", "iron", (0, -2.62, TOP + 0.36), **{"move": "drop", "from_": 4, "at_": 0.54, "over": 0.16})
+    add(box(0.5, 0.07, 0.035, 0), "ingot", "glow", (0.02, -2.62, TOP + 0.88), **{"move": "drop", "from_": 4, "at_": 0.62, "over": 0.14})
+    def hammer(bm):
+        bmesh.ops.create_cube(bm, size=1, matrix=Matrix.Translation((0, 0, 0.09)) @ Matrix.Diagonal((0.2, 0.2, 0.3, 1)))
+        bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.032, radius2=0.032, depth=1.2, matrix=Matrix.Translation((0.55, 0, 0.12)) @ Matrix.Rotation(pi / 2, 4, "Y"))
+    def swing(bm):
+        hammer(bm)
+        bmesh.ops.translate(bm, verts=bm.verts[:], vec=(-1.05, 0, 0))
+    add(solid(swing), "hammer", "iron", (1.05, -2.62, TOP + 0.99), (0, 0, 0), move="turn", axis="y", from_=80, at_=0.76, over=0.2)
+    add(box(0.16, 0.3, 1.1), "post", "darkwood", (1.06, -2.62, TOP), **rise(0.42, 0.18, 1.6))
+    for s, x, y, turn in ((-1, -1.75, -2.0, -40), (1, 2.05, -1.75, 48)):
+        late = rise(0.34 + 0.05 * s, 0.22, 2)
+        spot = Vector((x, y, TOP))
+        way, side = Vector((cos(radians(turn)), sin(radians(turn)), 0)), Vector((sin(radians(turn)), -cos(radians(turn)), 0))
+        add(box(0.95, 0.62, 0.55), "shop", "stone", spot, (0, 0, turn), **late)
+        for k in (-1, 0, 1):
+            window(spot + way * 0.28 * k + side * 0.31 + Vector((0, 0, 0.12)), turn, w=0.15, h=0.26, **late)
+        add(prism(1.08, 0.78, 0.34), "roof", "copper", spot + Vector((0, 0, 0.55)), (0, 0, turn), **{"move": "drop", "from_": 4, "at_": 0.58, "over": 0.16})
+        for k in (-1, 1):
+            p = spot + way * 0.3 * k - side * 0.12 + Vector((0, 0, 0.5))
+            add(cone(0.1, 0.075, 0.85, 12), "chimney", "rock", p, **{"move": "screw", "from_": 2.4, "at_": 0.6, "over": 0.18})
+            add(cone(0.05, 0.05, 0.02, 10), "ember", "glow", p + Vector((0, 0, 0.85)), **{"move": "screw", "from_": 2.4, "at_": 0.6, "over": 0.18})
+    for i in range(9):
+        a = radians(20 + i * 17.5)
+        palm(3.06 * cos(a), 3.06 * sin(a), 0.5 + 0.03 * i, random.uniform(0.5, 0.75))
+
+
+def ensuretech():
+    """Five houses, five bridges and one shared hall, all under one umbrella."""
+    base()
+    for i, r in enumerate((1.5, 1.3)):
+        add(cone(r, r, 0.12, 40), "step", "stone", (0, 0, TOP + i * 0.12), **{"move": "screw", "from_": 1.6, "at_": 0.08 + i * 0.03, "over": 0.2})
+    z = TOP + 0.24
+    hall = {"move": "screw", "from_": 2.6, "at_": 0.14, "over": 0.24}
+    add(cad("rotunda"), "rotunda", "stone", (0, 0, z), smooth=True, **hall)
+    add(cone(0.6, 0.6, 1.0, 20), "record", "glow", (0, 0, z), **rise(0.14, 0.24, 2.6))
+    add(cad("lantern"), "lantern", "stone", (0, 0, z + 1.15), smooth=True, **{**hall, "from_": 3.2, "at_": 0.22})
+    add(cone(0.34, 0.34, 0.62, 16), "record", "glow", (0, 0, z + 1.15), **rise(0.22, 0.24, 3.2))
+    add(dome(0.64, 0.7), "dome", "copper", (0, 0, z + 1.85), smooth=True, **{**hall, "from_": 3.6, "at_": 0.3})
+    # Brokers, administrators, insurers, employers and HR teams: a house each.
+    for i in range(5):
+        a = radians(-54 + 72 * i)
+        turn, t = degrees(a) + 90, 0.24 + i * 0.045
+        out, side = Vector((cos(a), sin(a), 0)), Vector((-sin(a), cos(a), 0))
+        spot = out * 2.75 + Vector((0, 0, TOP))
+        tall = (1.45, 1.75, 1.95, 1.65, 1.45)[i]
+        late = rise(t, 0.22, 2.6)
+        add(box(0.92, 0.82, 0.12), "plinth", "stone", spot, (0, 0, turn), **late)
+        add(box(0.72, 0.62, tall), "house", "stone", spot + Vector((0, 0, 0.12)), (0, 0, turn), **late)
+        add(box(0.82, 0.72, 0.1), "cornice", "brass", spot + Vector((0, 0, tall + 0.1)), (0, 0, turn), **late)
+        for k in range(int((tall - 0.2) / 0.32)):
+            for j in (-1, 0, 1):
+                for face in (1, -1):
+                    if face < 0 and k < 2 and j == 0:
+                        continue  # the bridge arrives here
+                    window(spot + side * 0.2 * j + out * 0.31 * face + Vector((0, 0, 0.3 + k * 0.32)), turn, w=0.09, h=0.18, **late)
+        top = spot + Vector((0, 0, tall + 0.2))
+        roof = {"move": "drop", "from_": 5, "at_": t + 0.2, "over": 0.15}
+        if i == 0:
+            add(prism(0.82, 0.74, 0.42), "roof", "copper", top, (0, 0, turn), **roof)
+        elif i == 1:
+            add(dome(0.33, 0.9), "roof", "copper", top, smooth=True, **roof)
+        elif i == 2:
+            add(cone(0.5, 0.02, 0.8, 4), "roof", "copper", top, (0, 0, turn + 45), **roof)
+        elif i == 3:
+            for s in (-1, 1):
+                add(cone(0.17, 0.01, 0.55, 14), "roof", "copper", top + side * 0.18 * s, smooth=True, **roof)
+        else:
+            add(box(0.5, 0.42, 0.24), "roof", "stone", top, (0, 0, turn), **roof)
+            add(cone(0.24, 0.02, 0.36, 8), "roof", "copper", top + Vector((0, 0, 0.24)), **roof)
+        # The bridges fall into place one by one, towards the middle.
+        add(cad("viaduct"), "viaduct", "stone", out * 2.44 + Vector((0, 0, TOP)), (0, 0, degrees(a) + 180), move="turn", axis="y", from_=-88, at_=0.42 + i * 0.045, over=0.16, grow=1)
+        for k in range(4):
+            p = out * (1.18 + k * 0.32) + Vector((0, 0, TOP + 0.9))
+            for s in (-1, 1):
+                add(cone(0.02, 0.02, 0.1, 6), "lamp", "glow", p + side * 0.145 * s, **{"move": "drop", "from_": 3, "at_": 0.62 + i * 0.02, "over": 0.12})
+        b = a + radians(36)
+        for k in (-1, 0, 1):
+            c = b + k * 0.16
+            add(cone(0.15, 0.02, 0.5 + 0.12 * (k == 0), 9), "tree", "copper", (2.95 * cos(c), 2.95 * sin(c), TOP), **{"move": "screw", "from_": 1.6, "at_": 0.5 + i * 0.02, "over": 0.15})
+    # The umbrella: a mast, eight panels that open, and a ring of lanterns and files.
+    apex, reach, panels = TOP + 4.9, 2.75, 10
+    add(cone(0.075, 0.06, apex - z - 1.9, 14), "mast", "brass", (0, 0, z + 2.2), smooth=True, **{"move": "rise", "from_": 4.4, "at_": 0.44, "over": 0.2})
+    half = pi / panels
+
+    def drop(r, a):  # the cloth sags a little between the ribs
+        u = r / reach
+        return -1.25 * u ** 1.9 - 0.1 * u * (1 - (a / half) ** 2)
+
+    def panel(bm):
+        rows, thick = 9, 0.045
+        sides = []
+        for under in (0, 1):
+            grid = []
+            for i in range(1, rows + 1):
+                r = reach * i / rows
+                grid.append([bm.verts.new((r * cos(a), r * sin(a), drop(r, a) - under * thick)) for a in [half * (k / 4 - 1) for k in range(9)]])
+            tip = bm.verts.new((0, 0, -under * thick))
+            way = (lambda f: tuple(reversed(f))) if under else (lambda f: f)
+            for p, q in zip(grid, grid[1:]):
+                for k in range(8):
+                    bm.faces.new(way((p[k], q[k], q[k + 1], p[k + 1])))
+            for k in range(8):
+                bm.faces.new(way((tip, grid[0][k], grid[0][k + 1])))
+            sides.append(grid[-1])
+        for k in range(8):  # the hem closes the cloth
+            bm.faces.new((sides[0][k], sides[1][k], sides[1][k + 1], sides[0][k + 1]))
+    cloth = solid(panel)
+    def rib(bm):
+        pts = [Vector((reach * i / 9 * 1.01, 0, drop(reach * i / 9, half) + 0.015)) for i in range(10)]
+        for p, q in zip(pts, pts[1:]):
+            bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.026, radius2=0.026, depth=(q - p).length, matrix=Matrix.Translation((p + q) / 2) @ Vector((0, 0, 1)).rotation_difference(q - p).to_matrix().to_4x4())
+        bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.055, matrix=Matrix.Translation(pts[-1]))
+    ribs = solid(rib)
+    for i in range(panels):
+        late = {"axis": "y", "move": "turn", "from_": 58, "at_": 0.68 + 0.004 * (i % 2), "over": 0.26, "grow": 1}
+        add(cloth.copy(), "canopy", ("cloth", "stone")[i % 2], (0, 0, apex), (0, 0, i * 360 / panels), smooth=True, **late)
+        add(ribs.copy(), "rib", "brass", (0, 0, apex), (0, 0, (i + 0.5) * 360 / panels), smooth=True, **late)
+    add(lathe([(0.16, 0), (0.1, 0.08), (0.05, 0.12), (0.045, 0.3), (0.09, 0.36), (0.05, 0.44), (0.004, 0.62)], 18), "finial", "brass", (0, 0, apex - 0.02), smooth=True, **{"move": "rise", "from_": 4.4, "at_": 0.44, "over": 0.2})
+    ring = {"spin": 0.16, "move": "rise", "from_": -3.5, "at_": 0.74, "over": 0.2}
+    level = TOP + 3.15
+    add(cad("ring_a"), "ring", "brass", (0, 0, level), smooth=True, **ring)
+    for i in range(12):
+        a = 2 * pi * i / 12
+        at = Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((1.56, 0, 0))
+        add(solid(lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=5, radius1=0.008, radius2=0.008, depth=0.34, matrix=at @ Matrix.Translation((0, 0, -0.2)))), "string", "brass", (0, 0, level), **ring)
+        if i % 2:
+            add(solid(lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=8, radius1=0.06, radius2=0.075, depth=0.16, matrix=at @ Matrix.Translation((0, 0, -0.42)))), "lantern", "glow", (0, 0, level), **ring)
+        else:  # a sheet of records, with its seal
+            add(solid(lambda bm: bmesh.ops.create_cube(bm, size=1, matrix=at @ Matrix.Translation((0, 0, -0.54)) @ Matrix.Diagonal((0.02, 0.27, 0.36, 1)))), "sheet", "stone", (0, 0, level), **ring)
+            add(solid(lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=10, radius1=0.05, radius2=0.05, depth=0.05, matrix=at @ Matrix.Translation((0, 0.06, -0.65)) @ Matrix.Rotation(pi / 2, 4, "Y"))), "seal", "wax", (0, 0, level), **ring)
+    for i in range(5):  # struts from the mast to the ring
+        a = 2 * pi * i / 5
+        add(solid(lambda bm: bmesh.ops.create_cone(bm, cap_ends=True, segments=6, radius1=0.014, radius2=0.014, depth=1.5, matrix=Matrix.Rotation(a, 4, "Z") @ Matrix.Translation((0.78, 0, 0)) @ Matrix.Rotation(pi / 2, 4, "Y"))), "strut", "brass", (0, 0, level), **ring)
 
 
 def sky():

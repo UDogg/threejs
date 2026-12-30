@@ -30,4 +30,5 @@ Everything in space/ comes from the Space Kit (2.0) by Kenney (https://kenney.nl
 ---
 
 Everything in opening/ was made for this site by the scripts in art/ (CadQuery and Blender).
+The music in ../media/opening-score.mp3 was written for this site (art/score.py) and played with the MuseScore General sound font by S. Christian Collins, based on FluidR3 by Frank Wen (MIT licence).
 The coastlines in opening/chart.glb come from Natural Earth (https://www.naturalearthdata.com/), public domain, by way of the npm package world-atlas.
