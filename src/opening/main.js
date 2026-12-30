@@ -172,7 +172,7 @@ function furnish(models) {
   gears.scene.traverse((o) => { if (o.isMesh) { sharp(o); const z = /gear(\d+)/.exec(o.name) ?? /gear(\d+)/.exec(o.parent.name); if (z) wheels[z[1]] = o; } });
   for (const city of CITIES) {
     models[city.name].scene.traverse(sharp);
-    city.town = createCity(models[city.name]);
+    city.town = createCity(models[city.name], { quavers: (city.bars ?? 6) * 6 });
     city.train = createTrain(wheels, 76, city.gears.map(([from, z, at]) => ({ from, z, at })));
     city.root = new THREE.Group();
     city.root.add(city.town.group, city.train.group);
