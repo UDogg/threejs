@@ -26,4 +26,4 @@ dist-ssr
 .env
 
 # vscode
-.vscode
+.vscode__pycache__/
