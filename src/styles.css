@@ -163,8 +163,8 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 @keyframes blink { 50% { opacity: 0; } }
 .hero-cue { display: flex; align-items: center; gap: 22px; font-weight: 600; }
 .hero-cue .button { pointer-events: auto; }
-.button.quiet { background: rgb(13 10 28 / 0.86); color: var(--chalk); box-shadow: inset 0 0 0 1.5px rgb(200 185 255 / 0.5); }
-.button.quiet:hover { background: var(--chalk); color: var(--ink); }
+.film { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; border: 0; padding: 0; background: #0a0608; }
+.film iframe { display: block; width: 100%; height: 100%; border: 0; }
 
 /* Step inside: doors to the full-screen scenes */
 .worlds { background: #1a0e12; padding: 16vh var(--gutter); }

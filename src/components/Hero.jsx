@@ -30,7 +30,7 @@ function Now() {
   return <p className="hero-now">{job && <span>Now at {job.company_name.split(/\s+/)[0]}</span>}{time && <time>{time} in India</time>}</p>;
 }
 
-export default function Hero({ started, onUseComputer }) {
+export default function Hero({ started, onUseComputer, onWatch }) {
   const root = useRef();
   const [role, setRole] = useState(0);
   const longest = Math.max(...words.map((w) => w.length));
@@ -130,7 +130,11 @@ export default function Hero({ started, onUseComputer }) {
         </div>
         <div className="hero-cue">
           <button type="button" className="button" onClick={onUseComputer}>Use the computer</button>
-          <a className="button quiet" href="/opening/">Watch the opening</a>
+          <a className="button" href="/opening/" onClick={(e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey) return; // still opens in a tab of its own
+            e.preventDefault();
+            onWatch();
+          }}>Watch the opening</a>
           <span aria-hidden="true">Scroll</span>
         </div>
       </div>

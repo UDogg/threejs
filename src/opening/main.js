@@ -18,6 +18,17 @@ const sentence = (text = "") => text.split(/(?<=[.!?])\s/)[0];
 const project = (name) => content.projects.find((p) => p.name === name);
 const job = content.experiences[0], study = content.education[0];
 
+// Played over the portfolio, leaving means closing. On its own, links are links.
+if (window.parent !== window) {
+  const close = () => window.parent.postMessage("film:close", window.location.origin);
+  for (const a of document.querySelectorAll("a")) {
+    if (a.getAttribute("href") === "/") a.addEventListener("click", (e) => { e.preventDefault(); close(); });
+    else a.target = "_top";
+  }
+  document.querySelector(".home").textContent = "Back to the portfolio";
+  addEventListener("keydown", (e) => e.key === "Escape" && close());
+}
+
 /* ---------------------------------------------------------------- the plot */
 const END = 62;
 const CITIES = [
