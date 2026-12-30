@@ -1,15 +1,38 @@
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
-import { contact, hero, typing } from "../constants";
+import { contact, experiences, hero, typing } from "../constants";
 import { DESKTOP, gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import { rig } from "../lib/rig";
+import { tiltCards } from "../lib/tilt";
+import Glyph from "./Glyph";
 import Grab from "./Grab";
 
 const COLORS = ["#ffd700", "#00bfff", "#5fe07a", "#ff6a3d", "#2dd4bf"];
+const HALF = "01<>/{}[]=+*#";
+// A drawing for each typed role, picked by its words.
+const glyphFor = (text) =>
+  [[/back/i, "server"], [/full|web|front/i, "stack"], [/system|low|kernel/i, "chip"], [/language|ai\b|speech/i, "speech"], [/graduate|state|student/i, "cap"]]
+    .find(([words]) => words.test(text))?.[1] ?? "chip";
 const words = contact.fullName.split(/\s+/);
+
+// What I am doing, and what time it is where I am.
+function Now() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    if (!/India/.test(contact.location ?? "")) return;
+    const tell = () => setTime(new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }).format(new Date()));
+    tell();
+    const clock = setInterval(tell, 10000);
+    return () => clearInterval(clock);
+  }, []);
+  const job = experiences.find(({ date }) => /present/i.test(date));
+  if (!job && !time) return null;
+  return <p className="hero-now">{job && <span>Now at {job.company_name.split(/\s+/)[0]}</span>}{time && <time>{time} in India</time>}</p>;
+}
 
 export default function Hero({ started, onUseComputer }) {
   const root = useRef();
+  const [role, setRole] = useState(0);
   const longest = Math.max(...words.map((w) => w.length));
 
   useGSAP(() => {
@@ -31,15 +54,21 @@ export default function Hero({ started, onUseComputer }) {
         .from(".hero-role, .hero-cue", { autoAlpha: 0, y: 20 }, 1);
 
       // The typing line: written out, held, deleted, next.
-      const role = root.current.querySelector(".hero-role b");
+      tiltCards(".hero-card", 7);
+      const line = root.current.querySelector(".hero-role b");
+      const head = root.current.querySelector(".hero-role i");
       const typed = { n: 0 };
       const roles = gsap.timeline({ repeat: -1, delay: 1.6 });
       typing.forEach((text, i) => {
         const show = () => {
-          role.textContent = text.slice(0, Math.round(typed.n));
-          role.style.color = COLORS[i % COLORS.length];
+          const n = Math.round(typed.n);
+          line.textContent = text.slice(0, n);
+          // The next letters flicker before they settle.
+          head.textContent = n && n < text.length ? Array.from({ length: Math.min(2, text.length - n) }, () => HALF[Math.floor(Math.random() * HALF.length)]).join("") : "";
+          root.current.style.setProperty("--role", COLORS[i % COLORS.length]);
         };
         roles
+          .call(() => setRole(i))
           .fromTo(typed, { n: 0 }, { n: text.length, duration: text.length * 0.075, ease: "none", onUpdate: show, immediateRender: false })
           .to(typed, { n: 0, duration: text.length * 0.035, ease: "none", onUpdate: show }, "+=1.5");
       });
@@ -91,9 +120,13 @@ export default function Hero({ started, onUseComputer }) {
         ))}
       </h1>
       <div className="hero-foot">
-        <div className="card">
+        <div className="card hero-card">
           <p className="hero-tagline">{hero.tagline}</p>
-          <p className="hero-role" aria-hidden="true">I am a <b>{typing[0]}</b></p>
+          <div className="hero-role" aria-hidden="true">
+            <Glyph key={role} name={glyphFor(typing[role])} />
+            <p><small>I am a</small><span><b>{typing[0]}</b><i /></span></p>
+          </div>
+          <Now />
         </div>
         <div className="hero-cue">
           <button type="button" className="button" onClick={onUseComputer}>Use the computer</button>

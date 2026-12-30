@@ -7,6 +7,8 @@ import Cursor from "./components/Cursor";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
+import { JokeFound } from "./components/Jokes";
+import Lab from "./components/Lab";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import PdfViewer from "./components/PdfViewer";
@@ -67,6 +69,26 @@ export default function App() {
     return () => clearTimeout(giveUp);
   }, []);
 
+  // Where the pointer is over a card, for the light on its rim.
+  useEffect(() => {
+    const move = (e) => {
+      const card = e.target.closest?.(".card, .quote, .rim");
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+      card.style.setProperty("--my", `${e.clientY - box.top}px`);
+    };
+    // A word for whoever wanders off to another tab.
+    const { title } = document;
+    const leave = () => (document.title = document.hidden ? "The servers miss you" : title);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("visibilitychange", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", leave);
+    };
+  }, []);
+
   // The smoother has to exist before the sections create their triggers, so
   // they are only rendered once this has run.
   const [smooth, setSmooth] = useState(false);
@@ -112,6 +134,7 @@ export default function App() {
     <>
       <Preloader ready={mounted && machine} onDone={start} />
       <Cursor />
+      <JokeFound />
       <Nav ready={mounted} onOpenDocument={setDoc} />
       <div className="machine" aria-hidden="true">
         {mounted && (
@@ -129,6 +152,7 @@ export default function App() {
               <Projects />
               <Experience />
               <Skills />
+              <Lab started={started} />
               <Research />
               <Places />
               <Testimonials />

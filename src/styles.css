@@ -61,6 +61,21 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .button:hover { background: var(--chalk); }
 .button:disabled { opacity: 0.6; }
 
+/* Line drawings: each stroke is drawn from 0 to 1. */
+.glyph { flex: none; width: 1.5em; height: 1.5em; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.glyph path { stroke-dasharray: var(--length, 1) 1; transition: stroke-dasharray 0.7s ease-out calc(var(--i) * 0.12s); }
+
+/* A light that runs round the rim, and one that follows the pointer along it. */
+@property --turn { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes turn { to { --turn: 360deg; } }
+.card::before, .quote::before, .rim::before, .hero-card::after, .rim::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; padding: 2px; border-radius: inherit; pointer-events: none;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.card::before, .quote::before, .rim::before { background: radial-gradient(240px at var(--mx, 0) var(--my, 0), #ffd23f, var(--hot) 25%, #8a5cff 60%, transparent); opacity: 0; transition: opacity 0.4s; }
+.card:hover::before, .quote:hover::before, .rim:hover::before { opacity: 1; }
+.hero-card::after, .rim::after { background: conic-gradient(from var(--turn), transparent 0 52%, var(--violet) 66%, var(--hot) 82%, #ffd23f 92%, transparent); }
+
 /* Fixed layers */
 .machine { position: fixed; inset: 0; height: 100lvh; z-index: 0; pointer-events: none; }
 .cursor {
@@ -76,6 +91,12 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .trail i:nth-child(odd) { background: var(--hot); }
 .preloader { position: fixed; inset: 0; z-index: 80; display: flex; }
 .preloader-col { flex: 1; background: var(--hot); margin-right: -1px; transform-origin: top; }
+.preloader-text { position: absolute; left: var(--gutter); top: clamp(28px, 7vh, 80px); right: var(--gutter); color: var(--ink); font-size: clamp(2.2rem, 6.2vw, 6.2rem); line-height: 1; font-weight: 900; font-stretch: 125%; letter-spacing: -0.045em; }
+.preloader-now { margin-top: 0.7em; font-size: 0.36em; font-stretch: 112%; font-weight: 700; letter-spacing: -0.02em; }
+.preloader ul { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 22px; font-size: clamp(0.95rem, 1.2vw, 1.2rem); font-stretch: 100%; font-weight: 700; letter-spacing: 0; }
+.preloader li { display: flex; align-items: center; gap: 10px; }
+.preloader .glyph { width: 40px; height: 40px; --length: 0.28; }
+.preloader .is-in .glyph { --length: 1; }
 .preloader-count {
   position: absolute; right: var(--gutter); bottom: 0; overflow: hidden;
   color: var(--ink); font-size: clamp(8rem, 34vw, 34rem); line-height: 0.86;
@@ -128,14 +149,25 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .hero h1, .hero-foot { position: relative; pointer-events: none; }
 .hero-char { pointer-events: auto; }
 .hero-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
-.hero-tagline { max-width: 24ch; font-size: 1.15em; line-height: 1.35; font-weight: 550; }
-.hero-role { color: var(--quiet); margin-top: 0.6em; }
-.hero-role b::after { content: ""; display: inline-block; width: 0.09em; height: 1em; margin-left: 0.08em; vertical-align: -0.14em; background: currentColor; animation: blink 1s steps(1) infinite; }
+.hero-tagline { max-width: 24ch; font-size: 1.2em; line-height: 1.3; font-weight: 600; }
+.hero-role { display: flex; align-items: center; gap: 16px; margin-top: 18px; color: var(--role, var(--hot)); }
+.hero-role .glyph { width: 60px; height: 60px; padding: 11px; border-radius: 17px; background: var(--ink); stroke-width: 3.2; animation: arrive 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.hero-role .glyph path { animation: draw 0.9s ease-out calc(var(--i) * 0.16s) backwards; }
+@keyframes draw { from { stroke-dasharray: 0 1; } }
+@keyframes arrive { from { transform: scale(0.6) rotate(-20deg); } }
+.hero-role small { display: block; color: var(--quiet); font-size: 0.85rem; font-weight: 600; line-height: 1.3; }
+.hero-role span { display: block; min-height: 2.1em; font-size: clamp(1.25rem, 1.75vw, 1.75rem); line-height: 1.05; font-weight: 850; font-stretch: 116%; letter-spacing: -0.03em; }
+.hero-role i { color: var(--quiet); font-style: normal; }
+.hero-role span::after { content: ""; display: inline-block; width: 0.5em; height: 0.9em; margin-left: 0.1em; vertical-align: -0.1em; background: currentColor; animation: blink 1s steps(1) infinite; }
+.hero-now { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; padding-top: 12px; border-top: 1px solid rgb(203 189 255 / 0.25); color: var(--lilac); font-size: 0.85rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 @keyframes blink { 50% { opacity: 0; } }
 .hero-cue { display: flex; align-items: center; gap: 22px; font-weight: 600; }
 .hero-cue .button { pointer-events: auto; }
 
-.hero-foot .card { padding: 18px 24px; border-radius: 22px; margin-left: -4px; }
+.hero-card {
+  width: min(100%, 372px); padding: 22px 24px; border-radius: 26px; margin-left: -4px; pointer-events: auto;
+  background: radial-gradient(130% 110% at 0 0, #35206f, transparent 60%), radial-gradient(90% 90% at 100% 100%, #4a1d2c, transparent 65%), var(--night);
+}
 
 /* About */
 .about { padding: 24vh var(--gutter) 16vh; overflow: clip; }
@@ -147,10 +179,17 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .school + .school { margin-top: 3rem; }
 .school h3 { font-size: clamp(1.6rem, 3vw, 2.8rem); margin-bottom: 0.4em; }
 
-/* The hidden joke: read the card from very close, or type "meme" into the computer. */
+/* The hidden joke: the pointer is a torch. The computer shows it too, for "meme". */
 .about-text { overflow: hidden; }
 .about-text > :not(.about-meme) { position: relative; }
-.about-meme { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0.06; pointer-events: none; }
+.about-meme {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; opacity: 0.6;
+  mask: radial-gradient(circle 280px at var(--mx, 50%) var(--my, 50%), rgb(0 0 0 / var(--torch, 0.15)) 45%, rgb(0 0 0 / 0.15));
+  transition: --torch 0.5s;
+}
+@property --torch { syntax: "<number>"; inherits: true; initial-value: 0.15; }
+.about-text:hover .about-meme { --torch: 1; }
+.about-text p { text-shadow: 0 0 10px var(--night), 0 0 4px var(--night); }
 
 /* Projects */
 .projects { background: var(--violet); }
@@ -232,6 +271,63 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .skill ul { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill li { padding: 7px 16px; border-radius: 99px; background: var(--ink); color: var(--chalk); font-weight: 600; font-size: 0.95rem; }
 
+/* Test bench */
+.lab { position: relative; background: var(--ink); padding: 16vh var(--gutter); overflow: clip; }
+.lab::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(138 92 255 / 0.2) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, rgb(138 92 255 / 0.2) 1px, transparent 1px) 0 0 / 64px 64px; mask: radial-gradient(70% 60% at 50% 20%, #000, transparent); }
+.lab > * { position: relative; }
+.lab-intro { max-width: 58ch; margin: 1.4em 0 2em; font-size: 1.15em; font-weight: 550; }
+.lab button:not(.button) { transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+.lab-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
+.lab-tabs button { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 20px; border: 1px solid #3a2f68; background: var(--night); text-align: left; }
+.lab-tabs .glyph { width: 40px; height: 40px; color: var(--hot); }
+.lab-tabs b { display: block; font-size: 1.15em; font-weight: 800; font-stretch: 112%; line-height: 1.2; }
+.lab-tabs small { display: block; margin-top: 4px; text-wrap: balance; color: var(--quiet); font-size: 0.86rem; line-height: 1.35; }
+.lab-tabs button:hover { border-color: var(--lilac); }
+.lab-tabs button:hover .glyph path { animation: draw 0.8s ease-out calc(var(--i) * 0.12s) backwards; }
+.lab-tabs [aria-pressed="true"] { background: var(--violet); border-color: var(--violet); }
+.lab-tabs [aria-pressed="true"] :is(small, .glyph) { color: var(--chalk); }
+.lab-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: 12px; align-items: stretch; }
+.lab-stage { position: relative; min-height: 600px; border-radius: 28px; background: radial-gradient(90% 90% at 50% 0, #251850, #120d26); overflow: hidden; }
+.lab-stage canvas { position: absolute; inset: 0 0 72px; width: 100%; height: calc(100% - 72px); cursor: grab; user-select: none; -webkit-user-select: none; }
+.lab-stage canvas:active { cursor: grabbing; }
+.lab-stage canvas:is([data-tool="beam"], [data-tool="cut"]) { cursor: crosshair; }
+.lab-tools { position: absolute; inset: auto 16px 16px; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px; }
+.lab :is(.lab-tools, .lab-gravity, .lab-actions, .lab-services) button { padding: 9px 16px; border-radius: 99px; border: 1px solid #4a3f7d; background: var(--night); font-size: 0.92rem; font-weight: 650; line-height: 1.2; }
+.lab :is(.lab-tools, .lab-gravity, .lab-actions, .lab-services) button:hover:enabled { background: var(--chalk); border-color: var(--chalk); color: var(--ink); }
+.lab :is(.lab-tools, .lab-gravity) button[aria-pressed="true"] { background: var(--lilac); border-color: var(--lilac); color: var(--ink); }
+.lab button:disabled { opacity: 0.45; cursor: default; }
+.lab-panel { display: flex; flex-direction: column; gap: 16px; padding: 26px; font-size: 0.98rem; line-height: 1.45; }
+.lab-panel h3 { font-size: 1.55rem; margin-bottom: 0.35em; }
+.lab-panel [aria-live] { min-height: 7.6em; }
+.lab-panel .button { align-self: flex-start; }
+.lab-panel label { display: grid; gap: 8px; font-weight: 650; }
+.lab-panel input { width: 100%; accent-color: var(--hot); }
+.lab-panel textarea { width: 100%; padding: 12px 14px; border: 1px solid #6a5ba6; border-radius: 14px; background: var(--ink); font: 0.86rem/1.5 ui-monospace, Menlo, Consolas, monospace; resize: vertical; }
+.lab-meter { height: 10px; border-radius: 5px; background: var(--ink); overflow: hidden; }
+.lab-meter i { display: block; height: 100%; background: linear-gradient(90deg, #8a5cff, var(--hot)); transform-origin: left; }
+.lab-key { display: flex; gap: 20px; font-size: 0.88rem; }
+.lab-key span::before { content: ""; display: inline-block; width: 22px; height: 6px; margin-right: 8px; border-radius: 3px; vertical-align: 0.15em; background: var(--hot); }
+.lab-key .is-squeezed::before { background: #00bfff; }
+.lab-gravity { border: 0; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.lab-gravity legend { font-weight: 650; margin-bottom: 8px; padding: 0; }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.lab-services { display: flex; flex-wrap: wrap; gap: 6px; max-height: 210px; overflow-y: auto; }
+.lab-services button { padding: 6px 12px !important; }
+.lab-services small { color: var(--quiet); }
+.lab-services button:hover small { color: inherit; }
+.lab-services [aria-pressed="true"] { border-color: var(--hot) !important; color: var(--hot); text-decoration: line-through; }
+.lab-note { min-height: 1.5em; margin: -6px 0; color: var(--lilac); font-size: 0.9rem; font-weight: 600; }
+
+/* Hidden jokes */
+.joke-found { position: fixed; left: 50%; bottom: 26px; z-index: 85; width: max-content; max-width: calc(100vw - 32px); padding: 14px 24px; border-radius: 20px; background: #ffd23f; color: var(--ink); font-weight: 700; line-height: 1.3; transform: translate(-50%, 160%); visibility: hidden; transition: transform 0.5s cubic-bezier(0.2, 1.3, 0.4, 1), visibility 0.5s; pointer-events: none; }
+.joke-found.is-shown { transform: translate(-50%, 0); visibility: visible; }
+.jokes { max-width: 60ch; font-weight: 600; }
+.jokes summary { cursor: pointer; padding: 10px 22px; border-radius: 99px; border: 1px solid #4a3f7d; width: max-content; margin-inline: auto; }
+.jokes summary:hover { background: var(--chalk); color: var(--ink); }
+.jokes ul { margin-top: 18px; color: var(--quiet); font-weight: 500; }
+.jokes li { padding: 5px 0; }
+.jokes .is-found { color: #ffd23f; text-decoration: line-through; }
+
 /* Research */
 .research { padding: 20vh var(--gutter) 14vh; }
 .paper { width: min(60%, 960px); margin-top: 7vh; overflow: hidden; }
@@ -261,7 +357,7 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
 .testimonials .heading { margin-inline: var(--gutter); }
 .quotes-row { display: flex; gap: 24px; width: max-content; padding: 40px var(--gutter); }
 .quotes { margin: 3vh 0 9vh; overflow-x: auto; scrollbar-width: none; }
-.quote { flex: none; width: min(78vw, 560px); padding: 36px; border-radius: 28px; background: var(--ink); color: var(--chalk); display: flex; flex-direction: column; justify-content: space-between; gap: 36px; user-select: none; }
+.quote { position: relative; flex: none; width: min(78vw, 560px); padding: 36px; border-radius: 28px; background: var(--ink); color: var(--chalk); display: flex; flex-direction: column; justify-content: space-between; gap: 36px; user-select: none; }
 .quote blockquote { font-size: 1.25em; line-height: 1.35; font-weight: 550; }
 .quote figcaption { display: flex; align-items: center; gap: 14px; font-size: 0.9rem; line-height: 1.35; }
 .quote figcaption strong { display: block; }
@@ -343,6 +439,7 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
   .preview { display: block; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .hero-card::after, .rim::after { animation: turn 7s linear infinite; }
   .hero { visibility: hidden; }
 }
 
@@ -368,6 +465,20 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
   .globe { height: 96vw; max-height: 60vh; }
   .hero-cue > span { display: none; }
   .hero-foot { flex-wrap: wrap; }
+  .hero-card { padding: 16px 18px; border-radius: 22px; }
+  .hero-tagline { font-size: 1.02em; }
+  .hero-role { margin-top: 10px; gap: 12px; }
+  .hero-role .glyph { width: 48px; height: 48px; padding: 9px; border-radius: 14px; }
+  .hero-role span { min-height: 1.05em; white-space: nowrap; font-size: min(1.25rem, 4.6vw); }
+  .hero-now { display: none; }
+  .lab-tabs { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .lab-tabs button { padding: 12px 14px; gap: 10px; align-items: center; }
+  .lab-tabs .glyph { width: 30px; height: 30px; }
+  .lab-tabs b { font-size: 1rem; }
+  .lab-tabs small { display: none; }
+  .lab-body { grid-template-columns: minmax(0, 1fr); }
+  .lab-stage { min-height: 390px; border-radius: 22px; }
+  .lab-stage canvas { inset: 0 0 118px; height: calc(100% - 118px); }
   .job { padding-left: 0; padding-top: 76px; }
   .job-logo { width: 52px; height: 52px; }
   .wire { display: none; }
@@ -380,8 +491,10 @@ h3 { font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -0.
   .hero { min-height: 100svh; padding: 62px var(--gutter) 16px; }
   .hero h1 { font-size: min(calc((100vw - var(--gutter) * 2) / var(--letters) * 1.32), 22vh); }
   .hero-tagline { max-width: 34ch; font-size: 0.95rem; }
-  .hero-foot .card { padding: 12px 18px; }
-  .hero-role { margin-top: 0.2em; font-size: 0.9rem; }
+  .hero-card { padding: 12px 18px; }
+  .hero-now, .hero-role .glyph { display: none; }
+  .hero-role { margin-top: 0.2em; }
+  .hero-role span { min-height: 1.05em; white-space: nowrap; font-size: 1.1rem; }
 }
 
 /* Without motion the reel is an ordinary grid. */

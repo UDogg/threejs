@@ -1,7 +1,8 @@
 import React, { useRef, useState } from "react";
 
 import { contact } from "../constants";
-import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
+import { eggs } from "../lib/eggs";
+import { gsap, MOTION, ScrollTrigger, SplitText, useGSAP } from "../lib/gsap";
 import ContactForm from "./ContactForm";
 import Grab from "./Grab";
 import Heading from "./Heading";
@@ -16,6 +17,8 @@ export default function Contact() {
       setTimeout(() => setCopied(false), 2000);
     }, () => {});
   useGSAP(() => {
+    // By then the astronauts beside the planet have had their say.
+    ScrollTrigger.create({ trigger: root.current, start: "top 10%", once: true, onEnter: () => document.querySelector(".machine canvas") && gsap.delayedCall(4, () => eggs.find("orbit")) });
     gsap.matchMedia().add(MOTION, () => {
       const split = SplitText.create(".email", { type: "chars" });
       gsap.from(split.chars, {

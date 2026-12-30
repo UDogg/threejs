@@ -75,4 +75,7 @@ This is the GitHub link to the project: https://github.com/UDogg/threejs .
 - The ring beside *Work* is a small Raft simulation (`src/lib/raft.js`). Click a server to break or fix it.
 - *Places* (`Places.jsx`, `Globe.jsx`) is a globe with its own scene and state. Its pins are edited in the portal.
 - DistKV, SiegeSeal and MemAnalyzer have pages of their own at `/projects/<name>/`, written by hand in `projects/` with scripts and styles in `src/story/`. `src/lib/stories.js` links them from the site.
+- The *Test bench* runs on `src/lib/physics.js`, a small XPBD engine in real units; its forces agree with hand-calculated statics for a truss to about 1%. The four scenes are in `src/lib/scenes.js`, and `src/lib/services.js` reads arrows, Mermaid and docker-compose files. "Copy link" puts a design in `?bench=`.
+- The hidden jokes and their hints are in `src/lib/eggs.js`.
+- The loading page names what is really still downloading (`src/components/Preloader.jsx`).
 - The 3D models are compressed copies; their licences are in `public/models/LICENSES.txt`.

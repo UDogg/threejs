@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 
 import { about, contact, experiences, funFacts, projects, skills } from "../constants";
+import { eggs } from "../lib/eggs";
 import { stories } from "../lib/stories";
 import Meme from "./Meme";
 import { DOCUMENTS } from "./PdfViewer";
@@ -129,7 +130,7 @@ export default function Computer({ onClose, onOpenDocument }) {
       contact: () => <p><Link href={`mailto:${contact.email}`}>{contact.email}</Link>, <Link href={contact.github}>GitHub</Link>, <Link href={contact.linkedin}>LinkedIn</Link></p>,
       play: () => <Moles onDone={(score) => { print("", <p>You hit {score}. {score > 24 ? "The moles have asked for a truce." : "Type play to go again."}</p>); input.current?.focus(); }} />,
       fact: () => <p>{funFacts[Math.floor(Math.random() * funFacts.length)].text}</p>,
-      meme: () => <><Meme className="meme" role="img" aria-label="A developer calmly drinks coffee while a server burns. The caption reads: all tests passed, there were no tests." /><p>You found it. It has been behind the About text all along.</p></>,
+      meme: () => eggs.find("command") || <><Meme className="meme" role="img" aria-label="A developer calmly drinks coffee while a server burns. The caption reads: all tests passed, there were no tests." /><p>You found it. There is a copy behind the About text, too.</p></>,
       clear: () => setLines([]),
       exit: onClose,
       sudo: () => <p>Nice try. This will be reported to nobody.</p>,

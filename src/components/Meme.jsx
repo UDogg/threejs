@@ -5,7 +5,7 @@ import { reducedMotion } from "../lib/gsap";
 // The hidden joke. Drawn in blocks of 6 pixels on a 160 by 90 grid.
 const FLAMES = ["#ffd23f", "#ff9a3d", "#ff6a3d", "#e8431b"];
 
-function paint(ctx, frame) {
+export function paint(ctx, frame) {
   const box = (color, x, y, w = 1, h = 1) => {
     ctx.fillStyle = color;
     ctx.fillRect(x * 6, y * 6, w * 6, h * 6);

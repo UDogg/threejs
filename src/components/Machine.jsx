@@ -5,10 +5,12 @@ import { Environment, Lightformer, PerformanceMonitor, useGLTF } from "@react-th
 import { Bloom, ChromaticAberration, EffectComposer, ToneMapping, Vignette } from "@react-three/postprocessing";
 import { ToneMappingMode } from "postprocessing";
 
+import { eggs } from "../lib/eggs";
 import { gsap, reducedMotion, ScrollTrigger } from "../lib/gsap";
 import { cluster } from "../lib/raft";
 import { rig, VIEW_HEIGHT } from "../lib/rig";
 import Field from "./Field";
+import { HeroOrbit, PlanetOrbit } from "./Orbit";
 
 const GAP = 9; // distance between the parts of the machine
 const VIOLET = "#6b3cf0";
@@ -287,6 +289,7 @@ function Rig({ onReady }) {
     pc.current.position.y = narrow ? -0.55 : -1.3;
     const yaw = -Math.PI / 2 + 0.3 + rig.stop * 2.4 + (1 - rig.enter) * 3 + rig.pc.yaw;
     pc.current.rotation.set(rig.pc.pitch * level, THREE.MathUtils.lerp(yaw, facing(yaw), Math.min(1, rig.zoom * 1.6)), 0);
+    if (rig.enter === 1 && rig.stop < 0.3 && Math.cos(yaw - facing(yaw)) < -0.75) eggs.find("note");
     camera.position.set(0, 0, 13);
     const screen = rig.zoom && pc.current.getObjectByName("MY_SCREEN_MY_SCREEN_0");
     if (screen) {
@@ -308,6 +311,10 @@ function Rig({ onReady }) {
       <group position={[0, -GAP * 2, 0.8]}><Raft /></group>
       <group position-y={-GAP * 3}><Storage /></group>
       <group ref={planet} position-y={-GAP * 4}><Model url="/models/planet.glb" width={5.2} /></group>
+      <Suspense fallback={null}>
+        <group position-y={-0.6}><HeroOrbit /></group>
+        <group position-y={-GAP * 4}><PlanetOrbit radius={2.1} narrow={aspect < 0.8} /></group>
+      </Suspense>
     </group>
   );
 }

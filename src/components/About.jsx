@@ -1,6 +1,7 @@
 import React, { useRef } from "react";
 
 import { about, education, services } from "../constants";
+import { eggs } from "../lib/eggs";
 import { gsap, MOTION, SplitText, useGSAP } from "../lib/gsap";
 import { DOCUMENTS } from "./PdfViewer";
 import Magnetic from "./Magnetic";
@@ -8,6 +9,10 @@ import Meme from "./Meme";
 
 export default function About({ onOpenDocument }) {
   const root = useRef();
+  const timer = useRef();
+  // The pointer works as a torch (see .about-meme); a moment of looking counts.
+  const light = () => (timer.current ??= setTimeout(() => eggs.find("torch"), 1500));
+  const dark = () => (clearTimeout(timer.current), (timer.current = undefined));
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {
       const split = SplitText.create(".about-text p", { type: "words" });
@@ -31,7 +36,7 @@ export default function About({ onOpenDocument }) {
   return (
     <section ref={root} id="about" className="about" data-stop="1" data-x="0.72" aria-label="About">
       <h2 className="sr-only">About</h2>
-      <div className="card about-text">
+      <div className="card about-text" onPointerEnter={light} onPointerLeave={dark}>
         <Meme className="about-meme" aria-hidden="true" />
         {about.text.split(/\n+/).map((paragraph, i) => <p key={i}>{paragraph}</p>)}
         <Magnetic as="button" onClick={() => onOpenDocument(DOCUMENTS.resume)}>Read my resume</Magnetic>
