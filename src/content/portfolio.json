@@ -455,6 +455,19 @@
       "video": "/media/forgekey.mp4"
     },
     {
+      "name": "This portfolio",
+      "description": "The site you are in. The computer, the globe and the ring of servers are live 3D, the bench runs its own physics engine, and a private portal edits the text without touching the code. It also hides five jokes.",
+      "tags": [
+        "React",
+        "Three.js",
+        "GSAP",
+        "WebGL"
+      ],
+      "source_code_link": "https://github.com/UDogg/threejs",
+      "image": "/media/portfolio.jpg",
+      "video": "/media/portfolio.mp4"
+    },
+    {
       "name": "ThreadFS",
       "description": "A user-level threading library and scheduler. Its C++ coroutine runtime uses work stealing, an MLFQ scheduler and epoll/kqueue async I/O to reach 3-5x the throughput of pthreads.",
       "tags": [

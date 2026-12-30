@@ -52,6 +52,7 @@ export default defineConfig({
       input: {
         main: 'index.html', admin: 'admin/index.html',
         distkv: 'projects/distkv/index.html', siegeseal: 'projects/siegeseal/index.html', memanalyzer: 'projects/memanalyzer/index.html',
+        threebody: 'three-body/index.html', opening: 'opening/index.html',
       },
     },
   },

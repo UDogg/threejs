@@ -7,6 +7,9 @@ import Cursor from "./components/Cursor";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
+import { JokeFound } from "./components/Jokes";
+import Lab from "./components/Lab";
+import Film from "./components/Film";
 import Hero from "./components/Hero";
 import Nav from "./components/Nav";
 import PdfViewer from "./components/PdfViewer";
@@ -16,6 +19,7 @@ import Projects from "./components/Projects";
 import Research from "./components/Research";
 import Skills from "./components/Skills";
 import Testimonials from "./components/Testimonials";
+import Worlds from "./components/Worlds";
 import { gsap, MOTION, reducedMotion, ScrollSmoother, ScrollTrigger, useGSAP } from "./lib/gsap";
 import { rig } from "./lib/rig";
 import { lockScroll } from "./lib/scroll";
@@ -67,6 +71,26 @@ export default function App() {
     return () => clearTimeout(giveUp);
   }, []);
 
+  // Where the pointer is over a card, for the light on its rim.
+  useEffect(() => {
+    const move = (e) => {
+      const card = e.target.closest?.(".card, .quote, .rim");
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - box.left}px`);
+      card.style.setProperty("--my", `${e.clientY - box.top}px`);
+    };
+    // A word for whoever wanders off to another tab.
+    const { title } = document;
+    const leave = () => (document.title = document.hidden ? "The servers miss you" : title);
+    window.addEventListener("pointermove", move, { passive: true });
+    document.addEventListener("visibilitychange", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      document.removeEventListener("visibilitychange", leave);
+    };
+  }, []);
+
   // The smoother has to exist before the sections create their triggers, so
   // they are only rendered once this has run.
   const [smooth, setSmooth] = useState(false);
@@ -78,7 +102,7 @@ export default function App() {
   });
 
   // The camera flies into the hero computer, whose screen then takes over.
-  const [computer, setComputer] = useState(false);
+  const [inside, setInside] = useState(null); // "computer" or "film"
   const flight = useRef(null);
   const { contextSafe } = useGSAP();
   const fly = contextSafe((into, then) => {
@@ -87,16 +111,17 @@ export default function App() {
       .to(rig, { zoom: into ? 1 : 0, duration: into ? 1.5 : 1.1, ease: "machine" })
       .to("#smooth-content, .nav-bar", { opacity: into ? 0 : 1, duration: 0.4 }, into ? 0 : 0.6);
   });
-  const enter = () => {
-    if (flight.current?.isActive() || computer) return;
+  const enter = (what) => {
+    if (flight.current?.isActive() || inside) return;
     lockScroll(true);
-    fly(true, () => setComputer(true));
+    fly(true, () => setInside(what));
   };
   const leave = (then) => {
-    setComputer(false);
+    const button = inside === "film" ? ".hero-cue a" : ".hero-cue button";
+    setInside(null);
     fly(false, () => {
       lockScroll(false);
-      document.querySelector(".hero-cue button").focus({ preventScroll: true });
+      document.querySelector(button).focus({ preventScroll: true });
       then?.();
     });
   };
@@ -112,11 +137,12 @@ export default function App() {
     <>
       <Preloader ready={mounted && machine} onDone={start} />
       <Cursor />
+      <JokeFound />
       <Nav ready={mounted} onOpenDocument={setDoc} />
       <div className="machine" aria-hidden="true">
         {mounted && (
           <ErrorBoundary onError={machineReady}>
-            <Suspense fallback={null}><Machine onReady={machineReady} hidden={computer} /></Suspense>
+            <Suspense fallback={null}><Machine onReady={machineReady} hidden={!!inside} /></Suspense>
           </ErrorBoundary>
         )}
       </div>
@@ -124,11 +150,13 @@ export default function App() {
         <main id="smooth-content" ref={main}>
           {mounted && (
             <>
-              <Hero started={started} onUseComputer={enter} />
+              <Hero started={started} onUseComputer={() => enter("computer")} onWatch={() => enter("film")} />
               <About onOpenDocument={setDoc} />
               <Projects />
               <Experience />
               <Skills />
+              <Lab started={started} />
+              <Worlds />
               <Research />
               <Places />
               <Testimonials />
@@ -138,7 +166,8 @@ export default function App() {
           )}
         </main>
       </div>
-      {computer && <Computer onClose={() => leave()} onOpenDocument={(file) => leave(() => setDoc(file))} />}
+      {inside === "film" && <Film onClose={() => leave()} />}
+      {inside === "computer" && <Computer onClose={() => leave()} onOpenDocument={(file) => leave(() => setDoc(file))} />}
       {doc && <PdfViewer doc={doc} onClose={() => setDoc(null)} />}
     </>
   );

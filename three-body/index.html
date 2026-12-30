@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The three-body problem | Utkarsh Choudhary</title>
+    <meta name="description" content="Three suns, one law, no formula. Throw them, watch sixty twins drift apart, and zoom into the map of how it ends." />
+    <meta name="theme-color" content="#05030b" />
+    <link rel="canonical" href="https://threejs-black.vercel.app/three-body/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://threejs-black.vercel.app/three-body/" />
+    <meta property="og:title" content="The three-body problem" />
+    <meta property="og:description" content="Three suns, one law, no formula. Throw them, watch sixty twins drift apart, and zoom into the map of how it ends." />
+    <meta property="og:image" content="https://threejs-black.vercel.app/media/three-body.jpg" />
+    <link rel="icon" type="image/svg+xml" href="/src/assets/a.svg" />
+    <script type="module" src="/src/threebody/main.js"></script>
+  </head>
+  <body>
+    <header class="top"><a href="/">Utkarsh Choudhary</a><nav aria-label="Other pages"><a href="/opening/">Opening titles</a></nav></header>
+    <main>
+      <section class="stage" aria-labelledby="title">
+        <canvas id="space" aria-label="Three suns pulling on each other. Drag a sun to throw it, or drag the background to look around."></canvas>
+        <p id="nogl" class="nogl" hidden>Your browser can't draw 3D graphics here. The map further down still works.</p>
+        <div class="head">
+          <h1 id="title">Three bodies</h1>
+          <p id="about"></p>
+          <p id="news" class="news" role="status"></p>
+        </div>
+        <div class="panel">
+          <div id="orbits" class="row" role="group" aria-label="Starting positions"><button type="button" id="random">Random</button></div>
+          <div class="row main">
+            <button type="button" id="play" class="strong">Pause</button>
+            <button type="button" id="restart">Restart</button>
+            <button type="button" id="twins" aria-pressed="false">60 twins</button>
+            <button type="button" id="planet" aria-pressed="false">Add a planet</button>
+          </div>
+          <div class="reports">
+            <p>Time <b id="time">0.0</b></p>
+            <p title="Energy can't change, so any change is the simulation's own error.">Energy error <b id="drift">0</b></p>
+            <p id="twin-report" hidden>Twins started 1 × 10⁻⁶ away and are now <b id="gap">0</b> away. <span id="gap-note"></span></p>
+            <p id="planet-report" hidden><b id="weather"></b></p>
+          </div>
+          <details>
+            <summary>Masses, speed and view</summary>
+            <div class="row" role="group" aria-label="View">
+              <button type="button" data-view="free" aria-pressed="true">Orbit</button>
+              <button type="button" data-view="braid" aria-pressed="false">Braid in time</button>
+              <button type="button" data-view="sky" id="sky" aria-pressed="false" hidden>From the planet</button>
+              <button type="button" id="closer">Closer</button>
+              <button type="button" id="further">Further</button>
+            </div>
+            <div class="sliders">
+              <label>Orange mass <output id="m0-out"></output><input id="m0" type="range" min="0.1" max="6" step="0.1" style="--hue: #ff7a45" /></label>
+              <label>Violet mass <output id="m1-out"></output><input id="m1" type="range" min="0.1" max="6" step="0.1" style="--hue: #966eff" /></label>
+              <label>Yellow mass <output id="m2-out"></output><input id="m2" type="range" min="0.1" max="6" step="0.1" style="--hue: #ffd646" /></label>
+              <label>Speed <output id="speed-out">1.0×</output><input id="speed" type="range" min="-3" max="2.5" step="0.5" value="0" /></label>
+              <label>Push out of the plane <output id="tilt-out">0.00</output><input id="tilt" type="range" min="0" max="0.6" step="0.05" value="0" /></label>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="read">
+        <h2>Why it is still unsolved</h2>
+        <div class="text">
+          <p>Two bodies are easy. Newton had the answer in 1687: they trace an ellipse for ever, and one formula tells you where they will be in a million years. Add a third body and that formula stops existing.</p>
+          <p>In 1890 Henri Poincaré showed that the usual kind of solution, built from quantities that never change, can't be had. On the way he found what we now call chaos: the tiniest difference at the start grows until it is as big as the system. Press <b>60 twins</b> on the Pythagoras orbit to see it. They begin a millionth apart, and look like one for a while.</p>
+          <p>There is a catch that people love. In 1912 Karl Sundman did find an exact answer, as an infinite sum that nearly always works. It converges so slowly that in 1930 David Beloriszky put the number of terms needed for a useful forecast at about 10<sup>8,000,000</sup>. So the problem is solved on paper and hopeless in practice.</p>
+          <p>What is left is to go step by step, which is what this page does. Close passes get smaller steps, and the energy error shows how far the numbers have drifted from the truth.</p>
+        </div>
+      </section>
+
+      <section class="atlas">
+        <div class="atlas-text">
+          <h2>The map of how it ends</h2>
+          <p>Hold two equal suns still at the marks, let go of a third anywhere you like, and somebody is usually thrown out. The colour says who, and the brightness how soon. Black means they were all still together when I stopped counting.</p>
+          <p>The solid bands can be trusted. Where the colours turn to dust, no measurement would be good enough to tell you the winner. Even my computer's rounding decides it, so running a dusty point can end differently from its colour. Zoom in, and there is more dust.</p>
+        </div>
+        <div>
+          <canvas id="map" width="1440" height="900" tabindex="0" role="application" aria-label="Map of starting points for the third body. Arrow keys move the marker." aria-describedby="spot"></canvas>
+          <div class="row below">
+            <button type="button" id="launch" class="strong">Run this point</button>
+            <button type="button" id="deeper">Zoom in here</button>
+            <button type="button" id="whole">Whole map</button>
+            <p><span id="spot" role="status"></span> <span id="map-status"></span></p>
+          </div>
+          <ul class="key"><li style="--hue: #ff7a45">Orange, left mark</li><li style="--hue: #966eff">Violet, right mark</li><li style="--hue: #ffd646">Yellow, the one you place</li></ul>
+        </div>
+      </section>
+    </main>
+    <footer><a href="/">Back to the portfolio</a><a href="https://github.com/UDogg/threejs/blob/main/src/lib/threebody.js">Read the solver</a></footer>
+  </body>
+</html>

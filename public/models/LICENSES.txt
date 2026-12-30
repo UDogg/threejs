@@ -22,3 +22,12 @@ Model License:
 
 If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
 This work is based on "Stylized planet" (https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70) by cmzw (https://sketchfab.com/cmzw) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+---
+
+Everything in space/ comes from the Space Kit (2.0) by Kenney (https://kenney.nl/assets/space-kit)
+* license type:	CC0-1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+* requirements:	None. Credit is given because the models are lovely.
+---
+
+Everything in opening/ was made for this site by the scripts in art/ (CadQuery and Blender).
+The coastlines in opening/chart.glb come from Natural Earth (https://www.naturalearthdata.com/), public domain, by way of the npm package world-atlas.
