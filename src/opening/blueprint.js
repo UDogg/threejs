@@ -4,7 +4,7 @@ import { BlendFunction, Effect, EffectAttribute } from "postprocessing";
 /* A drawing of the models as the CAD program shows them. The scene is first
    drawn with every surface coloured by the way it faces; a line goes wherever
    that changes suddenly, or where something stands in front of something else. */
-export const facing = new MeshNormalMaterial({ fog: false });
+export const facing = new MeshNormalMaterial();
 
 export class BlueprintEffect extends Effect {
   constructor() {

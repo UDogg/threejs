@@ -1,14 +1,23 @@
 import * as THREE from "three";
 
 /* A city that puts itself together. Every part knows how it arrives (see
-   art/world.py): it rises, screws itself up, drops in or folds out. All parts
+   art/world.py): it rises, screws itself up, slides out, drops in or folds out. All parts
    of one surface are drawn in one go. */
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const settle = (p) => 1 - (1 - p) ** 3; // quick, then gentle
 const land = (p) => (p < 0.72 ? (p / 0.72) ** 2 : 1 - 0.07 * Math.sin(((p - 0.72) / 0.28) * Math.PI)); // falls and bounces once
 const UP = new THREE.Vector3(0, 1, 0), AXES = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 0, -1) };
 
-export function createCity(gltf, { shadow = true } = {}) {
+/* Everything lands on the beat: a part that falls or folds out is moved in time,
+   by a tenth of a second at most, until its first touch is on a quaver of the
+   score. art/score.py puts its drums there. The umbrella waits for a full bar. */
+function onTheBeat(name, how, quavers) {
+  if (!["drop", "turn", "screw"].includes(how.move)) return how;
+  const slots = /^(canopy|rib)/.test(name) ? quavers / 6 : quavers, touch = how.at + how.over * (how.move === "screw" ? 1 : 0.72);
+  return { ...how, at: how.at + Math.round(touch * slots) / slots - touch };
+}
+
+export function createCity(gltf, { shadow = true, quavers = 36 } = {}) {
   gltf.scene.updateMatrixWorld(true);
   const parts = [], sets = new Map();
   gltf.scene.traverse((o) => {
@@ -17,7 +26,7 @@ export function createCity(gltf, { shadow = true } = {}) {
     if (!sets.has(kind)) sets.set(kind, []);
     let owner = o;
     while (owner && owner.userData.move === undefined && owner.parent !== gltf.scene) owner = owner.parent;
-    const part = { mesh: o, how: owner.userData, p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), last: -1 };
+    const part = { mesh: o, how: onTheBeat(owner.name, owner.userData, quavers), p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone(), last: -1 };
     if (part.how.move === "screw" && /^(dais|floor)/.test(owner.name)) part.how = {}; // these arrive with the whole city
     sets.get(kind).push(part);
     parts.push(part);
@@ -45,7 +54,7 @@ export function createCity(gltf, { shadow = true } = {}) {
     group.add(batch);
   }
 
-  const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), turn = new THREE.Quaternion(), s = new THREE.Vector3();
+  const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), turn = new THREE.Quaternion(), s = new THREE.Vector3(), way = new THREE.Vector3();
   let built = -1;
   function build(progress, time) {
     const moved = progress !== built;
@@ -65,6 +74,8 @@ export function createCity(gltf, { shadow = true } = {}) {
       if (how.move === "screw") { p.y -= how.from * left; q.premultiply(turn.setFromAxisAngle(UP, left * how.from * 1.6)); }
       if (how.move === "drop") { p.y += how.from * (1 - land(raw)); s.multiplyScalar(Math.min(1, 0.2 + raw * 3)); }
       if (how.move === "turn") q.multiply(turn.setFromAxisAngle(AXES[how.axis], THREE.MathUtils.degToRad(how.from) * (1 - land(raw))));
+      if (how.move === "slide") p.addScaledVector(way.copy(UP).applyQuaternion(q), -how.from * left);
+      if (how.grow) s.multiplyScalar(Math.min(1, raw * 7));
       if (how.spin) q.premultiply(turn.setFromAxisAngle(UP, time * how.spin));
       part.batch.setMatrixAt(part.id, m.compose(p, q, s));
     }

@@ -30,39 +30,46 @@ if (window.parent !== window) {
 }
 
 /* ---------------------------------------------------------------- the plot */
-const END = 62;
+// The score runs at 150 beats a minute in 3/4, and every city gets eight bars of it.
+const BAR = 1.2, PHRASE = BAR * 8, END = 104, SUN = [-6, 10.5, -4];
+const about = (name) => sentence(project(name)?.description), story = (name) => [`/projects/${name.toLowerCase()}/`, "how it works"];
+// shots: seconds after the city starts, then angle, distance, height and what height to look at.
 const CITIES = [
-  { name: "university", at: [-19.5, -10.2], ground: 0.46, from: 9.5, to: 17.5, gears: [[0, 48, 2.9], [1, 18, 4.1], [0, 24, 0.1], [3, 12, -0.9]], title: "Penn State", text: `${study.degree}, ${study.date.replace(/[A-Z][a-z]+ /g, "").replace(" - ", " to ")}` },
-  { name: "distkv", at: [-8.8, -6.4], ground: 0.06, from: 20.5, to: 28.5, gears: [[0, 36, 3.5], [1, 24, 4.4], [0, 48, 0.7], [3, 12, 1.9]], title: "DistKV", text: sentence(project("DistKV")?.description), link: ["/projects/distkv/", "How it works"] },
-  { name: "siegeseal", at: [3.4, -11.4], ground: 0.46, from: 31.5, to: 39.5, gears: [[0, 24, 2.4], [1, 36, 3.2], [0, 48, 5.6], [3, 18, 0.4]], title: "SiegeSeal", text: sentence(project("SiegeSeal")?.description), link: ["/projects/siegeseal/", "How it works"] },
-  { name: "mumbai", at: [18, -4.9], ground: 0.46, from: 42.5, to: 50.5, gears: [[0, 48, 3.7], [1, 12, 5.2], [0, 36, 0.9], [3, 24, 0.1]], title: "Mumbai", text: `${job.title} at ${job.company_name}`.replace(/ (Pvt\.?|Private) .*$/, "") },
+  { name: "university", at: [-19.5, -10.2], ground: 0.46, gears: [[0, 48, 2.9], [1, 18, 4.1], [0, 24, 0.1], [3, 12, -0.9]], title: "Penn State", text: `${study.degree}, ${study.date.replace(/[A-Z][a-z]+ /g, "").replace(" - ", " to ")}`,
+    shots: [[0.6, 1.05, 7.6, 2.4, 0.9], [4, 1.75, 7, 3, 1.5], [7.8, 2.2, 8.8, 4.4, 1.7]], way: [-14.5, 5.6, 1, -16, 0.8, -3] },
+  { name: "memanalyzer", at: [-16.9, 4.8], ground: 0.46, gears: [[0, 36, 2.6], [1, 24, 3.6], [0, 48, 0.4], [3, 12, 1.7]], title: "MemAnalyzer", text: about("MemAnalyzer"), link: story("MemAnalyzer"),
+    shots: [[2.6, 1.95, 7.6, 2.6, 1.3], [7.8, 1.1, 8, 4.4, 1.5]], way: [-8.5, 5.2, 4.6, -9.4, 0.8, -4] },
+  { name: "distkv", at: [-8.8, -6.4], ground: 0.06, gears: [[0, 36, 3.5], [1, 24, 4.4], [0, 48, 0.7], [3, 12, 1.9]], title: "DistKV", text: about("DistKV"), link: story("DistKV"),
+    shots: [[2.8, 1.2, 7.6, 2.8, 1.4], [7.6, 0.35, 7.6, 4.8, 1.5]], way: [0.5, 5.4, -2.4, 3.2, 0.9, -11] },
+  { name: "siegeseal", at: [3.4, -11.4], ground: 0.46, gears: [[0, 24, 2.4], [1, 36, 3.2], [0, 48, 4.4], [3, 18, 5.4]], title: "SiegeSeal", text: about("SiegeSeal"), link: story("SiegeSeal"),
+    shots: [[3.2, 1.45, 8.6, 2.6, 1.7], [7.6, 0.75, 9.4, 4.6, 1.9]], way: [9.6, 4.8, 1.2, 10.4, 1, -7.2] },
+  { name: "babel", at: [11.2, -7.6], ground: 0.46, gears: [[0, 36, 5.1], [1, 18, 4.2], [0, 24, 1.3], [3, 12, 2.1]], title: "Babel Bazaar", text: about("Babel Bazaar"), link: [project("Babel Bazaar")?.source_code_link, "see the code"],
+    shots: [[2.6, 1.7, 8, 2.6, 1.6], [7.6, 2.3, 9, 4.6, 1.8]], way: [14.6, 4.4, 2, 17.2, 0.9, -4.2] },
+  { name: "mumbai", at: [18.6, -4.9], ground: 0.46, gears: [[0, 48, 5.7], [1, 12, 0.9], [0, 36, 0.5], [3, 24, -0.4]], title: "Mumbai", text: `${job.title} at ${job.company_name}`.replace(/ (Pvt\.?|Private) .*$/, ""),
+    shots: [[3, 1.35, 6.9, 2.1, 1.3], [7.6, 0.75, 8.6, 4.2, 1.6]], way: [24.4, 4.6, 7.4, 27.4, 0.9, 1.6] },
+  { name: "forgekey", at: [27.8, 0.7], ground: 0.3, gears: [[0, 48, 2.5], [1, 18, 1.7], [0, 24, 4.4], [3, 12, 5.3]], title: "ForgeKey", text: about("ForgeKey"), link: [project("ForgeKey")?.source_code_link, "open it"],
+    shots: [[2.4, 1.2, 8.2, 2.4, 1.7], [7.4, 1.8, 10.6, 4.2, 2.5]], way: [20.5, 6.4, 12.4, 17.4, 1, 4.4] },
+  { name: "ensuretech", at: [17.4, 4.4], ground: 0.06, size: 1.14, bars: 9, gears: [[0, 48, 2.7], [1, 24, 3.7], [0, 36, 5.9], [3, 18, 0.9]], title: "Ensuretech", text: `My biggest project. ${about("Ensuretech")}`, link: [project("Ensuretech")?.source_code_link, "visit the site"],
+    shots: [[2.4, 1.25, 9.4, 2.4, 1.9], [6.6, 1.8, 10.2, 2.9, 2.6], [10.4, 2.3, 14.4, 5.6, 2.9], [14, 2.1, 16.5, 8.4, 2.8]] },
 ];
-const SIZE = 0.82, SUN = [-6, 10.5, -4];
+CITIES.forEach((c, i) => { c.from = PHRASE * (i + 1); c.to = c.from + BAR * (c.bars ?? 6); c.size ??= 0.82; });
+const LAST = CITIES.at(-1), OUTRO = LAST.from + BAR * 12;
 const CAPTIONS = [
   { from: 1.6, to: 6.8, title: content.contact.fullName, text: "", big: true },
-  ...CITIES.map((c, i) => ({ from: c.from + 2.6, to: c.to + 1.6, title: c.title, text: c.text, right: i % 2 === 1 })),
-  { from: 54.5, to: END + 1, title: content.contact.fullName, text: content.hero.tagline, big: true, last: true },
+  ...CITIES.map((c, i) => ({ from: c.from + 2.2, to: c === LAST ? OUTRO - 0.4 : c.to + 1.4, title: c.title, text: c.text, right: i % 2 === 1 })),
+  { from: OUTRO + 2.6, to: END + 1, title: content.contact.fullName, text: content.hero.tagline, big: true, last: true },
 ];
 const round = (city, angle, far, high, look = 1.5) => ({ p: [city.at[0] + Math.cos(angle) * far, city.ground + high, city.at[1] + Math.sin(angle) * far], l: [city.at[0], city.ground + look, city.at[1]] });
-const [uni, dist, siege, mum] = CITIES;
 const FLIGHT = [
   { t: 0, p: [SUN[0] + 1.1, SUN[1] + 0.5, SUN[2] + 2.6], l: SUN },
   { t: 3.5, p: [SUN[0] + 3.4, SUN[1] + 1.4, SUN[2] + 4.4], l: SUN },
   { t: 7, p: [-13, 9, 2], l: [-17, 1, -9] },
-  { t: 10, ...round(uni, 1.05, 7.6, 2.4, 0.9) },
-  { t: 14, ...round(uni, 1.75, 7, 3, 1.5) },
-  { t: 18, ...round(uni, 2.4, 8.8, 4.4, 1.7) },
-  { t: 20.4, p: [-14.6, 5, 2.2], l: [-10, 0.8, -5.8] },
-  { t: 24, ...round(dist, 1.2, 7.6, 2.8, 1.4) },
-  { t: 28.6, ...round(dist, 0.35, 7.6, 4.8, 1.5) },
-  { t: 31.5, p: [0.5, 5.4, -2.4], l: [3.2, 0.9, -11] },
-  { t: 35.5, ...round(siege, 1.45, 8.6, 2.6, 1.7) },
-  { t: 39.6, ...round(siege, 0.75, 9.4, 4.6, 1.9) },
-  { t: 42.4, p: [13.4, 4.4, 1.6], l: [17.2, 0.8, -4.4] },
-  { t: 46.5, ...round(mum, 1.35, 6.9, 2.1, 1.3) },
-  { t: 50.6, ...round(mum, 0.75, 8.6, 4.2, 1.6) },
-  { t: 55, p: [6, 17, 14], l: [2, 0, -6] },
-  { t: END, p: [-0.5, 36, 21], l: [-0.5, 0, -2.6] },
+  ...CITIES.flatMap((c) => [
+    ...c.shots.map(([after, ...shot]) => ({ t: c.from + after, ...round(c, ...shot) })),
+    ...(c.way ? [{ t: c.from + PHRASE + 0.1, p: c.way.slice(0, 3), l: c.way.slice(3) }] : []),
+  ]),
+  { t: OUTRO + 5, p: [8, 24, 17], l: [3, 0, -2] },
+  { t: END, p: [2.5, 41, 25], l: [2.5, 0, 0.6] },
 ];
 // A smooth way through all the points, with a steady pace across uneven gaps.
 function along(time, key, out) {
@@ -146,18 +153,31 @@ const load = (name) => new Promise((done, fail) => loader.load(`/models/opening/
 const rings = [], suns = [], eight = createSystem({ ...ORBITS[0], tolerance: 1e-9 });
 function furnish(models) {
   const { chart, sky, gears } = models, wheels = {};
-  const sharp = (o) => { if (o.isMesh && o.material.map) o.material.map.anisotropy = 8; };
+  const done = new Set();
+  const sharp = (o) => {
+    const map = o.isMesh && o.material.map;
+    if (!map || done.has(map)) return;
+    done.add(map);
+    map.anisotropy = 8;
+    if (!phone) return;
+    const half = document.createElement("canvas"); // a quarter of the memory
+    half.width = map.image.width / 2;
+    half.height = map.image.height / 2;
+    half.getContext("2d").drawImage(map.image, 0, 0, half.width, half.height);
+    map.image.close?.();
+    map.image = half;
+  };
   chart.scene.traverse((o) => { sharp(o); if (o.isMesh) { o.receiveShadow = true; o.castShadow = !/^sea/.test(o.name); } });
   scene.add(chart.scene);
   gears.scene.traverse((o) => { if (o.isMesh) { sharp(o); const z = /gear(\d+)/.exec(o.name) ?? /gear(\d+)/.exec(o.parent.name); if (z) wheels[z[1]] = o; } });
   for (const city of CITIES) {
     models[city.name].scene.traverse(sharp);
-    city.town = createCity(models[city.name]);
+    city.town = createCity(models[city.name], { quavers: (city.bars ?? 6) * 6 });
     city.train = createTrain(wheels, 76, city.gears.map(([from, z, at]) => ({ from, z, at })));
     city.root = new THREE.Group();
     city.root.add(city.town.group, city.train.group);
     city.root.position.set(city.at[0], 0, city.at[1]);
-    city.root.scale.setScalar(SIZE);
+    city.root.scale.setScalar(city.size);
     scene.add(city.root);
   }
   // The lamp over the table: three rings, and three suns on a figure eight.
@@ -173,18 +193,18 @@ function furnish(models) {
 }
 
 /* ---------------------------------------------------------------- the film */
-const shift = new THREE.Vector2(), look = new THREE.Vector3(), aim = new THREE.Vector3();
+const shift = new THREE.Vector2(), look = new THREE.Vector3(), aim = new THREE.Vector3(), sight = new THREE.Frustum(), seen = new THREE.Matrix4(), whole = new THREE.Sphere();
 const ease = (u) => { const v = Math.min(1, Math.max(0, u)); return v * v * (3 - 2 * v); };
 let apart = 0, time = 0, playing = false, free = false, ready = false, clock = 0, ended = false;
-const score = createScore({ hits: [...CITIES.map((c) => c.to), 6.9, 54.4], busy: (t) => CITIES.some((c) => t > c.from && t < c.to - 1), end: END });
+const score = createScore("/media/opening-score.mp3");
 
 function pose(dt) {
   for (const c of CITIES) {
     const done = Math.min(THREE.MathUtils.clamp((time - c.from) / (c.to - c.from), 0, 1), 1 - apart * 0.98), up = ease(done / 0.3), turn = -(1 - ease(done)) * 1.9;
-    c.root.position.y = c.ground - (1 - up) * 0.62 * SIZE;
+    c.root.position.y = c.ground - (1 - up) * 0.62 * c.size;
     c.town.group.rotation.y = turn;
     c.train.turn(turn);
-    c.root.visible = done > 0;
+    c.standing = done > 0;
     c.town.build(done, clock);
   }
   rings.forEach((ring, i) => ring.rotation.set(0.5 + i * 0.6 + clock * [0.13, -0.19, 0.26][i], clock * [0.2, 0.15, -0.22][i], i * 0.9));
@@ -199,10 +219,14 @@ function pose(dt) {
   // The city stands clear of its caption: beside it, or below it on a phone.
   const word = free ? null : CAPTIONS.find((c) => time >= c.from - 1.2 && time < c.to + 0.4), tall = camera.aspect < 1;
   const over = !word || word.big ? 0 : word.right ? 1 : -1;
-  shift.x += ((tall ? 0 : over * 0.16) - shift.x) * (dt ? Math.min(1, dt * 1.6) : 1);
+  shift.x += ((tall ? 0 : over * (word === CAPTIONS.at(-2) ? 0.26 : 0.16)) - shift.x) * (dt ? Math.min(1, dt * 1.6) : 1);
   shift.y += ((free ? (tall ? 0.15 : 0.08) : tall && over ? -0.09 : 0) - shift.y) * (dt ? Math.min(1, dt * 1.6) : 1);
   const broad = canvas.clientWidth, high = canvas.clientHeight;
   camera.setViewOffset(broad, high, shift.x * broad, shift.y * high, broad, high);
+  // Cities out of sight are not drawn.
+  camera.updateMatrixWorld();
+  sight.setFromProjectionMatrix(seen.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+  for (const c of CITIES) c.root.visible = c.standing && sight.intersectsSphere(whole.set(aim.set(c.at[0], 2, c.at[1]), 6.5 * c.size));
   focus.copy(look);
   if (blur) { // a shallow focus near the table, none from high above
     const far = camera.position.distanceTo(look);
@@ -247,18 +271,19 @@ function words() {
 }
 
 const controls = new OrbitControls(camera, canvas);
-Object.assign(controls, { enabled: false, enableDamping: true, minDistance: 4, maxDistance: 44, maxPolarAngle: 1.45, enablePan: false });
+Object.assign(controls, { enabled: false, enableDamping: true, minDistance: 4, maxDistance: 52, maxPolarAngle: 1.45, enablePan: false });
 let last = 0, slow = 0, flight = null;
 function frame(now) {
   requestAnimationFrame(frame);
-  const dt = Math.min((now - last) / 1000 || 0.016, 0.1);
+  const passed = (now - last) / 1000 || 0.016, dt = Math.min(passed, 0.1);
   last = now;
   if (document.hidden) return;
   slow = dt > 0.034 ? slow + 1 : Math.max(0, slow - 2);
   if (slow > 50 && ratio > 0.7) { slow = 0; ratio = Math.max(0.7, ratio * 0.8); resize(); }
   if (!still || playing || free) clock += dt;
   if (playing) {
-    time = Math.min(END, time + dt);
+    const heard = score.time;
+    time = Math.min(END, heard === null ? time + dt : Math.abs(heard - time - passed) > 0.3 ? heard : time + passed + (heard - time - passed) * 0.08);
     if (time === END && !ended) { ended = true; setPlaying(false); }
   }
   if (flight) {
@@ -270,7 +295,7 @@ function frame(now) {
     if (flight.u === 1) flight = null;
   }
   if (free) controls.update();
-  score.follow(time, playing);
+  score.follow(time, playing, time === END && !free);
   pose(dt);
   words();
   $("seek").value = time;
@@ -293,16 +318,18 @@ function setFree(next) {
   $("play").textContent = next ? "Back to the film" : $("play").textContent;
   if (!next) { $("apart").value = 0; apart = 0; }
 }
-function seek(to) { setFree(false); time = to; ended = to >= END; setPlaying(playing); }
+function seek(to) { setFree(false); time = to; score.seek(to); ended = to >= END; setPlaying(playing); }
 $("play").addEventListener("click", () => {
   const go = !playing;
   setFree(false);
-  if (go && time >= END) { time = 0; ended = false; }
+  if (go && time >= END) { time = 0; ended = false; score.seek(0); }
   setPlaying(go);
 });
 $("seek").max = END;
 $("seek").addEventListener("input", (e) => seek(Number(e.target.value)));
-$("sound").addEventListener("click", () => { score.toggle(); $("sound").textContent = score.on ? "Sound off" : "Sound on"; });
+const heard = () => { $("sound").textContent = score.on ? "Sound off" : "Sound on"; };
+$("sound").addEventListener("click", () => { score.set(!score.on); heard(); });
+score.refused = heard;
 $("apart").addEventListener("input", (e) => {
   apart = Number(e.target.value);
   time = END; ended = true; setPlaying(false); // everything stands, so that it can come apart
@@ -322,10 +349,10 @@ for (const city of [...CITIES, { title: "Whole map" }]) {
   Object.assign(b, { type: "button", textContent: city.title });
   b.addEventListener("click", () => {
     time = END; ended = true; setPlaying(false);
-    const to = city.at ? round(city, 1.2, 8, 4) : FLIGHT.at(-1);
+    const to = city.at ? round(city, 1.2, 9.7 * city.size, 4.9 * city.size, 1.8 * city.size) : FLIGHT.at(-1);
     flight = { u: 0, p: camera.position.clone(), look: controls.target.clone(), toP: new THREE.Vector3(...to.p), toLook: new THREE.Vector3(...to.l) };
     $("more").hidden = !city.link;
-    if (city.link) { $("more").href = city.link[0]; $("more").textContent = `${city.title}: ${city.link[1].toLowerCase()}`; }
+    if (city.link) { $("more").href = city.link[0]; $("more").textContent = `${city.title}: ${city.link[1]}`; }
   });
   $("places").insertBefore(b, $("more"));
 }
@@ -340,6 +367,7 @@ Promise.all(names.map(async (name) => [name, await load(name)])).then(async (lis
   ready = true;
   document.body.classList.add("ready");
   setPlaying(!still);
+  if (window.parent !== window && !still) { score.set(true); heard(); } // someone pressed "Watch the opening"
   if (import.meta.env.DEV) window.reel = { free() { setFree(true); }, at(t, dt = 0) { playing = false; time = t; clock = t; pose(dt); words(); composer.render(0); } };
   requestAnimationFrame((now) => { last = now; frame(now); });
 }).catch((error) => {

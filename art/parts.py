@@ -160,6 +160,61 @@ def portcullis(width=0.62, height=0.95):
     return grid
 
 
+def arcade(radius, height, arches, depth=0.2):
+    """A round storey, open on all sides through pointed arches."""
+    wall = cq.Workplane("XY").circle(radius).circle(radius - depth).extrude(height)
+    wide = 2 * pi * radius / arches * 0.56
+    for i in range(arches):
+        cut = arch_cut(wide, height * 0.72, depth * 3).translate((0, -radius + depth / 2, height * 0.06))
+        wall = wall.cut(cut.rotate((0, 0, 0), (0, 0, 1), 360 / arches * i))
+    lip = cq.Workplane("XY", origin=(0, 0, height - 0.09)).circle(radius + 0.06).circle(radius - depth).extrude(0.09)
+    floor = cq.Workplane("XY", origin=(0, 0, height - 0.06)).circle(radius - 0.02).extrude(0.05)
+    return wall.union(lip).union(floor)
+
+
+def viaduct(length=1.5, height=0.8, width=0.34, arches=3):
+    """A bridge on arches that starts at the origin and runs along x."""
+    body = cq.Workplane("XY").box(length, width, height, centered=(False, True, False))
+    step = length / arches
+    for i in range(arches):
+        body = body.cut(arch_cut(step * 0.72, height * 0.78, 2).translate((step * (i + 0.5), 0, 0)))
+    for s in (-1, 1):
+        body = body.union(cq.Workplane("XY").box(length, 0.05, 0.1, centered=(False, True, False)).translate((0, s * (width / 2 - 0.025), height)))
+    return body
+
+
+def observatory_dome(radius=1.2, slit=0.5):
+    """A shell with an opening from the front to just past the top."""
+    shell = cq.Workplane("XY").sphere(radius).cut(cq.Workplane("XY").sphere(radius - 0.07))
+    shell = shell.intersect(cq.Workplane("XY").box(radius * 3, radius * 3, radius * 2, centered=(True, True, False)))
+    shell = shell.cut(cq.Workplane("XY").box(slit, radius * 1.3, radius * 2, centered=(True, True, False)).translate((0, -radius * 0.65 + 0.28, 0.12)))
+    for s in (-1, 1):  # the rails of the shutter
+        x = s * (slit / 2 + 0.03)
+        rail = cq.Workplane("YZ", origin=(x - 0.03, 0, 0)).circle(sqrt(radius ** 2 - x * x) + 0.06).circle(sqrt(radius ** 2 - x * x) - 0.03).extrude(0.06)
+        shell = shell.union(rail.intersect(cq.Workplane("XY").box(3, radius * 1.4, radius * 2, centered=(True, True, False)).translate((0, -radius * 0.7 + 0.28, 0.02))))
+    return shell
+
+
+def key(length=2.3):
+    """A key that stands on its bit, with a pierced bow on top."""
+    shaft = cq.Workplane("XY").circle(0.12).extrude(length)
+    for z in (length - 0.12, length - 0.36):
+        shaft = shaft.union(cq.Workplane("XY", origin=(0, 0, z)).circle(0.2).extrude(0.1).edges().chamfer(0.02))
+    bow = cq.Workplane("XZ", origin=(0, 0.09, length + 0.52)).circle(0.56).extrude(0.18)
+    for a in (90, 210, 330):
+        bow = bow.cut(cq.Workplane("XZ", origin=(0.27 * cos(a * pi / 180), 0.5, length + 0.52 + 0.27 * sin(a * pi / 180))).circle(0.17).extrude(1))
+    bow = bow.edges().chamfer(0.025)
+    bit = cq.Workplane("XY").box(0.62, 0.12, 0.72, centered=(False, True, False)).translate((0.05, 0, 0.08))
+    for x, z, w, h in ((0.5, 0.2, 0.3, 0.1), (0.4, 0.44, 0.3, 0.1), (0.56, 0.62, 0.3, 0.3)):
+        bit = bit.cut(cq.Workplane("XY").box(w, 1, h).translate((x + w / 2 - 0.05, 0, z)))
+    return shaft.union(bow).union(bit)
+
+
+def anvil():
+    side = [(-0.62, 0.5), (-0.3, 0.36), (-0.2, 0.24), (-0.3, 0.0), (0.3, 0.0), (0.2, 0.24), (0.42, 0.36), (0.42, 0.52), (-0.3, 0.52)]
+    return cq.Workplane("XZ").polyline(side).close().extrude(0.16, both=True).edges("|Y").fillet(0.02)
+
+
 PARTS = {
     **{f"gear{z}": (lambda z=z: gear(z, spokes=4 if z < 30 else 6)) for z in (12, 18, 24, 36, 48)},
     "dais": lambda: gear(76, width=0.42, spokes=6).union(cq.Workplane("XY", origin=(0, 0, 0.2)).circle(3.55).extrude(0.32).faces(">Z").edges().chamfer(0.05)),
@@ -172,15 +227,25 @@ PARTS = {
     "belfry": belfry,
     "portcullis": portcullis,
     "gatehouse": lambda: curtain_wall(1.5, 1.6, 0.8).cut(arch_cut(0.66, 1.1, 3)),
+    **{f"storey{i}": (lambda r=r, h=h, n=n: arcade(r, h, n)) for i, (r, h, n) in enumerate(((2.15, 0.74, 24), (1.78, 0.68, 20), (1.42, 0.62, 16), (1.08, 0.56, 12), (0.76, 0.5, 9)))},
+    "rotunda": lambda: arcade(1.0, 1.15, 10, 0.16),
+    "lantern": lambda: arcade(0.62, 0.7, 8, 0.12),
+    "viaduct": viaduct,
+    "observatory": observatory_dome,
+    "key": key,
+    "anvil": anvil,
     "ring_a": lambda: graduated_ring(1.6),
     "ring_b": lambda: graduated_ring(1.42),
     "ring_c": lambda: graduated_ring(1.24),
 }
 
 if __name__ == "__main__":
+    only = sys.argv[2:]  # names, to make just some of them
     OUT.mkdir(parents=True, exist_ok=True)
     gears = cq.Assembly()
     for name, make in PARTS.items():
+        if only and name not in only:
+            continue
         part = make()
         solid = part.val()
         assert solid.isValid(), name
@@ -188,4 +253,5 @@ if __name__ == "__main__":
         if name.startswith("gear"):
             gears.add(part, name=name)
         print(f"{name:12} volume {solid.Volume():7.3f}")
-    gears.export(str(OUT / "gears.step"))
+    if not only:
+        gears.export(str(OUT / "gears.step"))

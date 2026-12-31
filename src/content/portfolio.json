@@ -406,6 +406,19 @@
   ],
   "projects": [
     {
+      "name": "Ensuretech",
+      "description": "One shared record of who is covered, for brokers, TPAs, insurers, employers and HR teams. I co-founded it and work on its platform. A file of joiners and leavers is checked, priced, paid for and endorsed, and every step stays on record. The clip shows its public demo, with sample data.",
+      "tags": [
+        "Java",
+        "Spring Boot",
+        "Laravel",
+        "Kafka"
+      ],
+      "source_code_link": "https://ensuretechinsurancebrokers.github.io/",
+      "image": "/media/ensuretech.jpg",
+      "video": "/media/ensuretech.mp4"
+    },
+    {
       "name": "DistKV",
       "description": "A key-value store that keeps answering when servers die. It runs 24 Raft shards, three copies each, with leader leases, leadership transfer and a group-commit log. In a 42-run fault-injection study, 11 of 12 faults caused zero failed requests, and a crashed leader was replaced in 796 ms.",
       "tags": [
