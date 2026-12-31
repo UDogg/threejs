@@ -8,7 +8,8 @@ The waltz runs at 150 beats a minute, so a bar lasts 1.2 s and a city of the
 film eight bars. The drums fall where the walls and roofs of the film land:
 those moments are read from the models themselves (see `landings`, and `on the
 beat` in src/opening/city.js). Every group of players is rendered dry, then
-placed in one hall together.
+placed in one hall together. Last come the quiet sounds of the machine itself:
+the gears, and the umbrella.
 """
 import json
 import random
@@ -462,6 +463,67 @@ def loudness(x, block):
     return (x[: n * block] ** 2).mean(1).reshape(n, block).mean(1)
 
 
+GEARS, UMBRELLA = 0.75, 1.9  # how loud, against what the music does in the same range at that moment
+
+
+def machinery(music):
+    """The wheels under each city and the umbrella's cloth, timed like the pictures.
+
+    A city turns 1.9 radians on a wheel of 76 teeth (`pose` in src/opening/main.js),
+    and every tooth that passes makes a small click, so the clicks quicken and slow
+    down with the wheel. The umbrella opens as `land` in src/opening/city.js does:
+    faster and faster, then taut.
+    """
+    rng = np.random.default_rng(8)
+    out = {"gears": np.zeros((LENGTH, 2), np.float32), "umbrella": np.zeros((LENGTH, 2), np.float32)}
+
+    def put(kind, at, sound, loud, pan):
+        i = int(at * RATE)
+        n = min(len(sound), LENGTH - i)
+        turn = (pan + 1) * np.pi / 4
+        out[kind][i:i + n] += np.outer(sound[:n] * loud, (np.cos(turn), np.sin(turn)))
+
+    def noise(seconds, lo, hi):
+        x = filtered(rng.standard_normal((int(seconds * RATE), 1)).astype(np.float32), lo, hi)[:, 0]
+        return x / np.sqrt((x ** 2).mean())
+
+    def click(size):
+        """Brass on brass: a tap, and a few short, uneven rings."""
+        t = np.arange(int(RATE * 0.12)) / RATE
+        ring = sum(a * np.sin(2 * np.pi * f * size * t + rng.random() * 6) * np.exp(-t * d) for f, a, d in ((1730, 1, 70), (2690, 0.7, 95), (4210, 0.45, 130), (610, 0.6, 60)))
+        return (ring + noise(0.12, 1500, 6000) * np.exp(-t * 420) * 0.8) * np.clip(t / 0.0006, 0, 1)
+
+    ease = lambda u: u * u * (3 - 2 * u)
+    for i in range(8):
+        start, long, pan = (3 * BEAT) * 8 * (i + 1), (3 * BEAT) * (9 if i == 7 else 6), -0.35 if i % 2 else 0.35  # the city stands opposite its caption
+        u = np.linspace(0, 1, 4000)
+        teeth = ease(u) * 1.9 / (2 * np.pi) * 76
+        for tooth in range(1, int(teeth[-1]) + 1):
+            at = np.interp(tooth, teeth, u)
+            put("gears", start + at * long, click((0.94 if tooth % 2 else 1.0) * (1 + 0.02 * rng.standard_normal())), (0.55 + 0.45 * 4 * at * (1 - at)) * rng.uniform(0.8, 1.1), pan)
+        t = np.arange(int(long * RATE)) / RATE / long
+        put("gears", start, noise(long, 250, 900) * 4 * t * (1 - t), 0.1, pan)  # the axle
+
+    opened, takes = 86.4, 0.26 * 0.72 * 9 * (3 * BEAT)  # its cloth goes taut on a downbeat
+    long = takes + 0.9
+    t = np.arange(int(long * RATE)) / RATE
+    u = t / takes
+    folds = np.interp(t, np.arange(0, long + 0.1, 0.045), rng.uniform(0.25, 1, len(np.arange(0, long + 0.1, 0.045))))
+    swish = np.where(u < 1, np.clip(u, 0, 1) ** 1.6, np.exp(-(t - takes) * 7)) * folds
+    put("umbrella", opened - takes, noise(long, 900, 5200)[: len(t)] * swish, 0.55, -0.35)
+    for k in range(1, 9):  # the ribs
+        put("umbrella", opened - takes + takes * np.sqrt(k / 9), click(0.7), 0.35, -0.35)
+    t = np.arange(int(RATE * 0.45)) / RATE
+    put("umbrella", opened, (noise(0.45, 90, 700) * np.exp(-t * 16) + 0.6 * noise(0.45, 700, 4000) * np.exp(-t * 28)) * np.clip(t / 0.004, 0, 1), 1.0, -0.35)
+
+    # Always just under the music, whether that is a lone horn or the whole orchestra.
+    block = RATE // 10
+    near = np.sqrt(np.convolve(np.pad(loudness(filtered(music, 1200, 6000), block), 5, mode="edge"), np.ones(11) / 11, "valid"))
+    follow = np.interp(np.arange(LENGTH), (np.arange(len(near)) + 0.5) * block, near)[:, None]
+    dry = (out["gears"] * GEARS + out["umbrella"] * UMBRELLA) * follow * 1.41
+    return dry + filtered(convolve(dry, hall()), 200, 6000) * 0.25
+
+
 if __name__ == "__main__":
     direct, sent = np.zeros((LENGTH, 2), np.float32), np.zeros((LENGTH, 2), np.float32)
     with ThreadPoolExecutor(3) as pool:
@@ -491,6 +553,8 @@ if __name__ == "__main__":
     gain = np.clip((aim / power), 0.4, 2.2) ** 0.12
     mix *= np.interp(np.arange(LENGTH), np.arange(len(gain)) * block, gain)[:, None]
     mix *= 10 ** (-13.5 / 20) / np.sqrt(np.mean(mix[RATE * 10:RATE * 100] ** 2))
+    effects = machinery(mix)
+    mix += effects
     peak = np.abs(mix).max(1)
     need = np.minimum(1, 0.84 / np.maximum(np.maximum.reduceat(peak, np.arange(0, LENGTH, 256)), 1e-6))
     need = np.array([need[max(0, i - 3): i + 4].min() for i in range(len(need))])
