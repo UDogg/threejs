@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-28",
+  "lastUpdated": "2026-12-31",
   "hero": {
     "name": "Utkarsh",
     "tagline": "I build backends, distributed systems and the web apps that sit on top of them."
@@ -8,10 +8,11 @@
     "text": "I'm a backend developer at Fyntune Solutions in Mumbai, working on the PHP/Laravel and MySQL services behind a digital insurance broker platform. I have a B.S. in Computer Science from Penn State.\n\nAfter hours I build systems software, then try to break it. DistKV, my multi-Raft key-value store, has been through 42 fault-injection runs, including killing its leader under load.\n\nI like knowing how every layer works, from memory allocators to browser animation. When I learn something I share it as code, a write-up or a tech meme."
   },
   "typing": [
-    "backend developer.",
-    "full stack developer.",
-    "systems programmer.",
-    "fan of natural language processing.",
+    "Professional Backend Developer.",
+    "Full Stack Developer.",
+    "Systems Programmer.",
+    "Systems Designer",
+    "passionate about natural language processing.",
     "Penn State CS graduate."
   ],
   "services": [
@@ -32,8 +33,6 @@
     {
       "title": "Backend Developer",
       "company_name": "Fyntune Solutions Pvt. Ltd.",
-      "icon": "",
-      "iconBg": "#915EFF",
       "date": "March 2026 - Present",
       "points": [
         "Build and maintain RESTful APIs, queued jobs and scheduled commands in PHP/Laravel + MySQL for a digital insurance broker platform; keep ACID guarantees on endorsement, claims and policy-lifecycle workflows.",
@@ -41,85 +40,87 @@
         "Built endorsement data-push log APIs with rehit/resubmit eligibility logic and fast employer/queue search; extended policy-expiry mail jobs to notify policy contacts by role.",
         "Extended Redis caching across RM dashboard controllers and found write-key and key-collision bugs in the existing implementation; fixed a family-cover premium carry-over bug.",
         "Diagnose issues across application services, analyze performance bottlenecks, and improve the efficiency and reliability of backend processes that use relational databases and message-driven systems."
-      ]
+      ],
+      "icon": "",
+      "iconBg": "#915EFF"
     },
     {
       "title": "Global Property Consultant",
       "company_name": "Adventum Student Living Pvt. Ltd. (Uniacco)",
-      "icon": "",
-      "iconBg": "#11998e",
       "date": "Jan 2026 - March 2026",
       "points": [
         "First point of contact for student inquiries, handling high volumes of calls and chats to qualify leads by budget, course city and accommodation preferences.",
         "Handed qualified leads to the sales team, and met daily and weekly targets for lead qualification, talk time and appointment setting.",
         "Maintained CRM records, categorizing leads by intent and follow-up priority.",
         "Identified student pain points and objections, and passed that feedback to the marketing team to refine targeting."
-      ]
+      ],
+      "icon": "",
+      "iconBg": "#11998e"
     },
     {
       "title": "Auxiliary Officer UPPS",
       "company_name": "Penn State University Police",
-      "icon": "psu",
-      "iconBg": "#E6DEDD",
       "date": "July 2023 - July 2025",
       "points": [
         "Guided and assisted students, faculty, and staff with parking and traffic concerns.",
         "Maintained a safe and secure environment for students, faculty, and staff.",
         "Assisted with traffic control and crowd control at special events.",
         "Helped the UPPS with patrolling and security of one of the largest campuses in the US."
-      ]
+      ],
+      "icon": "psu",
+      "iconBg": "#E6DEDD"
     },
     {
       "title": "Frontend Developer",
       "company_name": "Indian Oil Corporation Limited",
-      "icon": "iocl",
-      "iconBg": "#E6DEDD",
       "date": "June 2023 - July 2023",
       "points": [
         "Developed React.js dashboards on Vercel CI/CD.",
         "Built an internal contact email workflow using EmailJS, Figma, and React.",
         "Resolved CORS (Cross-Origin Resource Sharing) errors.",
         "Solo research display of Information Services Team of a Fortune 500 company."
-      ]
+      ],
+      "icon": "iocl",
+      "iconBg": "#E6DEDD"
     },
     {
       "title": "Full Stack Developer",
       "company_name": "IIT Bombay",
-      "icon": "iitb",
-      "iconBg": "#E6DEDD",
       "date": "May 2023 - June 2023",
       "points": [
         "Built Next.js frontends, integrated with GitLab CI/CD pipelines.",
         "Scaled Django and Django Rest Framework backend APIs, integrated with GitLab CI/CD pipelines.",
         "Resolved CORS (Cross-Origin Resource Sharing) errors.",
         "Worked with a full development team and DevOps for the first time."
-      ]
+      ],
+      "icon": "iitb",
+      "iconBg": "#E6DEDD"
     },
     {
       "title": "Intercultural Mentor",
       "company_name": "Penn State Berks",
-      "icon": "psu-berks",
-      "iconBg": "#E6DEDD",
       "date": "April 2022 - Dec 2022",
       "points": [
         "Helped international students settle in and get past culture shock.",
         "Found and curated resources for international students.",
         "Organized events to increase inclusivity in the Penn State community.",
         "Helped students belong in a predominantly white institution (PWI)."
-      ]
+      ],
+      "icon": "psu-berks",
+      "iconBg": "#E6DEDD"
     },
     {
       "title": "IT Support Specialist",
       "company_name": "Penn State Berks",
-      "icon": "psu-berks",
-      "iconBg": "#383E56",
       "date": "Nov 2021 - Dec 2022",
       "points": [
         "Identified technical failures by charting the issues faced by students and faculty.",
         "Worked out fixes for the failures found.",
         "Helped instructors establish secure routes to the Penn State network.",
         "Wiped hard drives, and reimaged and updated AIO systems."
-      ]
+      ],
+      "icon": "psu-berks",
+      "iconBg": "#383E56"
     }
   ],
   "education": [
@@ -150,257 +151,6 @@
         "IT Support and Intercultural Mentor at Penn State Berks, 2021 to 2022",
         "Auxiliary Officer with the University Police, 2023 to 2025",
         "Graduated in August 2025"
-      ]
-    }
-  ],
-  "technologies": [
-    {
-      "name": "HTML 5",
-      "icon": "html"
-    },
-    {
-      "name": "CSS 3",
-      "icon": "css"
-    },
-    {
-      "name": "JavaScript",
-      "icon": "javascript"
-    },
-    {
-      "name": "TypeScript",
-      "icon": "typescript"
-    },
-    {
-      "name": "React JS",
-      "icon": "reactjs"
-    },
-    {
-      "name": "Tailwind CSS",
-      "icon": "tailwind"
-    },
-    {
-      "name": "Java",
-      "icon": "java"
-    },
-    {
-      "name": "MongoDB",
-      "icon": "mongodb"
-    },
-    {
-      "name": "Three JS",
-      "icon": "threejs"
-    },
-    {
-      "name": "git",
-      "icon": "git"
-    },
-    {
-      "name": "docker",
-      "icon": "docker"
-    },
-    {
-      "name": "Kubernetes",
-      "icon": "kube"
-    },
-    {
-      "name": "Python",
-      "icon": "python"
-    }
-  ],
-  "skills": [
-    {
-      "name": "Languages",
-      "items": [
-        "PHP",
-        "Python",
-        "JS/TS",
-        "Go",
-        "SQL",
-        "C",
-        "C++",
-        "Rust",
-        "Java",
-        "R",
-        "LaTeX",
-        "Bash",
-        "HTML/CSS",
-        "Q#",
-        "Kotlin",
-        "PL/SQL",
-        "x86 asm",
-        "Zig",
-        "Solidity"
-      ]
-    },
-    {
-      "name": "Backend",
-      "items": [
-        "Laravel",
-        "Eloquent",
-        "Django",
-        "DRF",
-        "FastAPI",
-        "Spring Boot",
-        "Gin",
-        "Hibernate/JPA",
-        "SQLAlchemy",
-        "REST",
-        "GraphQL",
-        "OpenAPI",
-        "JWT",
-        "OAuth2",
-        "Celery",
-        "RabbitMQ",
-        "Kafka",
-        "queues/jobs",
-        "microservices",
-        "polyglot architecture",
-        "caching",
-        "PHPUnit",
-        "Pytest",
-        "JUnit"
-      ]
-    },
-    {
-      "name": "Databases",
-      "items": [
-        "MySQL",
-        "Postgres",
-        "Redis",
-        "MongoDB",
-        "SQLite",
-        "Elasticsearch",
-        "RocksDB",
-        "LevelDB",
-        "TSDBs",
-        "query optimization",
-        "indexing",
-        "schema design",
-        "transactions/isolation",
-        "LSM/B-trees",
-        "migrations",
-        "Supabase"
-      ]
-    },
-    {
-      "name": "Distributed",
-      "items": [
-        "Raft",
-        "sharding",
-        "replication",
-        "fault injection",
-        "tail latency",
-        "caching",
-        "fault tolerance",
-        "consistent hashing",
-        "leader election",
-        "message queues",
-        "load balancing",
-        "rate limiting",
-        "eventual consistency",
-        "CAP/PACELC",
-        "idempotency",
-        "tracing"
-      ]
-    },
-    {
-      "name": "Systems & Tools",
-      "items": [
-        "Linux",
-        "Git",
-        "GitHub Actions",
-        "gdb",
-        "Valgrind",
-        "LLVM",
-        "Docker",
-        "Compose",
-        "Kubernetes",
-        "gRPC",
-        "Protobuf",
-        "TCP/IP",
-        "AWS (EC2/S3/EB/CloudWatch/IAM)",
-        "Nginx",
-        "Apache",
-        "CMake",
-        "Make",
-        "Maven",
-        "Composer",
-        "npm",
-        "perf",
-        "strace",
-        "Wireshark",
-        "Postman",
-        "Vim"
-      ]
-    },
-    {
-      "name": "Web & Data",
-      "items": [
-        "React",
-        "Next.js",
-        "Angular",
-        "Svelte",
-        "D3",
-        "WebGL/Three.js",
-        "Node",
-        "WebSockets",
-        "Tailwind",
-        "Vite",
-        "Canvas",
-        "responsive design",
-        "EmailJS",
-        "PWA",
-        "creative coding",
-        "Excel reports",
-        "PhpSpreadsheet",
-        "Pandas",
-        "NumPy",
-        "Matplotlib",
-        "pipelines",
-        "ETL",
-        "CSV/JSON/XML",
-        "Express",
-        "Prisma"
-      ]
-    },
-    {
-      "name": "Algorithms & Science",
-      "items": [
-        "competitive programming",
-        "data structures",
-        "graphs",
-        "dynamic programming",
-        "interactive problems",
-        "complexity",
-        "scheduling/optimization",
-        "Q#",
-        "quantum circuits/cellular automata",
-        "numerical simulation",
-        "physics visualization"
-      ]
-    },
-    {
-      "name": "Security & Other",
-      "items": [
-        "crypto basics",
-        "key derivation (PBKDF2/Argon2/scrypt)",
-        "hashing",
-        "sessions",
-        "OWASP Top 10",
-        "input validation",
-        "offline-first",
-        "profiling",
-        "instrumentation",
-        "static analysis",
-        "memory management",
-        "OS internals",
-        "concurrency",
-        "benchmarking",
-        "code review",
-        "CI/CD",
-        "technical writing",
-        "insurtech",
-        "compiler design"
       ]
     }
   ],
@@ -676,26 +426,277 @@
       "video": "/media/locking.mp4"
     }
   ],
+  "skills": [
+    {
+      "name": "Languages",
+      "items": [
+        "PHP",
+        "Python",
+        "JS/TS",
+        "Go",
+        "SQL",
+        "C",
+        "C++",
+        "Rust",
+        "Java",
+        "R",
+        "LaTeX",
+        "Bash",
+        "HTML/CSS",
+        "Q#",
+        "Kotlin",
+        "PL/SQL",
+        "x86 asm",
+        "Zig",
+        "Solidity"
+      ]
+    },
+    {
+      "name": "Backend",
+      "items": [
+        "Laravel",
+        "Eloquent",
+        "Django",
+        "DRF",
+        "FastAPI",
+        "Spring Boot",
+        "Gin",
+        "Hibernate/JPA",
+        "SQLAlchemy",
+        "REST",
+        "GraphQL",
+        "OpenAPI",
+        "JWT",
+        "OAuth2",
+        "Celery",
+        "RabbitMQ",
+        "Kafka",
+        "queues/jobs",
+        "microservices",
+        "polyglot architecture",
+        "caching",
+        "PHPUnit",
+        "Pytest",
+        "JUnit"
+      ]
+    },
+    {
+      "name": "Databases",
+      "items": [
+        "MySQL",
+        "Postgres",
+        "Redis",
+        "MongoDB",
+        "SQLite",
+        "Elasticsearch",
+        "RocksDB",
+        "LevelDB",
+        "TSDBs",
+        "query optimization",
+        "indexing",
+        "schema design",
+        "transactions/isolation",
+        "LSM/B-trees",
+        "migrations",
+        "Supabase"
+      ]
+    },
+    {
+      "name": "Distributed",
+      "items": [
+        "Raft",
+        "sharding",
+        "replication",
+        "fault injection",
+        "tail latency",
+        "caching",
+        "fault tolerance",
+        "consistent hashing",
+        "leader election",
+        "message queues",
+        "load balancing",
+        "rate limiting",
+        "eventual consistency",
+        "CAP/PACELC",
+        "idempotency",
+        "tracing"
+      ]
+    },
+    {
+      "name": "Systems & Tools",
+      "items": [
+        "Linux",
+        "Git",
+        "GitHub Actions",
+        "gdb",
+        "Valgrind",
+        "LLVM",
+        "Docker",
+        "Compose",
+        "Kubernetes",
+        "gRPC",
+        "Protobuf",
+        "TCP/IP",
+        "AWS (EC2/S3/EB/CloudWatch/IAM)",
+        "Nginx",
+        "Apache",
+        "CMake",
+        "Make",
+        "Maven",
+        "Composer",
+        "npm",
+        "perf",
+        "strace",
+        "Wireshark",
+        "Postman",
+        "Vim"
+      ]
+    },
+    {
+      "name": "Web & Data",
+      "items": [
+        "React",
+        "Next.js",
+        "Angular",
+        "Svelte",
+        "D3",
+        "WebGL/Three.js",
+        "Node",
+        "WebSockets",
+        "Tailwind",
+        "Vite",
+        "Canvas",
+        "responsive design",
+        "EmailJS",
+        "PWA",
+        "creative coding",
+        "Excel reports",
+        "PhpSpreadsheet",
+        "Pandas",
+        "NumPy",
+        "Matplotlib",
+        "pipelines",
+        "ETL",
+        "CSV/JSON/XML",
+        "Express",
+        "Prisma"
+      ]
+    },
+    {
+      "name": "Algorithms & Science",
+      "items": [
+        "competitive programming",
+        "data structures",
+        "graphs",
+        "dynamic programming",
+        "interactive problems",
+        "complexity",
+        "scheduling/optimization",
+        "Q#",
+        "quantum circuits/cellular automata",
+        "numerical simulation",
+        "physics visualization"
+      ]
+    },
+    {
+      "name": "Security & Other",
+      "items": [
+        "crypto basics",
+        "key derivation (PBKDF2/Argon2/scrypt)",
+        "hashing",
+        "sessions",
+        "OWASP Top 10",
+        "input validation",
+        "offline-first",
+        "profiling",
+        "instrumentation",
+        "static analysis",
+        "memory management",
+        "OS internals",
+        "concurrency",
+        "benchmarking",
+        "code review",
+        "CI/CD",
+        "technical writing",
+        "insurtech",
+        "compiler design"
+      ]
+    }
+  ],
+  "technologies": [
+    {
+      "name": "HTML 5",
+      "icon": "html"
+    },
+    {
+      "name": "CSS 3",
+      "icon": "css"
+    },
+    {
+      "name": "JavaScript",
+      "icon": "javascript"
+    },
+    {
+      "name": "TypeScript",
+      "icon": "typescript"
+    },
+    {
+      "name": "React JS",
+      "icon": "reactjs"
+    },
+    {
+      "name": "Tailwind CSS",
+      "icon": "tailwind"
+    },
+    {
+      "name": "Java",
+      "icon": "java"
+    },
+    {
+      "name": "MongoDB",
+      "icon": "mongodb"
+    },
+    {
+      "name": "Three JS",
+      "icon": "threejs"
+    },
+    {
+      "name": "git",
+      "icon": "git"
+    },
+    {
+      "name": "docker",
+      "icon": "docker"
+    },
+    {
+      "name": "Kubernetes",
+      "icon": "kube"
+    },
+    {
+      "name": "Python",
+      "icon": "python"
+    }
+  ],
   "testimonials": [
     {
-      "testimonial": "Utkarsh was a reliable and conscientious student worker with the ability to learn and interact with our clients on a professional level. He was a strong contributor as an IT consultant, showcasing expertise in IT, academic, professional, and soft skills.",
       "name": "Gene Bollman",
       "designation": "IT Support Specialist 3",
       "company": "Penn State Berks",
+      "testimonial": "Utkarsh was a reliable and conscientious student worker with the ability to learn and interact with our clients on a professional level. He was a strong contributor as an IT consultant, showcasing expertise in IT, academic, professional, and soft skills.",
       "image": "gene"
     },
     {
-      "testimonial": "Demonstrated responsibility and professionalism excellence in being the intercultural mentor for new international students at Penn State Berks. Organized tech workshops for students and was able to manage time and resources effectively.",
       "name": "Sharon Pitterson-Ogaldez",
       "designation": "Ex Coordinator of Diversity and International Programs",
       "company": "Penn State Berks",
+      "testimonial": "Demonstrated responsibility and professionalism excellence in being the intercultural mentor for new international students at Penn State Berks. Organized tech workshops for students and was able to manage time and resources effectively.",
       "image": "sharon"
     },
     {
-      "testimonial": "Demonstrated outstanding skills in Django, Django Rest Framework, React, Next.js, GitLab CI/CD, Tailwind CSS, and Docker for completing a full-stack monolith to microservices transition project at IIT Bombay.",
       "name": "Prof. Premakumar Sunthar",
       "designation": "Ex-Head, Application Software Center",
       "company": "Indian Institute of Technology, Bombay",
+      "testimonial": "Demonstrated outstanding skills in Django, Django Rest Framework, React, Next.js, GitLab CI/CD, Tailwind CSS, and Docker for completing a full-stack monolith to microservices transition project at IIT Bombay.",
       "image": "sunthar"
     }
   ],
