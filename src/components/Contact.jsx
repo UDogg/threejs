@@ -39,7 +39,8 @@ export default function Contact() {
   return (
     <section ref={root} id="contact" className="contact" data-stop="4" data-x="0.5">
       <Grab part="planet" className="grab-planet" />
-      <Heading>You came all this way.</Heading>
+      <Heading className="contact-title">You came all this way.</Heading>
+      <p className="contact-sub">Get in touch</p>
       <a className="email" href={`mailto:${contact.email}`}>{contact.email}</a>
       <div className="contact-links">
         <Magnetic as="button" onClick={copy}>{copied ? "Copied" : "Copy email"}</Magnetic>
